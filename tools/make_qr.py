@@ -5,7 +5,7 @@
     python3 tools/make_qr.py 1 60              # ideas 1..60
     python3 tools/make_qr.py 1 60 --prefix dn  # same (default prefix)
 
-Writes qr-out/<prefix>-<n>.svg (vector, for print) and .png (1200 px, for previews),
+Writes qr-out/<prefix>-<n>.svg (vector, for print) and .png (~1200 px, for previews),
 plus qr-out/urls.csv. Error correction M, 4-module quiet zone (required by scanners).
 The URLs are permanent once printed: see README.md.
 """
@@ -31,8 +31,9 @@ def main():
         qr.add_data(url)
         qr.make(fit=True)
         qr.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(os.path.join(a.out, name + ".svg"))
-        img = qr.make_image(fill_color="black", back_color="white").get_image()
-        img.resize((1200, 1200), 0).save(os.path.join(a.out, name + ".png"))
+        # PNG ~1200 px with whole pixels per module (no resampling, so every module stays square and sharp)
+        qr.box_size = max(1, 1200 // (qr.modules_count + 2 * qr.border))
+        qr.make_image(fill_color="black", back_color="white").save(os.path.join(a.out, name + ".png"))
         rows.append((n, url, name + ".svg"))
     with open(os.path.join(a.out, "urls.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["idea", "url", "file"]); w.writerows(rows)
