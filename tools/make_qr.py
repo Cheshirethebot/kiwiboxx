@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Make print-ready QR codes for the Date Night Ideas book.
+
+    pip install "qrcode[pil]"
+    python3 tools/make_qr.py 1 60              # ideas 1..60
+    python3 tools/make_qr.py 1 60 --prefix dn  # same (default prefix)
+
+Writes qr-out/<prefix>-<n>.svg (vector, for print) and .png (1200 px, for previews),
+plus qr-out/urls.csv. Error correction M, 4-module quiet zone (required by scanners).
+The URLs are permanent once printed: see README.md.
+"""
+import argparse, csv, os
+import qrcode
+import qrcode.image.svg
+
+BASE = "https://thekiwiboxx.com"
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("first", type=int)
+    ap.add_argument("last", type=int)
+    ap.add_argument("--prefix", default="dn")
+    ap.add_argument("--out", default="qr-out")
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    rows = []
+    for n in range(a.first, a.last + 1):
+        url = f"{BASE}/{a.prefix}/{n}/"
+        name = f"{a.prefix}-{n}"
+        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=4, box_size=10)
+        qr.add_data(url)
+        qr.make(fit=True)
+        qr.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(os.path.join(a.out, name + ".svg"))
+        img = qr.make_image(fill_color="black", back_color="white").get_image()
+        img.resize((1200, 1200), 0).save(os.path.join(a.out, name + ".png"))
+        rows.append((n, url, name + ".svg"))
+    with open(os.path.join(a.out, "urls.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["idea", "url", "file"]); w.writerows(rows)
+    print(f"{len(rows)} QR codes in {a.out}/")
+
+if __name__ == "__main__":
+    main()
