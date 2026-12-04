@@ -50,6 +50,8 @@ should be found on Google.
 ## Working with Claude Code
 
 `CLAUDE.md` holds these rules for Claude. Open the repo in Claude Code and ask for what you need.
+`.claude/skills/kiwiboxx-website/` is the working routine (design direction, OpenArt visuals, SEO,
+checks before a push); Claude Code loads it by itself when you work in this repo.
 
 ## Run locally
 
