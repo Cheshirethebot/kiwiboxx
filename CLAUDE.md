@@ -22,16 +22,19 @@ Things to keep right (Kyrylo's responsibility):
 - The server serves `public/404.html` for missing pages.
 
 ## Printed QR codes (most important)
-- Date Night Ideas book: idea *n* → `https://thekiwiboxx.com/dn/<n>/` → file `public/dn/<n>/index.html`.
-- A `/dn/<n>/` without its own page shows `public/dn/index.html` (server rule), never a 404.
-  Keep that page friendly and generic.
-- Printed URLs are permanent: never rename, move or delete `public/dn/<n>/` pages or `public/dn/index.html`.
+- Date Night Ideas book: idea *n* → `https://thekiwiboxx.com/dn/<n>-<code>/` → file `public/dn/<n>-<code>/index.html`,
+  `<code>` = 6 random characters (Kyrylo's decision, 5 Dec 2026): every date is a surprise and must open only
+  from its own QR code, never by guessing or changing the number. New pages: `python3 tools/new_idea.py <n>`.
+- Never link idea pages to each other, from the fallback or from any other page; keep them `noindex`.
+- Any other address under `/dn/` shows `public/dn/index.html` (server rule), never a 404.
+  Keep that page friendly and generic (it must not list or hint at other dates).
+- Printed URLs are permanent: never rename, move or delete `public/dn/<n>-<code>/` pages or `public/dn/index.html`.
   New products get a new prefix (Kyrylo decides).
-- QR codes: `python3 tools/make_qr.py <from> <to>`; never use a third-party redirecting QR service.
+- QR codes: `python3 tools/make_qr.py <from> <to> --ecc H` (codes go under the scratch-off layer); never use a third-party redirecting QR service.
 
 ## Pages
 - Mobile first: visitors arrive by scanning with a phone. Fast, light pages; compress images (WebP/AVIF, < 200 KB each).
 - Idea pages start from `templates/idea.html`. Keep `<meta name="robots" content="noindex">` on idea pages
   unless Kyrylo decides otherwise. `public/robots.txt` blocks crawlers until Kyrylo launches the main site.
-- Use relative or root-relative links (`/dn/3/`), never hard-coded hosts or localhost.
+- Use relative or root-relative links (`/assets/site.css`), never hard-coded hosts or localhost.
 - Kiwiboxx sells on Amazon: only claims that are true and allowed by Amazon's rules (Kyrylo decides).

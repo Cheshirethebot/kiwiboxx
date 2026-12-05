@@ -38,7 +38,7 @@ Read `CLAUDE.md` first: hosting, the permanent QR URLs and the no-secrets rule a
 1. `cd public && python3 -m http.server 8080` and open the changed pages (phone width too).
 2. No broken links or missing images; the page loads fast (no huge images or heavy scripts).
 3. Nothing outside `public/` is needed at runtime; no secrets, keys or customer data anywhere.
-4. Printed URLs still work: every existing `public/dn/<n>/index.html` and `public/dn/index.html` is still there.
+4. Printed URLs still work: every existing `public/dn/<n>-<code>/index.html` and `public/dn/index.html` is still there.
 
 ## 5. Publish
 - Small fixes: commit to `main` → live in ~2 minutes. Check https://thekiwiboxx.com/_deploy.json shows your commit.

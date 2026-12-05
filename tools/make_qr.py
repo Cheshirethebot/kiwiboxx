@@ -5,15 +5,17 @@
     python3 tools/make_qr.py 1 60              # ideas 1..60
     python3 tools/make_qr.py 1 60 --prefix dn  # same (default prefix)
 
+Codes point to the existing page folders public/<prefix>/<n>-<code>/ (see tools/new_idea.py).
 Writes qr-out/<prefix>-<n>.svg (vector, for print) and .png (~1200 px, for previews),
 plus qr-out/urls.csv. Error correction M by default (--ecc H for codes under a scratch-off layer), 4-module quiet zone (required by scanners).
 The URLs are permanent once printed: see README.md.
 """
-import argparse, csv, os
+import argparse, csv, os, re
 import qrcode
 import qrcode.image.svg
 
 BASE = "https://thekiwiboxx.com"
+DN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
 def main():
     ap = argparse.ArgumentParser()
@@ -26,8 +28,16 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     rows = []
+    folders = {}
+    for d in os.listdir(os.path.join(DN, a.prefix)):
+        m = re.fullmatch(r"(\d+)-[a-z0-9]+", d)
+        if m and os.path.isfile(os.path.join(DN, a.prefix, d, "index.html")):
+            folders[int(m.group(1))] = d
     for n in range(a.first, a.last + 1):
-        url = f"{BASE}/{a.prefix}/{n}/"
+        if n not in folders:
+            print(f"skip {n}: no page public/{a.prefix}/{n}-<code>/ yet (make it with tools/new_idea.py {n})")
+            continue
+        url = f"{BASE}/{a.prefix}/{folders[n]}/"
         name = f"{a.prefix}-{n}"
         qr = qrcode.QRCode(error_correction=getattr(qrcode.constants, "ERROR_CORRECT_" + a.ecc), border=4, box_size=10)
         qr.add_data(url)

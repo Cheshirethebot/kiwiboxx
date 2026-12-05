@@ -23,20 +23,26 @@ you push to main  ──►  server checks this repo every 2 min  ──►  cop
 
 | What | URL |
 |---|---|
-| Date night idea number *n* | `https://thekiwiboxx.com/dn/<n>/` (e.g. `/dn/12/`) |
-| Idea page file | `public/dn/<n>/index.html` |
-| Number with no page yet | the server shows `public/dn/index.html` instead of a 404 |
+| Date night idea number *n* | `https://thekiwiboxx.com/dn/<n>-<code>/` (e.g. `/dn/12-k7mq9x/`) |
+| Idea page file | `public/dn/<n>-<code>/index.html` |
+| Any other address under `/dn/` | the server shows `public/dn/index.html` instead of a 404 |
+
+- `<code>` is 6 random characters, so nobody can reach a date by changing the number in the address:
+  each date is a surprise and opens only from its own QR code. Make a new idea page with
+  `python3 tools/new_idea.py <n>` (creates the folder with a fresh code from `templates/idea.html`).
+- Never link idea pages to each other or from other pages, and keep them `noindex`.
+- Note: this repo is public, so the folder names (and codes) can be seen on GitHub.
 
 - Numbers match the idea numbers printed in the book. Plain numbers, no leading zeros.
-- **Once printed, a URL must keep working forever.** Never rename or remove a `dn/<n>/` page;
+- **Once printed, a URL must keep working forever.** Never rename or remove a `dn/<n>-<code>/` page;
   change its content instead. If a future book or edition needs codes, give it its own prefix
-  (e.g. `/dn2/<n>/`), agree it with the owner first, and add its fallback page the same way.
+  (e.g. `/dn2/<n>-<code>/`), agree it with the owner first, and add its fallback page the same way.
 - Make QR codes with `tools/make_qr.py` (below), not a QR website: online generators often
   wrap the link in their own redirect that can expire.
 
 ```bash
 pip install "qrcode[pil]"
-python3 tools/make_qr.py 1 60          # SVG + PNG for ideas 1..60 into qr-out/
+python3 tools/make_qr.py 1 60          # SVG + PNG for every idea page 1..60 that exists, into qr-out/
 ```
 
 Test a code by scanning it with a phone before it goes to print.
