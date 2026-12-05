@@ -77,3 +77,17 @@ Two versions, switched with the `EN`/`DE` button in the header (`.lang`):
   that open `/` for the first time to `/de/`.
 - German copy uses "du" on product pages; legal pages use "Sie".
 - The QR fallback `/dn/` is bilingual, because the German and English book editions share the same QR URLs.
+
+## Product pages
+
+| English | German |
+|---|---|
+| `/products/<slug>/` | `/de/produkte/<slug>/` |
+
+Slugs: `date-night-scratch-cards`, `kamasutra-scratch-cards`, `beer-jerky-gift-bag`, `biereins-card-game`, `birthday-gift-bag`.
+
+Layout: breadcrumb → gallery (main image + thumbnails, `assets/product.js`) beside name, Amazon title, lead,
+Amazon buttons and the listing bullets → description + details box → A+ images ("From the brand") → other products.
+Texts come from the Amazon listings (keyword lists left out). Images live in `assets/img/p/` (WebP, < 200 KB).
+No images with other brands' packaging; explicit Kamasutra images are left out or blurred.
+Home page cards link to the product page (the whole card is clickable; store buttons stay separate).
