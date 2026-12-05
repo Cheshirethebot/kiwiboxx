@@ -6,7 +6,7 @@
     python3 tools/make_qr.py 1 60 --prefix dn  # same (default prefix)
 
 Writes qr-out/<prefix>-<n>.svg (vector, for print) and .png (~1200 px, for previews),
-plus qr-out/urls.csv. Error correction M, 4-module quiet zone (required by scanners).
+plus qr-out/urls.csv. Error correction M by default (--ecc H for codes under a scratch-off layer), 4-module quiet zone (required by scanners).
 The URLs are permanent once printed: see README.md.
 """
 import argparse, csv, os
@@ -21,13 +21,15 @@ def main():
     ap.add_argument("last", type=int)
     ap.add_argument("--prefix", default="dn")
     ap.add_argument("--out", default="qr-out")
+    ap.add_argument("--ecc", default="M", choices="LMQH",
+                    help="error correction; use H for codes printed under a scratch-off layer")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     rows = []
     for n in range(a.first, a.last + 1):
         url = f"{BASE}/{a.prefix}/{n}/"
         name = f"{a.prefix}-{n}"
-        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=4, box_size=10)
+        qr = qrcode.QRCode(error_correction=getattr(qrcode.constants, "ERROR_CORRECT_" + a.ecc), border=4, box_size=10)
         qr.add_data(url)
         qr.make(fit=True)
         qr.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(os.path.join(a.out, name + ".svg"))
