@@ -23,6 +23,39 @@ body{background:#2a1a12}
 .ind img{width:100%;max-width:72px;height:72px;object-fit:contain;margin:0 auto 6px}
 .ind small{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
 .ind strong{display:block;font-size:17px}
+.idea-card h2{font-size:clamp(24px,6vw,30px);margin:0 0 10px}
+.idea-card .muted{margin-bottom:16px}
+.lead-w{color:rgba(255,255,255,.88);text-align:center;margin:14px auto 0;max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.check{list-style:none;margin:0;padding:0}
+.check li{margin:0 0 8px}
+.check label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--white);cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--leaf);flex:none}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+.ready{display:none;margin-top:12px;font-weight:600;color:var(--leaf)}
+.check-done .ready{display:block}
+/* candle */
+.candle-wrap{display:flex;justify-content:center;margin:4px 0 8px}
+.candle{width:96px;height:190px;overflow:visible}
+.wax{transition:y .9s ease,height .9s ease}
+.flame-g{transition:transform .9s ease}
+.flame{transform-origin:48px 30px;animation:flick 1.6s ease-in-out infinite alternate}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(2deg)}100%{transform:scale(1.04,.97) rotate(-1deg)}}
+@keyframes glow{from{opacity:.55}to{opacity:.9}}
+.out .flame,.out .glow{display:none}
+@media (prefers-reduced-motion:reduce){.flame,.glow{animation:none}.wax,.flame-g{transition:none}}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.turn{background:var(--kiwi-pale);color:var(--leaf);padding:4px 10px;border-radius:999px}
+.qcard{background:var(--white);border-radius:20px;padding:26px 22px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,5vw,24px);font-weight:700;line-height:1.3;letter-spacing:-.01em;transition:opacity .25s ease,transform .25s ease}
+.qcard.swap{opacity:0;transform:translateY(8px)}
+.qbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qbtns .btn{flex:1 1 auto;justify-content:center}
+.btn[disabled]{opacity:.45;cursor:default}
+.hint{font-size:14px;color:var(--soft);margin-top:12px;text-align:center}
+.end{display:none;text-align:center}
+.done .deck{display:none}.done .end{display:block}
+.timer{font-size:44px;font-weight:800;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+.tips{margin:0;padding-left:20px}.tips li{margin:0 0 8px}
 .idea-foot{text-align:center;font-size:13px;color:rgba(255,255,255,.75);margin-top:36px}
 .idea-foot a{color:rgba(255,255,255,.75)}
 </style>
@@ -34,6 +67,7 @@ body{background:#2a1a12}
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #1</span>
     <h1>Candlelight Questions</h1>
+    <p class="lead-w">Some words wait for the right light. Tonight it is soft, warm and just for the two of you.</p>
   </div>
 
   <div class="idea-card">
@@ -48,7 +82,117 @@ body{background:#2a1a12}
   </div>
 
 
+  <section class="idea-card" aria-labelledby="scene-h">
+    <h2 id="scene-h">Set the scene</h2>
+    <p class="muted">Take ten minutes together before you start. Tick things off as you go.</p>
+    <ul class="check" id="check">
+      <li><label><input type="checkbox"><span>Light a few candles or small warm lights</span></label></li>
+      <li><label><input type="checkbox"><span>Turn off the main lighting</span></label></li>
+      <li><label><input type="checkbox"><span>Add a lightly scented candle or a drop of essential oil</span></label></li>
+      <li><label><input type="checkbox"><span>Bring cozy pillows or a blanket</span></label></li>
+      <li><label><input type="checkbox"><span>Phones on silent, face down</span></label></li>
+    </ul>
+    <p class="ready">All set. Sit close, take a breath and begin.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="q-h" id="qs">
+    <h2 id="q-h">Ten questions by candlelight</h2>
+    <p class="muted">Take turns: one asks, the other answers, then swap. Answer honestly, listen without interrupting. Each of you can pass once.</p>
+    <div class="candle-wrap">
+      <svg class="candle" id="candle" viewBox="0 0 96 190" role="img" aria-label="Candle showing your progress">
+        <defs>
+          <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          <linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#f3c9c4"/><stop offset=".5" stop-color="#fbe3dd"/><stop offset="1" stop-color="#eab6b0"/></linearGradient>
+        </defs>
+        <ellipse cx="48" cy="182" rx="40" ry="7" fill="#6b4a2b" opacity=".85"/>
+        <rect class="wax" id="wax" x="28" y="40" width="40" height="140" rx="6" fill="url(#wg)"/>
+        <g class="flame-g" id="flame">
+          <circle class="glow" cx="48" cy="22" r="22" fill="url(#cg)"/>
+          <line x1="48" y1="40" x2="48" y2="32" stroke="#3a2a20" stroke-width="2" stroke-linecap="round"/>
+          <path class="flame" d="M48 6c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20z" fill="#ffb347"/>
+          <path class="flame" d="M48 16c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z" fill="#fff1c1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="deck">
+      <div class="qmeta"><span id="qnum">Question 1 of 10</span><span class="turn" id="turn">Partner 1 answers</span></div>
+      <div class="qcard" id="qcard" aria-live="polite"></div>
+      <div class="qbtns">
+        <button class="btn btn-ghost" id="back" type="button">Back</button>
+        <button class="btn btn-ghost" id="pass" type="button">Pass</button>
+        <button class="btn btn-primary" id="next" type="button">Next question</button>
+      </div>
+      <p class="hint" id="hint">The candle burns down as you go.</p>
+    </div>
+    <div class="end">
+      <h2>The candle has burned down</h2>
+      <p class="muted" style="margin-top:8px">Now one last thing. Hold hands, stay quiet for a minute and simply feel each other’s presence.</p>
+      <div class="timer" id="timer">1:00</div>
+      <div class="qbtns"><button class="btn btn-primary" id="silence" type="button">Start a minute of silence</button></div>
+      <p class="hint"><button class="btn btn-ghost btn-sm" id="again" type="button">Light the candle again</button></p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="t-h">
+    <h2 id="t-h">How to make it feel safe</h2>
+    <ul class="tips">
+      <li>There are no wrong answers. Curiosity, not judgment.</li>
+      <li>Let the silence be. A pause often means someone is finding the honest words.</li>
+      <li>If an answer surprises you, say “Tell me more” before you say anything else.</li>
+      <li>Say thank you after each answer. It took courage.</li>
+    </ul>
+  </section>
+
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script>
+(function(){
+  var Q=["What’s something about me you noticed early on but never told me?",
+  "When do you feel closest to me, even if we’re not doing anything special?",
+  "What’s a small thing I do that makes your day better, maybe without knowing it?",
+  "Is there something you’ve wanted to ask me for a long time but kept putting off?",
+  "What’s a dream you haven’t said out loud yet, not even to me?",
+  "When did you feel most proud of us as a couple?",
+  "What’s something you’d like more of between us, and something you’d like less of?",
+  "What’s a fear about us that you sometimes carry quietly?",
+  "What do you think I don’t fully know about how much you love me?",
+  "What would you like us to promise each other tonight?"];
+  var KEY='kb-dn1', st={order:Q.map(function(_,i){return i}),pos:0,passed:[false,false]};
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.order&&sv.order.length===Q.length)st=sv}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  var $=function(id){return document.getElementById(id)};
+  var sec=$('qs'),card=$('qcard'),wax=$('wax'),flame=$('flame'),candle=$('candle');
+  var TOP=40,BOT=180,MIN=14;
+  function setCandle(done){var h=(BOT-TOP)-((BOT-TOP)-MIN)*done;wax.setAttribute('y',BOT-h);wax.setAttribute('height',h);flame.style.transform='translateY('+((BOT-h)-TOP)+'px)'}
+  function render(anim){
+    var n=Q.length, done=st.pos/n; setCandle(done);
+    if(st.pos>=n){sec.classList.add('done');candle.classList.add('out');save();return}
+    sec.classList.remove('done');candle.classList.remove('out');
+    var who=st.pos%2; 
+    var show=function(){card.textContent=Q[st.order[st.pos]];card.classList.remove('swap')};
+    if(anim){card.classList.add('swap');setTimeout(show,220)}else show();
+    $('qnum').textContent='Question '+(st.pos+1)+' of '+n;
+    $('turn').textContent='Partner '+(who+1)+' answers';
+    $('pass').disabled=st.passed[who]||st.pos>=n-1;
+    $('pass').textContent=st.passed[who]?'Pass used':'Pass';
+    $('back').disabled=st.pos===0;
+    $('next').textContent=st.pos===n-1?'Finish':'Next question';
+    $('hint').textContent=st.pos===0?'The candle burns down as you go.':Math.round(done*100)+'% of the candle has burned.';
+    save();
+  }
+  $('next').onclick=function(){st.pos++;render(true)};
+  $('back').onclick=function(){if(st.pos>0){st.pos--;render(true)}};
+  $('pass').onclick=function(){var who=st.pos%2;if(st.passed[who])return;st.passed[who]=true;var q=st.order.splice(st.pos,1)[0];st.order.push(q);render(true)};
+  $('again').onclick=function(){st={order:Q.map(function(_,i){return i}),pos:0,passed:[false,false]};clearInterval(t);$('timer').textContent='1:00';$('silence').disabled=false;render(false);sec.scrollIntoView({behavior:'smooth'})};
+  var t;
+  $('silence').onclick=function(){var left=60,b=this;b.disabled=true;clearInterval(t);t=setInterval(function(){left--;$('timer').textContent='0:'+(left<10?'0':'')+left;if(left<=0){clearInterval(t);$('timer').textContent='♥';b.textContent='Thank you for tonight'}},1000)};
+  var boxes=[].slice.call(document.querySelectorAll('#check input'));
+  var cs=[];try{cs=JSON.parse(localStorage.getItem(KEY+'-c')||'[]')}catch(e){}
+  boxes.forEach(function(b,i){b.checked=!!cs[i];b.onchange=upd});
+  function upd(){var v=boxes.map(function(b){return b.checked});try{localStorage.setItem(KEY+'-c',JSON.stringify(v))}catch(e){}$('check').parentNode.classList.toggle('check-done',v.every(Boolean))}
+  upd(); render(false);
+})();
+</script>
 </body>
 </html>
