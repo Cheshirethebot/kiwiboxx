@@ -1,6 +1,15 @@
 # thekiwiboxx.com: rules for Claude
 
-Website for the Kiwiboxx brand. Developer: Kyrylo. Owner approves anything printed or public-facing claims.
+Website for the Kiwiboxx brand. Kyrylo owns the website (owner's decision, 5 Dec 2026): he decides on and
+merges his own changes (pages, sections, design, copy, translations) without the owner's review.
+
+## Kept with the owner (Vitaliy): send him the PR first, merge after he says yes
+- Product claims: "best", ratings, reviews, rankings, health or safety statements.
+- Opening the site to search engines: `public/robots.txt`, removing `noindex`, the launch.
+- Anything touching the server, hosting, DNS or Caddy (see Hosting below).
+- New QR prefixes or anything printed on products (printed URLs are permanent).
+- Hosting and data-processing facts in Datenschutz/Privacy (provider, server location, logs, transfers):
+  they must match the signed agreement with Logivault LLC.
 
 ## Hosting (fixed, do not change)
 - Pushing to `main` publishes the `public/` folder to https://thekiwiboxx.com within ~2 minutes

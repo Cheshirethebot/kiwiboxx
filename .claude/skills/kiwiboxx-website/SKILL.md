@@ -42,6 +42,9 @@ Read `CLAUDE.md` first: hosting, the permanent QR URLs and the no-secrets rule a
 
 ## 5. Publish
 - Small fixes: commit to `main` → live in ~2 minutes. Check https://thekiwiboxx.com/_deploy.json shows your commit.
-- Bigger changes (new design, new sections, anything the owner should see first): work on a branch,
-  open a pull request and send the owner the link; merge after he approves.
+- Bigger changes (new design, new sections, translations): work on a branch, open a pull request,
+  run the checks above, then Kyrylo merges it himself. No owner review needed.
+- Owner approval first (send him the PR link, merge after he says yes) only for: product claims
+  (best, ratings, reviews, health or safety), `robots.txt` / `noindex` / the launch, anything on the
+  server or hosting, new QR prefixes or anything printed, and hosting facts in Datenschutz/Privacy.
 - Commit messages say what changed for a visitor ("Add date-night picnic idea page"), not "update".
