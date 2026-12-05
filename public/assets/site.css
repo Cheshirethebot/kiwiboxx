@@ -117,3 +117,11 @@ p{margin:0}
   .site-footer .wrap{grid-template-columns:1fr auto;align-items:start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Legal pages */
+.prose{max-width:760px;overflow-wrap:break-word;hyphens:auto}
+.prose h1{margin:14px 0 8px}
+.prose h2{font-size:clamp(20px,2.4vw,24px);margin:36px 0 10px}
+.prose p,.prose ul{margin:0 0 12px}
+.prose ul{padding-left:22px}
+.prose mark{background:#fff1b8;padding:0 4px;border-radius:4px}
