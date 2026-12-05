@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://thekiwiboxx.com/">
 <meta property="og:title" content="Kiwiboxx · Gifts that turn into moments">
 <meta property="og:description" content="Scratch-off date nights, party card games and ready-to-give gift sets.">
-<meta property="og:image" content="https://thekiwiboxx.com/assets/img/date-night-scratch-cards-box.webp">
+<meta property="og:image" content="https://thekiwiboxx.com/assets/img/date-night-scratch-cards-box-de.webp">
 <meta name="theme-color" content="#fbf7ee">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
@@ -51,9 +51,9 @@
         <p class="hero-note">Available on Amazon.de and Amazon.com.</p>
       </div>
       <div class="hero-art">
-        <div class="tile tile-big"><img class="tile-img" src="/assets/img/date-night-scratch-cards-box.webp" width="800" height="800" alt="Date Night Ideas scratch card box"></div>
-        <div class="tile"><img class="tile-img" src="/assets/img/beer-jerky-gift-bag.webp" width="800" height="800" alt="Beer gift bag"></div>
-        <div class="tile"><img class="tile-img" src="/assets/img/biereins-card-game-box.webp" width="800" height="800" alt="BierEins card game box"></div>
+        <div class="tile tile-big"><img class="tile-img" src="/assets/img/date-night-scratch-cards-box-de.webp" width="800" height="800" alt="Date-Ideen für Paare scratch card box, German edition" data-de="/assets/img/date-night-scratch-cards-box-de.webp" data-de-alt="Date-Ideen für Paare scratch card box, German edition" data-us="/assets/img/date-night-scratch-cards-box-en.webp" data-us-alt="Date Night Ideas scratch card box, US edition"></div>
+        <div class="tile" data-show="de"><img class="tile-img" src="/assets/img/beer-jerky-gift-bag.webp" width="800" height="800" alt="Beer gift bag"></div>
+        <div class="tile" data-show="de"><img class="tile-img" src="/assets/img/biereins-card-game-box.webp" width="800" height="800" alt="BierEins card game box"></div>
       </div>
     </div>
   </section>
@@ -61,23 +61,30 @@
   <section class="section section-white" id="products">
     <div class="wrap">
       <div class="section-head">
-        <h2>Our products</h2>
-        <p class="muted">Every Kiwiboxx product is sold and shipped through Amazon. Pick your store under each one.</p>
+        <div>
+          <h2>Our products</h2>
+          <p class="muted" style="margin-top:12px">Every Kiwiboxx product is sold and shipped through Amazon. Choose your region to see what's available there.</p>
+        </div>
+        <div class="region" role="group" aria-label="Region">
+          <button type="button" class="region-btn" data-region-btn="de" aria-pressed="true">Germany &amp; EU</button>
+          <button type="button" class="region-btn" data-region-btn="us" aria-pressed="false">USA</button>
+        </div>
       </div>
+      <p class="region-note" data-show="us" hidden>In the US, Kiwiboxx is on Amazon.com with Date Night Scratch Cards. More products are on their way.</p>
       <div class="cards">
         <article class="card">
-          <img class="card-img" src="/assets/img/date-night-scratch-cards-box.webp" width="800" height="800" alt="Date Night Ideas scratch card box with a pink heart on red" loading="lazy">
+          <img class="card-img" src="/assets/img/date-night-scratch-cards-box-de.webp" width="800" height="800" alt="Date-Ideen für Paare scratch card box with a lucky coin, German edition" loading="lazy" data-de="/assets/img/date-night-scratch-cards-box-de.webp" data-de-alt="Date-Ideen für Paare scratch card box with a lucky coin, German edition" data-us="/assets/img/date-night-scratch-cards-box-en.webp" data-us-alt="Date Night Ideas scratch card box, US edition">
           <div class="card-body">
             <span class="card-kicker">For couples</span>
             <h3>Date Night Scratch Cards</h3>
             <p class="desc">52 scratch-off date ideas, one for every week of the year. Scratch, discover, go.</p>
             <div class="btns">
-              <a class="btn btn-dark btn-sm" href="https://www.amazon.de/dp/B0HJ2KBNWK">Amazon.de</a>
-              <a class="btn btn-ghost btn-sm" href="https://www.amazon.com/dp/B0HJ2KBNWK">Amazon.com</a>
+              <a class="btn btn-dark btn-sm" href="https://www.amazon.de/dp/B0HJ2KBNWK" data-show="de">Amazon.de</a>
+              <a class="btn btn-dark btn-sm" href="https://www.amazon.com/dp/B0HJ2KBNWK" data-show="us" hidden>Amazon.com</a>
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-show="de">
           <img class="card-img" src="/assets/img/kamasutra-scratch-cards-box.webp" width="800" height="800" alt="Kamasutra scratch card box for adults, 56 cards" loading="lazy">
           <div class="card-body">
             <span class="card-kicker red">For couples · 18+</span>
@@ -88,7 +95,7 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-show="de">
           <img class="card-img" src="/assets/img/beer-jerky-gift-bag.webp" width="800" height="800" alt="Black jute gift bag printed with two clinking beer mugs" loading="lazy">
           <div class="card-body">
             <span class="card-kicker">Gift set</span>
@@ -99,7 +106,7 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-show="de">
           <img class="card-img" src="/assets/img/biereins-card-game-box.webp" width="800" height="800" alt="BierEins card game box with illustrated beer cards" loading="lazy">
           <div class="card-body">
             <span class="card-kicker gold">Party game</span>
@@ -110,7 +117,7 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-show="de">
           <img class="card-img" src="/assets/img/birthday-gift-bag.webp" width="800" height="800" alt="Black birthday gift bag with a gold Geburtstagsgeschenk ribbon" loading="lazy">
           <div class="card-body">
             <span class="card-kicker">Birthdays</span>
@@ -192,5 +199,25 @@
     <p class="legal">© 2026 Kiwiboxx OÜ</p>
   </div>
 </footer>
+<script>
+/* Region switch: German packaging and Amazon.de products for Germany & EU, US edition for the USA. */
+(function(){
+  var KEY='kb-region';
+  function guess(){
+    try{var saved=localStorage.getItem(KEY);if(saved==='de'||saved==='us')return saved;}catch(e){}
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    return /^America\//.test(tz)?'us':'de';
+  }
+  function apply(r){
+    document.querySelectorAll('[data-show]').forEach(function(el){el.hidden=el.getAttribute('data-show')!==r;});
+    document.querySelectorAll('img[data-de]').forEach(function(img){img.src=img.getAttribute('data-'+r);img.alt=img.getAttribute('data-'+r+'-alt');});
+    document.querySelectorAll('[data-region-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-region-btn')===r));});
+  }
+  document.querySelectorAll('[data-region-btn]').forEach(function(b){
+    b.addEventListener('click',function(){var r=b.getAttribute('data-region-btn');try{localStorage.setItem(KEY,r);}catch(e){}apply(r);});
+  });
+  apply(guess());
+})();
+</script>
 </body>
 </html>

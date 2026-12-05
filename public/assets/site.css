@@ -67,6 +67,14 @@ p{margin:0}
 /* Section head */
 .section-head{display:grid;gap:12px;margin-bottom:32px}
 
+/* Region switch */
+.region{display:inline-flex;background:var(--kiwi-pale);border-radius:999px;padding:4px;gap:4px;justify-self:start}
+.region-btn{min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:transparent;color:var(--leaf-dark);font:600 15px/1 var(--font);cursor:pointer}
+.region-btn[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.region-btn:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.region-note{margin:-8px 0 24px;color:var(--soft)}
+[hidden]{display:none!important}
+
 /* Product cards */
 .cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .card{background:var(--cream);border-radius:24px;padding:14px 14px 22px;display:flex;flex-direction:column;gap:14px}
