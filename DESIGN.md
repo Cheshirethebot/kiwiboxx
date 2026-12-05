@@ -61,3 +61,19 @@ ratings, reviews, delivery promises, health or safety promises.
 From OpenArt (project "Kiwiboxx website"), WebP, < 200 KB, hero ≤ 1600 px, cards ≤ 800 px wide,
 no text or other brands in the image. Until real images exist, cards show a tinted placeholder with
 the kiwi mark.
+
+## Languages
+
+Two versions, switched with the `EN`/`DE` button in the header (`.lang`):
+
+| English | German |
+|---|---|
+| `/` | `/de/` |
+| `/imprint/` | `/impressum/` (legally binding) |
+| `/privacy/` | `/datenschutz/` (legally binding) |
+
+- Every page links its counterpart with `<link rel="alternate" hreflang>`; change both versions together.
+- `assets/lang.js` remembers the visitor's choice (local storage) and sends German-language browsers
+  that open `/` for the first time to `/de/`.
+- German copy uses "du" on product pages; legal pages use "Sie".
+- The QR fallback `/dn/` is bilingual, because the German and English book editions share the same QR URLs.
