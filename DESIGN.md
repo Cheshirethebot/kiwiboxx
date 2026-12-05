@@ -89,5 +89,5 @@ Slugs: `date-night-scratch-cards`, `kamasutra-scratch-cards`, `beer-jerky-gift-b
 Layout: breadcrumb → gallery (main image + thumbnails, `assets/product.js`) beside name, Amazon title, lead,
 Amazon buttons and the listing bullets → description + details box → A+ images ("From the brand") → other products.
 Texts come from the Amazon listings (keyword lists left out). Images live in `assets/img/p/` (WebP, < 200 KB).
-No images with other brands' packaging; explicit Kamasutra images are left out or blurred.
+Images follow the Amazon listing (the Beer & Jerky set shows the snack brands it contains); explicit Kamasutra images are left out or blurred.
 Home page cards link to the product page (the whole card is clickable; store buttons stay separate).
