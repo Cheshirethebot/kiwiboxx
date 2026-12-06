@@ -1,7 +1,7 @@
 # QR short links: go.thekiwiboxx.com/<code>
 
 `redirects.csv` decides where each printed short link goes. Edit it and push to `main`: the server picks it up
-within ~2 minutes (same as the website).
+within ~2 minutes.
 
 ```
 code,url
@@ -17,10 +17,3 @@ dn2,https://thekiwiboxx.com/dn/2-def456/
   the table for good.
 - A bad row is skipped (the other rows still work). If Caddy refuses the whole table, the previous one stays live.
 - The `test` row (→ home page) was used to check the setup; delete it whenever you like.
-
-## Scan counter
-
-Each scan is logged without IP address, browser or any other visitor data: only time, code and result.
-Counts per code (total, last 7 days, last 30 days, last scan day) are at the private address the owner sent you
-(`https://go.thekiwiboxx.com/_stats-….json`, updated every 2 minutes). Codes are counted from the day the counter
-started (6 Dec 2026).
