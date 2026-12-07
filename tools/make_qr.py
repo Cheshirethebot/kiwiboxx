@@ -15,6 +15,7 @@ import qrcode
 import qrcode.image.svg
 
 BASE = "https://thekiwiboxx.com"
+GO = "https://go.thekiwiboxx.com"  # printed codes use the short link, see qr/README.md
 DN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
 def main():
@@ -33,11 +34,17 @@ def main():
         m = re.fullmatch(r"(\d+)-[a-z0-9]+", d)
         if m and os.path.isfile(os.path.join(DN, a.prefix, d, "index.html")):
             folders[int(m.group(1))] = d
+    with open(os.path.join(DN, "..", "qr", "redirects.csv"), newline="") as f:
+        short = {r["code"].strip().lower() for r in csv.DictReader(f)}
     for n in range(a.first, a.last + 1):
         if n not in folders:
             print(f"skip {n}: no page public/{a.prefix}/{n}-<code>/ yet (make it with tools/new_idea.py {n})")
             continue
-        url = f"{BASE}/{a.prefix}/{folders[n]}/"
+        code = folders[n]
+        if code.lower() not in short:
+            print(f"skip {n}: add  {code},/{a.prefix}/{code}/  to qr/redirects.csv first (printed codes must redirect)")
+            continue
+        url = f"{GO}/{code}"
         name = f"{a.prefix}-{n}"
         qr = qrcode.QRCode(error_correction=getattr(qrcode.constants, "ERROR_CORRECT_" + a.ecc), border=4, box_size=10)
         qr.add_data(url)

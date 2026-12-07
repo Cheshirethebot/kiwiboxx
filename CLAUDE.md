@@ -30,7 +30,12 @@ Things to keep right (Kyrylo's responsibility):
   Keep that page friendly and generic (it must not list or hint at other dates).
 - Printed URLs are permanent: never rename, move or delete `public/dn/<n>-<code>/` pages or `public/dn/index.html`.
   New products get a new prefix (Kyrylo decides).
-- QR codes: `python3 tools/make_qr.py <from> <to> --ecc H` (codes go under the scratch-off layer); never use a third-party redirecting QR service.
+- Printed QR codes point to the short link `https://go.thekiwiboxx.com/<n>-<code>`, never straight to the page
+  (Kyrylo's decision, 6 Dec 2026): codes must keep working if the website moves. The table `qr/redirects.csv`
+  (see `qr/README.md`) sends each code to its page; printed codes stay in it for good. If the site moves,
+  only the table changes. thekiwiboxx.com must always be renewed.
+- QR codes: add the row to `qr/redirects.csv`, then `python3 tools/make_qr.py <from> <to> --ecc H`
+  (codes go under the scratch-off layer); never use a third-party redirecting QR service.
 
 ## Pages
 - Mobile first: visitors arrive by scanning with a phone. Fast, light pages; compress images (WebP/AVIF, < 200 KB each).
