@@ -34,7 +34,7 @@ Things to keep right (Kyrylo's responsibility):
   (Kyrylo's decision, 6 Dec 2026): codes must keep working if the website moves. The table `qr/redirects.csv`
   (see `qr/README.md`) sends each code to its page; printed codes stay in it for good. If the site moves,
   only the table changes. thekiwiboxx.com must always be renewed.
-- QR codes: add the row to `qr/redirects.csv`, then `python3 tools/make_qr.py <from> <to> --ecc H`
+- QR codes: add the row to `qr/redirects.csv`, then `python3 tools/make_qr.py <from> <to> --ecc H --upper`
   (codes go under the scratch-off layer); never use a third-party redirecting QR service.
 
 ## Pages

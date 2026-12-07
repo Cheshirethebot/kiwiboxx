@@ -24,6 +24,8 @@ def main():
     ap.add_argument("last", type=int)
     ap.add_argument("--prefix", default="dn")
     ap.add_argument("--out", default="qr-out")
+    ap.add_argument("--upper", action="store_true",
+                    help="encode the URL in capitals (compact QR mode, bigger dots; the short links ignore case)")
     ap.add_argument("--ecc", default="M", choices="LMQH",
                     help="error correction; use H for codes printed under a scratch-off layer")
     a = ap.parse_args()
@@ -45,6 +47,7 @@ def main():
             print(f"skip {n}: add  {code},/{a.prefix}/{code}/  to qr/redirects.csv first (printed codes must redirect)")
             continue
         url = f"{GO}/{code}"
+        if a.upper: url = url.upper()
         name = f"{a.prefix}-{n}"
         qr = qrcode.QRCode(error_correction=getattr(qrcode.constants, "ERROR_CORRECT_" + a.ecc), border=4, box_size=10)
         qr.add_data(url)
