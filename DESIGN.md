@@ -155,3 +155,21 @@ the date on every `/dn/` page and in `templates/idea.html`, or phones keep their
 - Card decks (`.qcard`): cream card with crimson inner frame, pink heart in the corner and a pink/crimson pile
   underneath. Next slides the card left, Back right. A draw pile shows the crimson heart-pattern card back until the first draw.
 - Sparkles (✦) only beside the line above the title. Motion only answers a tap and respects `prefers-reduced-motion`.
+
+## Our dates (accounts, `/our-dates/`)
+
+Optional free account for couples using the Date Night pages (service in `api/`, browser side `public/assets/account.js`,
+styles at the end of `dn-extra.css`).
+- **The date always shows first.** About 9 seconds in, or after scrolling a screen, a cream sheet slides up from the
+  bottom ("Keep this date ♥"): Create account (name, email, optional phone, password, privacy tick, optional newsletter
+  tick, never pre-ticked) or Log in. "Not now, just show me the date" closes it; it asks again on the next scanned date.
+- **Heart photo**: handwritten crimson text runs around the lower edges of the heart ("tap the heart to add your photo ·
+  or write how it went below", a small ♥ at the tip). Tapping the heart picks a photo (shrunk to 1600 px WebP/JPEG in
+  the browser, then uploaded); logged out, it opens the sheet first. With their photo: "your photo from this date ·
+  tap the heart to change it".
+- **How it went**: cream card after the steps, a title and a text, "Only the two of you can see this."
+- **"♥ Our dates" pill** top right in the banner.
+- **Date map** (`/our-dates/`): 52 hearts in a grid (4 across on phones, 5 from 480 px). Scanned dates show their photo
+  (theirs, else ours), number badge and title (their own title if they gave one); locked ones are scratch-silver hearts
+  with only the number. Account card: email, newsletter tick, log out, delete everything (password).
+- Ticks and progress follow the couple to another phone (saved to the account every few seconds while open).
