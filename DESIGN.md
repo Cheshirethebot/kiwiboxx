@@ -94,21 +94,40 @@ Home page cards link to the product page (the whole card is clickable; store but
 
 ## Date idea pages (/dn/)
 
+The QR pages belong to the Date Night Scratch Cards, so they follow that product's design (box, printed cards,
+Amazon listing images in `public/assets/img/p/dnsc-*`), not the kiwi-green site look. The kiwi mark stays at the top.
+
 All 52 pages share `public/assets/dn-extra.css` (layout, panels and every interactive part) and
 `dn-extra.js`. A page's own `<style>` only sets its background photo: `.bg{background-image:url(...)}`
 (page 1 also keeps its candle). Don't copy shared rules back into a page.
 
-- **Panels**: blush glass (`--glass`) over the photo, radius 28, blur 20. Inside a panel, rows, cards and
-  fields are `--paper` with a `--rim` hairline.
-- **Steps**: every `section.idea-card` gets a numbered badge before its first `h2`, because the sections run
-  in the order of the evening. The intro card (a `div`) has none.
-- **Labels**: sentence case, no uppercase tracking on these pages.
-- **Buttons**: one main action per row in `.btn-primary`; the alternative in `.btn-ghost`; small actions
-  (Back, Reset, Play again) go in `<p class="hint">` and render as quiet text buttons.
-- **Checklist** (`ul.check`): custom 28 px tick boxes; the row turns `--kiwi-pale` when ticked; a progress bar
-  ("2 of 4 ready") is added above the list by the script.
-- **Card decks** (`.qcard`): styled like the printed scratch card, with an inner frame and a small pile underneath.
-  Next slides the card left, Back slides it right. A draw pile shows a green kiwi-seed card back until the first draw.
-- **Colors added for these pages**: `--rose #c4485f` (hearts, "different" answers), `--paper #fffdf9`.
-- Motion only answers a tap and respects `prefers-reduced-motion`.
+**Colours** (sampled from the listing):
 
+| Token | Hex | Role |
+|---|---|---|
+| `--dn-red` | `#e6003d` | Crimson: headings, main buttons, ticks, timer, scores |
+| `--dn-red-dark` | `#c00033` | Hover / pressed |
+| `--dn-pink` | `#f2a3c1` | Listing pink: card pile, hearts, small accents |
+| `--dn-blush` | `#fde3ec` | Ticked rows, finished missions |
+| `--dn-cream` | `#fbf5e8` | Card stock: question cards, text on crimson |
+| `--dn-ink` | `#2a1216` | Body text |
+| `--dn-soft` | `#74505a` | Secondary text |
+
+**Type** (two web fonts here only, self-hosted in `public/assets/fonts/`, Latin subset, ~49 KB, OFL licences beside them):
+- **Oswald** (`--display`): condensed capitals for the h1, section headings, buttons and big numbers, like
+  "DATE NIGHT IDEAS" on the listing. Closest free match; the listing's own face is a contrast condensed sans.
+- **Kalam** (`--script`): the handwritten line, like "for a perfect time together": the line above the title,
+  date-fact labels (time, budget, location, intensity, as on the printed card), field labels, hints and
+  "all done" messages. Never for long text.
+- Body text stays on the system rounded stack.
+
+**Shapes and parts**
+- Panels: cream glass (`--glass`) over the photo, radius 28. Inside: `--paper` rows with a `--rim` hairline.
+- Steps: each `section.idea-card` gets its number in a crimson heart (the listing's numbered hearts), because the
+  sections run in the order of the evening. The intro card (a `div`) has none.
+- Buttons: crimson pill with cream capitals (main), cream pill with crimson outline (second), handwritten text link
+  for small actions (Back, Reset, Play again) inside `<p class="hint">`.
+- Checklist (`ul.check`): crimson tick boxes, ticked row turns `--dn-blush`, progress bar ("2 of 4 ready") added by the script.
+- Card decks (`.qcard`): cream card with crimson inner frame, pink heart in the corner and a pink/crimson pile
+  underneath. Next slides the card left, Back right. A draw pile shows the crimson heart-pattern card back until the first draw.
+- Sparkles (✦) only beside the line above the title. Motion only answers a tap and respects `prefers-reduced-motion`.
