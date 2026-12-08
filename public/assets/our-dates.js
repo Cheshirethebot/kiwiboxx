@@ -53,7 +53,7 @@
     d.dates.forEach(function (x) { got[x.n] = x; });
     $('.od-hi').textContent = 'Hi ' + d.user.name + ' ♥';
     $('.od-count strong').textContent = d.dates.length + ' of ' + total;
-    $('.od-count span').textContent = d.dates.length === 1 ? ' date unlocked' : ' dates unlocked';
+    $('.od-count span').textContent = ' dates unlocked';
     $('.od-bar i').style.width = Math.round(100 * d.dates.length / total) + '%';
     $('.od-mail').textContent = d.user.email + (d.user.phone ? ' · ' + d.user.phone : '');
     $('.od-news input').checked = !!d.user.news;
