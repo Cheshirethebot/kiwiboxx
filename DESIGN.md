@@ -115,7 +115,8 @@ the date on every `/dn/` page and in `templates/idea.html`, or phones keep their
 - Each section becomes one step: a button showing "Step 1 · start here" / "Step 2 of 5" / "Step 5 · last step",
   the section title and a one-line hint (its first sentence). Content stays in the HTML, so pages still work without JS.
 - Step 1 is open on a first visit; tapping a step opens it and closes the others. "Done, open step N" at the bottom
-  ticks the step (the heart turns into ✓) and opens the next one. Progress dots under the heading.
+  ticks the step (the heart turns into ✓) and opens the next one. Under the heading, one bar per step:
+  tap a bar to open that step; a crimson outline glides to the open step's bar, done bars fill crimson from the left.
 - Open and done steps are remembered per page in localStorage (same key as the page's other progress).
 - Classes are `is-open` / `is-done` (page 1's own script already uses `.done`).
 

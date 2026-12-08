@@ -228,10 +228,18 @@
     var n = secs.length;
     var intro = document.createElement('div');
     intro.className = 'steps-intro';
-    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s">Open one at a time, from top to bottom. Tap a step to see it.</p><div class="si-bar" aria-hidden="true"></div>';
+    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s">Open one at a time, from top to bottom. Tap a step to see it.</p><div class="si-bar" role="group" aria-label="Steps"><span class="si-glide" aria-hidden="true"></span></div>';
     secs[0].parentNode.insertBefore(intro, secs[0]);
-    var bar = intro.querySelector('.si-bar');
-    secs.forEach(function () { bar.appendChild(document.createElement('i')); });
+    var bar = intro.querySelector('.si-bar'), glide = bar.firstChild, dots = [];
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    function go(sec) { setTimeout(function () { sec.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); }, 80); }
+    secs.forEach(function (sec, i) {
+      var h = sec.querySelector('h2');
+      var d = document.createElement('button'); d.type = 'button'; d.className = 'si-dot';
+      d.setAttribute('aria-label', 'Step ' + (i + 1) + (h ? ': ' + h.textContent.trim() : ''));
+      d.addEventListener('click', function () { s.open = i; save2(); paint(); go(sec); });
+      bar.appendChild(d); dots.push(d);
+    });
     secs.forEach(function (sec, i) {
       var h = sec.querySelector('h2'); if (!h) return;
       var prev = sec.querySelector(':scope > p');
@@ -254,8 +262,7 @@
       btn.addEventListener('click', function () { s.open = s.open === i ? -1 : i; save2(); paint(); });
       next.firstChild.addEventListener('click', function () {
         s.done[i] = true; s.open = i < n - 1 ? i + 1 : -1; save2(); paint();
-        var target = secs[i < n - 1 ? i + 1 : i];
-        setTimeout(function () { target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 80);
+        go(secs[i < n - 1 ? i + 1 : i]);
       });
     });
     document.body.classList.add('has-steps');
@@ -267,12 +274,25 @@
         sec.classList.toggle('is-open', open); sec.classList.toggle('is-done', !!s.done[i]);
         var b = sec.querySelector('.step-tog'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
         var body = sec.querySelector('.step-body'); if (body) body.inert = !open;
-        bar.children[i].className = s.done[i] ? 'on' : (open ? 'cur' : '');
+        dots[i].className = 'si-dot' + (s.done[i] ? ' on' : '') + (open ? ' cur' : '');
+        dots[i].setAttribute('aria-current', open ? 'step' : 'false');
         if (!s.done[i]) all = false;
       });
       intro.classList.toggle('all', all);
+      place();
       intro.querySelector('.si-s').textContent = all ? 'All done. We hope it was a lovely evening ♥' : 'Open one at a time, from top to bottom. Tap a step to see it.';
     }
+    /* The crimson outline glides to the open step's dot (and hides when every step is closed). */
+    function place() {
+      var d = dots[s.open];
+      glide.classList.toggle('off', !d);
+      if (!d) return;
+      glide.style.width = d.offsetWidth + 'px';
+      glide.style.transform = 'translateX(' + d.offsetLeft + 'px)';
+    }
+    glide.classList.add('still');
     paint();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { glide.classList.remove('still'); }); });
+    addEventListener('resize', function () { glide.classList.add('still'); place(); requestAnimationFrame(function () { glide.classList.remove('still'); }); });
   })();
 })();
