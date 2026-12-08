@@ -412,3 +412,8 @@ html.acc-open,html.acc-open body{overflow:hidden}
 .od-acc .od-del summary{display:inline-block;list-style:none;padding:6px 0;background:none}
 .od-acc .od-del summary::-webkit-details-marker{display:none}
 .od-acc .od-del summary::after,.od-acc .od-del summary::before{content:none;display:none}
+
+/* A step that combines things done at the same time: each part under a small heading. */
+.idea-card h3.sub{font:500 17px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--dn-red);
+  margin:24px 0 8px;padding-top:18px;border-top:1.5px dashed rgba(230,0,61,.28)}
+.idea-card h3.sub.first{margin-top:14px;padding-top:0;border-top:0}

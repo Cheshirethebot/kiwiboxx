@@ -226,7 +226,7 @@
   (function () {
     var secs = [].slice.call(document.querySelectorAll('main.idea > section.idea-card'));
     if (!secs.length) return;
-    var sk = 'steps', s = st[sk] || {};
+    var sk = 'steps2', s = st[sk] || {};   // 'steps2': steps were combined on 8 Dec 2026, so older saved positions no longer match
     if (!s.done) s.done = [];
     if (!s.opened) s.opened = typeof s.open === 'number' && s.open >= 0 ? [s.open] : (s.open === -1 ? [] : [0]);
     if (typeof s.cur !== 'number') s.cur = s.opened.length ? s.opened[s.opened.length - 1] : -1;

@@ -121,6 +121,9 @@ the date on every `/dn/` page and in `templates/idea.html`, or phones keep their
 - Motion: opening and folding slide the height in JavaScript (Web Animations, works on older iPhones too), then the
   content fades and drops in; step cards below the screen rise in as they come into view. The crimson outline glides
   to the current step's bar; done bars fill crimson from the left. All of it is off with "reduce motion".
+- One step = one moment of the evening. Things done at the same time (a timer and a bingo card, rating while
+  eating, questions between songs, tips for the activity) are one step: a step title, a one-line lead that says what to
+  do, then each part under a small dashed-line heading (`<h3 class="sub">`, the first one `sub first`). 2–4 steps per date.
 - Open, current and done steps are remembered per page in localStorage (same key as the page's other progress).
 - Classes are `is-open` / `is-cur` / `is-done` (page 1's own script already uses `.done`).
 
