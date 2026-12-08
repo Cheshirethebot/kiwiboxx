@@ -1,0 +1,14 @@
+{
+  "name": "kiwiboxx-our-dates-api",
+  "private": true,
+  "description": "Accounts for thekiwiboxx.com: unlocked dates, couple photos and stories. Portable: Postgres + a photo folder + .env.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
+}
