@@ -114,11 +114,15 @@ the date on every `/dn/` page and in `templates/idea.html`, or phones keep their
 **Steps (built by `dn-extra.js` from each `section.idea-card`)**
 - Each section becomes one step: a button showing "Step 1 · start here" / "Step 2 of 5" / "Step 5 · last step",
   the section title and a one-line hint (its first sentence). Content stays in the HTML, so pages still work without JS.
-- Step 1 is open on a first visit; tapping a step opens it and closes the others. "Done, open step N" at the bottom
-  ticks the step (the heart turns into ✓) and opens the next one. Under the heading, one bar per step:
-  tap a bar to open that step; a crimson outline glides to the open step's bar, done bars fill crimson from the left.
-- Open and done steps are remembered per page in localStorage (same key as the page's other progress).
-- Classes are `is-open` / `is-done` (page 1's own script already uses `.done`).
+- Step 1 is open on a first visit. Scrolling down opens each step that isn't done yet once its title reaches the upper
+  half of the screen; scrolling up never opens or closes anything. Tapping a step title opens or folds it; tapping one
+  of the bars under "Your date in N steps" opens that step and scrolls to it. "Done, open step N" ticks the step
+  (the heart turns into ✓), folds it and opens the next.
+- Motion: opening and folding slide the height in JavaScript (Web Animations, works on older iPhones too), then the
+  content fades and drops in; step cards below the screen rise in as they come into view. The crimson outline glides
+  to the current step's bar; done bars fill crimson from the left. All of it is off with "reduce motion".
+- Open, current and done steps are remembered per page in localStorage (same key as the page's other progress).
+- Classes are `is-open` / `is-cur` / `is-done` (page 1's own script already uses `.done`).
 
 **Photos** (OpenArt project "Kiwiboxx website", folder "Date pages", model Nano Banana 2, 4:5):
 - One per date, made for its scene: a bright, warm lifestyle photo like the listing, a real-looking couple,

@@ -272,12 +272,9 @@ section.idea-card>h2:first-child::before{content:counter(step);flex:none;display
 .st-chev{grid-column:2;grid-row:1/4;align-self:center;width:34px;height:34px;border-radius:50%;background:var(--dn-blush) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23e6003d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transition:transform .3s ease}
 .is-open .st-chev{transform:rotate(180deg)}
 .is-open .st-hint{display:none}
-.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.is-open .step-body{grid-template-rows:1fr}
-.step-inner>*{transition:opacity .3s ease,transform .35s ease}
-.has-steps section:not(.is-open) .step-inner>*{opacity:0;transform:translateY(-8px)}
-.has-steps section.is-open .step-inner>*{transition-delay:.08s}
-.step-inner{overflow:hidden;min-height:0;padding:0 18px}
+.step-body{height:0;overflow:hidden}
+.is-open .step-body{height:auto}
+.step-inner{padding:0 18px}
 @media (min-width:480px){.step-inner{padding:0 26px}}
 .step-inner>:first-child{margin-top:2px}
 .step-next{padding:20px 0 22px}
@@ -286,8 +283,9 @@ section.idea-card>h2:first-child::before{content:counter(step);flex:none;display
 .has-steps section.is-done>h2:first-child::before{content:"\2713";font-size:18px}
 .has-steps section.is-done:not(.is-open){background:rgba(251,245,232,.78)}
 .has-steps section.is-done:not(.is-open) .st-title{color:var(--dn-soft)}
-.has-steps section.is-open{box-shadow:0 0 0 2px var(--dn-red),0 22px 36px -24px rgba(120,0,32,.65)}
-@media (prefers-reduced-motion:reduce){.step-body,.st-chev,.step-inner>*,.si-glide,.si-dot::before,.si-dot::after{transition:none}}
+.has-steps section.is-open{box-shadow:0 0 0 1.5px rgba(230,0,61,.35),0 22px 36px -24px rgba(120,0,32,.55);transition:box-shadow .3s ease}
+.has-steps section.is-cur{box-shadow:0 0 0 2px var(--dn-red),0 22px 36px -24px rgba(120,0,32,.65)}
+@media (prefers-reduced-motion:reduce){.st-chev,.si-glide,.si-dot::before,.si-dot::after,.has-steps section.is-open{transition:none}}
 
 @media (prefers-reduced-motion:reduce){
   .qcard,.coin-out,.check input,.t-bar i{transition:none}

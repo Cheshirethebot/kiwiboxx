@@ -219,25 +219,34 @@
   });
 
   /* Steps: the sections after the date description become one evening in order.
-     Each step is closed at first and shows its number, title and a one-line preview; one step is open at a time;
-     "Done, next step" ticks it off and opens the next. Which steps are done is kept on this phone. */
+     Each step is closed at first and shows its number, title and a one-line preview. Tapping a step (or its bar
+     at the top) opens it; scrolling down opens the next steps as they come up; "Done, open step N" ticks the step
+     off, folds it and opens the next. Opening and closing slide (height animated in JS, so every browser shows it).
+     Which steps are open and done is kept on this phone. */
   (function () {
     var secs = [].slice.call(document.querySelectorAll('main.idea > section.idea-card'));
     if (!secs.length) return;
-    var sk = 'steps', s = st[sk] || { done: [], open: 0 };
-    var n = secs.length;
+    var sk = 'steps', s = st[sk] || {};
+    if (!s.done) s.done = [];
+    if (!s.opened) s.opened = typeof s.open === 'number' && s.open >= 0 ? [s.open] : (s.open === -1 ? [] : [0]);
+    if (typeof s.cur !== 'number') s.cur = s.opened.length ? s.opened[s.opened.length - 1] : -1;
+    delete s.open;
+    var n = secs.length, bodies = [], inners = [];
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    var EASE = 'cubic-bezier(.2,.85,.25,1)';
     var intro = document.createElement('div');
     intro.className = 'steps-intro';
-    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s">Open one at a time, from top to bottom. Tap a step to see it.</p><div class="si-bar" role="group" aria-label="Steps"><span class="si-glide" aria-hidden="true"></span></div>';
+    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s"></p><div class="si-bar" role="group" aria-label="Steps"><span class="si-glide" aria-hidden="true"></span></div>';
     secs[0].parentNode.insertBefore(intro, secs[0]);
     var bar = intro.querySelector('.si-bar'), glide = bar.firstChild, dots = [];
-    var still = matchMedia('(prefers-reduced-motion: reduce)');
-    function go(sec) { setTimeout(function () { sec.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); }, 80); }
+    function isOpen(i) { return s.opened.indexOf(i) >= 0; }
+    function go(sec, wait) { setTimeout(function () { sec.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); }, wait || 80); }
+
     secs.forEach(function (sec, i) {
       var h = sec.querySelector('h2');
       var d = document.createElement('button'); d.type = 'button'; d.className = 'si-dot';
       d.setAttribute('aria-label', 'Step ' + (i + 1) + (h ? ': ' + h.textContent.trim() : ''));
-      d.addEventListener('click', function () { s.open = i; save2(); paint(); go(sec); });
+      d.addEventListener('click', function () { open(i); go(sec, still.matches ? 0 : 120); });
       bar.appendChild(d); dots.push(d);
     });
     secs.forEach(function (sec, i) {
@@ -249,6 +258,7 @@
       var inner = document.createElement('div'); inner.className = 'step-inner';
       while (h.nextSibling) inner.appendChild(h.nextSibling);
       body.appendChild(inner); sec.appendChild(body);
+      bodies[i] = body; inners[i] = inner;
       var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'step-tog';
       btn.setAttribute('aria-controls', body.id);
       btn.innerHTML = '<span class="st-when">' + (i === 0 ? 'Step 1 · start here' : i === n - 1 ? 'Step ' + n + ' · last step' : 'Step ' + (i + 1) + ' of ' + n) + '</span>' +
@@ -259,32 +269,55 @@
       var next = document.createElement('div'); next.className = 'step-next';
       next.innerHTML = '<button type="button" class="btn btn-ghost">' + (i < n - 1 ? 'Done, open step ' + (i + 2) : 'Done, that was our date ♥') + '</button>';
       inner.appendChild(next);
-      btn.addEventListener('click', function () { s.open = s.open === i ? -1 : i; save2(); paint(); });
+      btn.addEventListener('click', function () { if (isOpen(i)) close(i); else open(i); });
       next.firstChild.addEventListener('click', function () {
-        s.done[i] = true; s.open = i < n - 1 ? i + 1 : -1; save2(); paint();
-        go(secs[i < n - 1 ? i + 1 : i]);
+        s.done[i] = true;
+        close(i);
+        if (i < n - 1) { open(i + 1); go(secs[i + 1], still.matches ? 0 : 200); }
+        else { s.cur = -1; save2(); paint(); go(secs[i], 200); }
       });
     });
     document.body.classList.add('has-steps');
     function save2() { st[sk] = s; save(); }
+
+    /* Height slides from 0 to the content (or back), then the content fades and drops in. */
+    function animateBody(i, opening) {
+      var body = bodies[i], inner = inners[i]; if (!body || still.matches || !body.animate) return;
+      var h = inner.scrollHeight;
+      body.getAnimations().forEach(function (a) { a.cancel(); });
+      body.animate(opening ? [{ height: '0px' }, { height: h + 'px' }] : [{ height: h + 'px' }, { height: '0px' }],
+        { duration: Math.min(620, 260 + h * 0.35), easing: EASE });
+      if (opening) inner.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 380, delay: 90, easing: 'ease-out', fill: 'backwards' });
+    }
+    function open(i) {
+      if (!isOpen(i)) { s.opened.push(i); s.cur = i; save2(); paint(); animateBody(i, true); }
+      else { s.cur = i; save2(); paint(); }
+    }
+    function close(i) {
+      if (!isOpen(i)) return;
+      s.opened = s.opened.filter(function (x) { return x !== i; });
+      if (s.cur === i) s.cur = s.opened.length ? s.opened[s.opened.length - 1] : -1;
+      save2(); paint(); animateBody(i, false);
+    }
     function paint() {
       var all = true;
       secs.forEach(function (sec, i) {
-        var open = s.open === i;
-        sec.classList.toggle('is-open', open); sec.classList.toggle('is-done', !!s.done[i]);
-        var b = sec.querySelector('.step-tog'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
-        var body = sec.querySelector('.step-body'); if (body) body.inert = !open;
-        dots[i].className = 'si-dot' + (s.done[i] ? ' on' : '') + (open ? ' cur' : '');
-        dots[i].setAttribute('aria-current', open ? 'step' : 'false');
+        var o = isOpen(i);
+        sec.classList.toggle('is-open', o); sec.classList.toggle('is-done', !!s.done[i]); sec.classList.toggle('is-cur', s.cur === i);
+        var b = sec.querySelector('.step-tog'); if (b) b.setAttribute('aria-expanded', o ? 'true' : 'false');
+        if (bodies[i]) bodies[i].inert = !o;
+        dots[i].className = 'si-dot' + (s.done[i] ? ' on' : '') + (s.cur === i ? ' cur' : '');
+        dots[i].setAttribute('aria-current', s.cur === i ? 'step' : 'false');
         if (!s.done[i]) all = false;
       });
       intro.classList.toggle('all', all);
       place();
-      intro.querySelector('.si-s').textContent = all ? 'All done. We hope it was a lovely evening ♥' : 'Open one at a time, from top to bottom. Tap a step to see it.';
+      intro.querySelector('.si-s').textContent = all ? 'All done. We hope it was a lovely evening ♥' : 'Go from top to bottom: the next step opens as you scroll. Tap a bar to jump.';
     }
-    /* The crimson outline glides to the open step's dot (and hides when every step is closed). */
+    /* The crimson outline glides to the current step's bar (and hides when no step is open). */
     function place() {
-      var d = dots[s.open];
+      var d = dots[s.cur];
       glide.classList.toggle('off', !d);
       if (!d) return;
       glide.style.width = d.offsetWidth + 'px';
@@ -294,5 +327,31 @@
     paint();
     requestAnimationFrame(function () { requestAnimationFrame(function () { glide.classList.remove('still'); }); });
     addEventListener('resize', function () { glide.classList.add('still'); place(); requestAnimationFrame(function () { glide.classList.remove('still'); }); });
+
+    /* Scrolling down: each step card rises in as it comes up, and a closed step that isn't done yet opens
+       by itself once its title reaches the upper part of the screen. Scrolling up never opens or closes anything. */
+    if (!('IntersectionObserver' in window)) return;
+    var lastY = scrollY, down = false;
+    addEventListener('scroll', function () { down = scrollY > lastY; lastY = scrollY; }, { passive: true });
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        if (still.matches || !e.target.animate || e.boundingClientRect.top < innerHeight * 0.5) return;
+        e.target.animate([{ opacity: 0, transform: 'translateY(26px) scale(.98)' }, { opacity: 1, transform: 'none' }],
+          { duration: 520, easing: EASE });
+      });
+    }, { threshold: 0.05 });
+    var reach = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = secs.indexOf(e.target);
+        if (!e.isIntersecting || !down || isOpen(i) || s.done[i]) return;
+        open(i);
+      });
+    }, { rootMargin: '0px 0px -45% 0px', threshold: 0 });
+    secs.forEach(function (sec) {
+      if (sec.getBoundingClientRect().top > innerHeight) seen.observe(sec);
+      reach.observe(sec);
+    });
   })();
 })();
