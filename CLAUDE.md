@@ -17,6 +17,10 @@ Things to keep right (Kyrylo's responsibility):
   Dot-files are never published. Check what is live at `/_deploy.json`.
 - Static site: HTML, CSS, JS, images. If a framework or build step is added, its build output
   is committed into `public/` (no server-side code, no Node server).
+- One exception, kept apart: `api/` is the "Our dates" accounts service (api.thekiwiboxx.com; owner, 8 Dec 2026).
+  It is never published with the site; it runs as its own container with its own database and photo folder, so it
+  can move hosts on its own (see `api/README.md`). Pages talk to it only through `public/assets/account.js`.
+  After adding a date page, run `python3 tools/make_dates_manifest.py` so the service accepts it.
 - This repo is public: never commit secrets, API keys or customer data. Anything needing a key
   (forms, emails) posts to an n8n webhook Logivault provides.
 - The server serves `public/404.html` for missing pages.
@@ -26,6 +30,8 @@ Things to keep right (Kyrylo's responsibility):
   `<code>` = 6 random characters (Kyrylo's decision, 5 Dec 2026): every date is a surprise and must open only
   from its own QR code, never by guessing or changing the number. New pages: `python3 tools/new_idea.py <n>`.
 - Never link idea pages to each other, from the fallback or from any other page; keep them `noindex`.
+  Only exception: the logged-in "Our dates" map (`/our-dates/`) links to the dates that couple has scanned itself,
+  built in the browser from their account; no static page lists or links date addresses.
 - Any other address under `/dn/` shows `public/dn/index.html` (server rule), never a 404.
   Keep that page friendly and generic (it must not list or hint at other dates).
 - Printed URLs are permanent: never rename, move or delete `public/dn/<n>-<code>/` pages or `public/dn/index.html`.
