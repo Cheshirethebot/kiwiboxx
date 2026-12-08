@@ -91,3 +91,24 @@ Amazon buttons and the listing bullets → description + details box → A+ imag
 Texts come from the Amazon listings (keyword lists left out). Images live in `assets/img/p/` (WebP, < 200 KB).
 Images follow the Amazon listing (the Beer & Jerky set shows the snack brands it contains); explicit Kamasutra images are left out or blurred.
 Home page cards link to the product page (the whole card is clickable; store buttons stay separate).
+
+## Date idea pages (/dn/)
+
+All 52 pages share `public/assets/dn-extra.css` (layout, panels and every interactive part) and
+`dn-extra.js`. A page's own `<style>` only sets its background photo: `.bg{background-image:url(...)}`
+(page 1 also keeps its candle). Don't copy shared rules back into a page.
+
+- **Panels**: blush glass (`--glass`) over the photo, radius 28, blur 20. Inside a panel, rows, cards and
+  fields are `--paper` with a `--rim` hairline.
+- **Steps**: every `section.idea-card` gets a numbered badge before its first `h2`, because the sections run
+  in the order of the evening. The intro card (a `div`) has none.
+- **Labels**: sentence case, no uppercase tracking on these pages.
+- **Buttons**: one main action per row in `.btn-primary`; the alternative in `.btn-ghost`; small actions
+  (Back, Reset, Play again) go in `<p class="hint">` and render as quiet text buttons.
+- **Checklist** (`ul.check`): custom 28 px tick boxes; the row turns `--kiwi-pale` when ticked; a progress bar
+  ("2 of 4 ready") is added above the list by the script.
+- **Card decks** (`.qcard`): styled like the printed scratch card, with an inner frame and a small pile underneath.
+  Next slides the card left, Back slides it right. A draw pile shows a green kiwi-seed card back until the first draw.
+- **Colors added for these pages**: `--rose #c4485f` (hearts, "different" answers), `--paper #fffdf9`.
+- Motion only answers a tap and respects `prefers-reduced-motion`.
+
