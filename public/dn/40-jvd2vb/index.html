@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-40-kayaking-or-a-boat-ride.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn40">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #40</span>
     <h1>Kayaking or a Boat Ride</h1>
+    <p class="lead-w">In a two-person kayak you can't win alone: paddle out of rhythm and you go in circles. It's the most honest teamwork test there is, and also very funny.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,62 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="prep-h">
+    <h2 id="prep-h">Before you go</h2>
+    <p class="muted">Tick things off as you get ready.</p>
+    <ul class="check" data-id="prep">
+      <li><label><input type="checkbox"><span>Book a kayak or boat rental in advance</span></label></li>
+      <li><label><input type="checkbox"><span>Pack sunscreen, water and a light snack in a dry bag</span></label></li>
+      <li><label><input type="checkbox"><span>Dress in layers you don't mind getting wet</span></label></li>
+      <li><label><input type="checkbox"><span>Life jackets on, always: rental places provide them</span></label></li>
+    </ul>
+    <p class="ready">Ready to push off. Find your rhythm.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="m-h">
+    <h2 id="m-h">Three missions on the water</h2>
+    <p class="muted">Do them in any order. Tap when a mission is done.</p>
+    <ol class="missions" data-id="missions">
+      <li>
+        <h3>Silent paddling</h3>
+        <p>Paddle for 3 minutes without a single word. Steer only by touch and looks.</p>
+        <button class="btn btn-primary btn-sm" type="button">Mission done ✓</button>
+      </li>
+      <li>
+        <h3>Switch the captain</h3>
+        <p>The person in the back steers. The one in front only paddles and is not allowed to give advice. After 5 minutes, swap roles.</p>
+        <button class="btn btn-primary btn-sm" type="button">Mission done ✓</button>
+      </li>
+      <li>
+        <h3>Stop in the middle</h3>
+        <p>Put the paddles down and drift for a moment. Each of you names one thing you see that the other hasn't noticed.</p>
+        <button class="btn btn-primary btn-sm" type="button">Mission done ✓</button>
+      </li>
+    </ol>
+    <p class="all-done">All three done. You make a great crew.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="q-h">
+    <h2 id="q-h">Back on shore</h2>
+    <p class="muted">Sit down, catch your breath and talk it over.</p>
+    <div class="flip" data-id="shore" data-items='["Who was the real captain today?","When did we finally find our rhythm?","What was the funniest moment on the water?","Where should we paddle next time?"]'>
+      <div class="qmeta"><span class="qnum">Question 1 of 4</span></div>
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns">
+        <button class="btn btn-ghost back" type="button">Back</button>
+        <button class="btn btn-primary next" type="button">Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="fin-h">
+    <h2 id="fin-h">One photo from the water</h2>
+    <p>Before you return the boat, take one photo: just the tips of your kayaks and the water ahead. No faces needed.</p>
+    <p class="note">Call it “Same direction”. It's a quiet reminder of today.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

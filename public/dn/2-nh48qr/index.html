@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-2-our-first-chapter.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn2">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #2</span>
     <h1>Our First Chapter</h1>
+    <p class="lead-w">You've told the story of how you met many times, to friends and family. Tonight you tell it to each other, from both sides. You'll be surprised how differently two people can remember the same day.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,56 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="prep-h">
+    <h2 id="prep-h">Before you start</h2>
+    <p class="muted">Ten minutes of preparation. Tick things off as you go.</p>
+    <ul class="check" data-id="prep">
+      <li><label><input type="checkbox"><span>Find old photos or chat screenshots from your first weeks</span></label></li>
+      <li><label><input type="checkbox"><span>Pour two glasses of whatever you drank on your first date</span></label></li>
+      <li><label><input type="checkbox"><span>Grab two small pieces of paper and two pens</span></label></li>
+      <li><label><input type="checkbox"><span>Phones on silent, face down</span></label></li>
+    </ul>
+    <p class="ready">All set. Sit close and open the first chapter.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Two sides of the story</h2>
+    <p class="muted">Eight moments from your beginning. For each one:</p>
+    <ol class="steps">
+      <li>Both of you secretly write your answer on paper.</li>
+      <li>Count to three and show your answers at the same time.</li>
+      <li>Tell the story behind it, then tap whether you remembered it the same way.</li>
+    </ol>
+    <div class="compare" data-id="cmp" data-score="You remembered {s} moments the same way. The other {d} are your story told from two sides, and that is the best part."
+      data-items='["What was the very first thing you noticed about me?","What did you think I thought of you at first?","Who texted first, and what did it say?","What did you tell your best friend about me after our first date?","Which moment made you think: oh no, I really like this person?","What was the most awkward moment of our first weeks?","What small detail from those days do you still remember?","When did you first feel: this is us now?"]'>
+      <div class="deck">
+        <div class="qmeta"><span class="qnum">Moment 1 of 8</span><span class="pill">Write, then reveal</span></div>
+        <div class="qcard" aria-live="polite"></div>
+        <div class="qbtns">
+          <button class="btn btn-ghost same" type="button">Same answer</button>
+          <button class="btn btn-ghost diff" type="button">Different answer</button>
+        </div>
+        <div class="dots" aria-hidden="true"></div>
+        <p class="hint"><button class="btn btn-ghost btn-sm back" type="button">Back</button></p>
+      </div>
+      <div class="score">
+        <h2>Your first chapter</h2>
+        <div class="score-n"></div>
+        <p class="score-t"></p>
+        <p class="hint"><button class="btn btn-ghost btn-sm again" type="button">Play again</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="fin-h">
+    <h2 id="fin-h">Write the first line</h2>
+    <p>Imagine someone is writing a book about the two of you. Each of you writes the very first sentence of that book on a piece of paper.</p>
+    <p>Swap the papers and read them out loud to each other.</p>
+    <p class="note">Keep both notes somewhere safe. One day you'll read them again and smile at how your story began.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

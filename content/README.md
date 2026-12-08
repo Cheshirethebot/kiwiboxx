@@ -1,0 +1,10 @@
+# Extra content for date idea pages
+
+`content/dn/<n>.html` holds the extended part of the page for date idea *n*
+(intro line, checklists, interactive cards, final ritual). It is not published
+by itself: the page generator puts it into `public/dn/<n>-<code>/index.html`.
+
+File layout: the intro paragraph (`<p class="lead-w">…</p>`) first, then a line
+`<!-- sections -->`, then the `<section class="idea-card">` blocks.
+Interactive parts use `public/assets/dn-extra.css` and `public/assets/dn-extra.js`.
+Never link one date page to another.
