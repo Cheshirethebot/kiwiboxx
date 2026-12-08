@@ -100,6 +100,8 @@ Amazon listing images in `public/assets/img/p/dnsc-*`), not the kiwi-green site 
 All 52 pages share `public/assets/dn-extra.css` (layout, panels and every interactive part) and
 `dn-extra.js`. A page's own `<style>` only sets its photo: `.bg{background-image:url(/assets/img/dn/photo-<n>-<slug>.webp)}`
 (page 1 also keeps its candle). Don't copy shared rules back into a page.
+The links to `site.css`, `dn-extra.css` and `dn-extra.js` carry `?v=<date>`: after changing one of those files, raise
+the date on every `/dn/` page and in `templates/idea.html`, or phones keep their saved old copy.
 
 **Page layout** (top to bottom, like the listing's main image):
 1. Crimson banner with rounded bottom: kiwi mark, the handwritten line "✦ Date night idea #n ✦", the title in
