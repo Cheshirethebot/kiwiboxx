@@ -1,0 +1,3 @@
+Prompt used for each date photo (OpenArt, Nano Banana 2, 4:5, 2K). {scene}, {light} and {acc} change per date.
+
+Bright, warm lifestyle photograph for a couples date-night card game: {scene}. {light}, airy and fresh, natural skin tones, a few soft pink and crimson red accents ({acc}). Candid, genuine emotion, wholesome, shallow depth of field, editorial Amazon lifestyle photo quality. No text, no logos, no brand names.

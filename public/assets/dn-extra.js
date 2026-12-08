@@ -6,10 +6,28 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function items(el) { try { return JSON.parse(el.getAttribute('data-items')); } catch (e) { return []; } }
   function q(el, s) { return el.querySelector(s); }
-  function swap(card, text) {
-    card.classList.add('swap');
-    setTimeout(function () { card.textContent = text; card.classList.remove('swap'); }, 180);
+  /* Card change: the old card slides away (left for forward, right for back), the new one comes in. */
+  function swap(card, text, back) {
+    var c = back ? 'out-back' : 'out';
+    card.classList.add(c);
+    setTimeout(function () { card.textContent = text; card.classList.remove(c); }, 200);
   }
+
+  /* Checklist progress: segments + "2 of 4 ready" above every checklist */
+  [].forEach.call(document.querySelectorAll('ul.check'), function (ul) {
+    var boxes = ul.querySelectorAll('input'), bar = document.createElement('div'), segs = '';
+    [].forEach.call(boxes, function () { segs += '<i></i>'; });
+    bar.className = 'check-bar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span class="segs">' + segs + '</span><span class="cnt"></span>';
+    ul.parentNode.insertBefore(bar, ul);
+    function paint() {
+      var n = 0;
+      [].forEach.call(boxes, function (b, i) { bar.firstChild.children[i].className = b.checked ? 'on' : ''; if (b.checked) n++; });
+      bar.lastChild.textContent = n + ' of ' + boxes.length + ' ready';
+    }
+    ul.addEventListener('change', paint);
+    setTimeout(paint, 0);
+  });
 
   /* Checklists: <ul class="check" data-id="…"> inside a section with <p class="ready"> */
   [].forEach.call(document.querySelectorAll('.check[data-id]'), function (ul) {
@@ -33,7 +51,7 @@
     var card = q(box, '.qcard'), num = q(box, '.qnum'), dots = q(box, '.dots');
     var tpl = box.getAttribute('data-score') || '{s} of {n}';
     Q.forEach(function () { dots.appendChild(document.createElement('i')); });
-    function render(anim) {
+    function render(anim, back) {
       box.classList.toggle('finished', s.pos >= Q.length);
       [].forEach.call(dots.children, function (d, i) {
         d.className = (s.res[i] === 1 ? 'same' : s.res[i] === 0 ? 'diff' : '') + (i === s.pos ? ' cur' : '');
@@ -45,13 +63,13 @@
         return;
       }
       num.textContent = (box.getAttribute('data-label') || 'Moment') + ' ' + (s.pos + 1) + ' of ' + Q.length;
-      if (anim) swap(card, Q[s.pos]); else card.textContent = Q[s.pos];
+      if (anim) swap(card, Q[s.pos], back); else card.textContent = Q[s.pos];
       q(box, '.back').disabled = s.pos === 0;
     }
     function answer(v) { s.res[s.pos] = v; s.pos++; st[id] = s; save(); render(true); }
     q(box, '.same').addEventListener('click', function () { answer(1); });
     q(box, '.diff').addEventListener('click', function () { answer(0); });
-    q(box, '.back').addEventListener('click', function () { if (s.pos > 0) { s.pos--; st[id] = s; save(); render(true); } });
+    q(box, '.back').addEventListener('click', function () { if (s.pos > 0) { s.pos--; st[id] = s; save(); render(true, true); } });
     q(box, '.again').addEventListener('click', function () { s = { pos: 0, res: [] }; st[id] = s; save(); render(true); });
     render(false);
   });
@@ -60,12 +78,12 @@
   [].forEach.call(document.querySelectorAll('.flip[data-id]'), function (box) {
     var id = box.getAttribute('data-id'), Q = items(box), pos = st[id] || 0;
     var card = q(box, '.qcard'), num = q(box, '.qnum'), back = q(box, '.back'), next = q(box, '.next');
-    function render(anim) {
+    function render(anim, bk) {
       num.textContent = 'Question ' + (pos + 1) + ' of ' + Q.length;
-      if (anim) swap(card, Q[pos]); else card.textContent = Q[pos];
+      if (anim) swap(card, Q[pos], bk); else card.textContent = Q[pos];
       back.disabled = pos === 0; next.disabled = pos === Q.length - 1;
     }
-    back.addEventListener('click', function () { if (pos > 0) { pos--; st[id] = pos; save(); render(true); } });
+    back.addEventListener('click', function () { if (pos > 0) { pos--; st[id] = pos; save(); render(true, true); } });
     next.addEventListener('click', function () { if (pos < Q.length - 1) { pos++; st[id] = pos; save(); render(true); } });
     render(false);
   });
@@ -78,7 +96,7 @@
       var all = true;
       [].forEach.call(lis, function (li, i) {
         li.classList.toggle('done', !!done[i]);
-        var b = q(li, '.btn'); b.textContent = done[i] ? 'Done ✓ (tap to undo)' : 'Mission done ✓';
+        var b = q(li, '.btn'); b.textContent = done[i] ? 'Done ✓' : 'Mark as done';
         b.setAttribute('aria-pressed', done[i] ? 'true' : 'false');
         if (!done[i]) all = false;
       });
@@ -94,8 +112,10 @@
   [].forEach.call(document.querySelectorAll('.timer-box[data-id]'), function (box) {
     var total = +box.getAttribute('data-secs') || 60, left = total, iv = null;
     var t = q(box, '.t-time'), start = q(box, '.t-start'), done = box.getAttribute('data-done') || 'Time is up';
+    var bar = document.createElement('div'); bar.className = 't-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+    t.parentNode.insertBefore(bar, t.nextSibling);
     function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = ('0' + (s % 60)).slice(-2); return h ? h + ':' + ('0' + m).slice(-2) + ':' + x : m + ':' + x; }
-    function show() { t.textContent = left > 0 ? fmt(left) : done; box.classList.toggle('t-over', left <= 0); }
+    function show() { t.textContent = left > 0 ? fmt(left) : done; box.classList.toggle('t-over', left <= 0); box.style.setProperty('--p', (total - left) / total); }
     function stop() { clearInterval(iv); iv = null; start.textContent = left < total && left > 0 ? 'Continue' : 'Start'; }
     start.addEventListener('click', function () {
       if (iv) { stop(); return; }
@@ -115,6 +135,7 @@
     function render(anim) {
       var txt = s.cur < 0 ? (box.getAttribute('data-empty') || 'Tap the button to draw a card') : Q[s.cur];
       if (anim) swap(card, txt); else card.textContent = txt;
+      if (anim) setTimeout(function () { card.classList.toggle('face-down', s.cur < 0); }, 200); else card.classList.toggle('face-down', s.cur < 0);
       var n = Q.length - s.used.length;
       left.textContent = n + (n === 1 ? ' card' : ' cards') + ' left in the pile';
       btn.textContent = n ? (s.cur < 0 ? 'Draw a card' : 'Draw the next card') : 'Shuffle the pile again';
@@ -196,4 +217,62 @@
       setTimeout(function () { out.classList.remove('spin'); out.textContent = Q[Math.floor(Math.random() * Q.length)]; }, 600);
     });
   });
+
+  /* Steps: the sections after the date description become one evening in order.
+     Each step is closed at first and shows its number, title and a one-line preview; one step is open at a time;
+     "Done, next step" ticks it off and opens the next. Which steps are done is kept on this phone. */
+  (function () {
+    var secs = [].slice.call(document.querySelectorAll('main.idea > section.idea-card'));
+    if (!secs.length) return;
+    var sk = 'steps', s = st[sk] || { done: [], open: 0 };
+    var n = secs.length;
+    var intro = document.createElement('div');
+    intro.className = 'steps-intro';
+    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s">Open one at a time, from top to bottom. Tap a step to see it.</p><div class="si-bar" aria-hidden="true"></div>';
+    secs[0].parentNode.insertBefore(intro, secs[0]);
+    var bar = intro.querySelector('.si-bar');
+    secs.forEach(function () { bar.appendChild(document.createElement('i')); });
+    secs.forEach(function (sec, i) {
+      var h = sec.querySelector('h2'); if (!h) return;
+      var prev = sec.querySelector(':scope > p');
+      var hint = prev ? prev.textContent.trim() : '';
+      if (hint.length > 70) hint = hint.slice(0, 68).replace(/\s+\S*$/, '') + '…';
+      var body = document.createElement('div'); body.className = 'step-body'; body.id = 'step-b' + i;
+      var inner = document.createElement('div'); inner.className = 'step-inner';
+      while (h.nextSibling) inner.appendChild(h.nextSibling);
+      body.appendChild(inner); sec.appendChild(body);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'step-tog';
+      btn.setAttribute('aria-controls', body.id);
+      btn.innerHTML = '<span class="st-when">' + (i === 0 ? 'Step 1 · start here' : i === n - 1 ? 'Step ' + n + ' · last step' : 'Step ' + (i + 1) + ' of ' + n) + '</span>' +
+        '<span class="st-title"></span><span class="st-hint"></span><span class="st-chev" aria-hidden="true"></span>';
+      btn.querySelector('.st-title').textContent = h.textContent;
+      btn.querySelector('.st-hint').textContent = hint;
+      h.textContent = ''; h.appendChild(btn);
+      var next = document.createElement('div'); next.className = 'step-next';
+      next.innerHTML = '<button type="button" class="btn btn-ghost">' + (i < n - 1 ? 'Done, open step ' + (i + 2) : 'Done, that was our date ♥') + '</button>';
+      inner.appendChild(next);
+      btn.addEventListener('click', function () { s.open = s.open === i ? -1 : i; save2(); paint(); });
+      next.firstChild.addEventListener('click', function () {
+        s.done[i] = true; s.open = i < n - 1 ? i + 1 : -1; save2(); paint();
+        var target = secs[i < n - 1 ? i + 1 : i];
+        setTimeout(function () { target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 80);
+      });
+    });
+    document.body.classList.add('has-steps');
+    function save2() { st[sk] = s; save(); }
+    function paint() {
+      var all = true;
+      secs.forEach(function (sec, i) {
+        var open = s.open === i;
+        sec.classList.toggle('is-open', open); sec.classList.toggle('is-done', !!s.done[i]);
+        var b = sec.querySelector('.step-tog'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var body = sec.querySelector('.step-body'); if (body) body.inert = !open;
+        bar.children[i].className = s.done[i] ? 'on' : (open ? 'cur' : '');
+        if (!s.done[i]) all = false;
+      });
+      intro.classList.toggle('all', all);
+      intro.querySelector('.si-s').textContent = all ? 'All done. We hope it was a lovely evening ♥' : 'Open one at a time, from top to bottom. Tap a step to see it.';
+    }
+    paint();
+  })();
 })();
