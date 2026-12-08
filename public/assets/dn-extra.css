@@ -12,8 +12,8 @@
   --dn-cream:#fbf5e8;    /* the card stock */
   --dn-ink:#2a1216;      /* body text */
   --dn-soft:#74505a;     /* secondary text (4.5:1 on cream) */
-  --glass:rgba(251,245,232,.84);
-  --paper:#fffdf8;
+  --glass:var(--dn-cream);
+  --paper:#ffffff;
   --rim:rgba(42,18,22,.10);
   --rose:var(--dn-red);
   --focus:0 0 0 3px #fff,0 0 0 6px var(--dn-pink);
@@ -25,28 +25,39 @@
 @font-face{font-family:"Oswald";src:url(/assets/fonts/oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
 @font-face{font-family:"Kalam";src:url(/assets/fonts/kalam.woff2) format("woff2");font-weight:400;font-display:swap}
 
-/* ---------- Page ---------- */
-body{background:#2a1a12}
-.bg{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;transform:translateZ(0);background:#2a1a12 center bottom/cover no-repeat}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.6) 0%,rgba(20,12,8,.28) 42%,rgba(20,12,8,.5) 100%)}
-.idea{max-width:560px;margin:0 auto;padding:36px 16px 56px;counter-reset:step;color:var(--dn-ink)}
+/* ---------- Page: the listing's look ----------
+   Pink page with soft hearts and sparkles (OpenArt, bg-pattern.webp), a crimson banner with the title,
+   the date photo in a cream-edged heart, cream cards below. */
+html{background:var(--dn-pink)}
+body{background:var(--dn-pink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--dn-pink) url(/assets/img/dn/bg-pattern.webp) center top/cover no-repeat;pointer-events:none}
+.idea{max-width:560px;margin:0 auto;padding:0 16px 56px;counter-reset:step;color:var(--dn-ink)}
 @media (min-width:480px){.idea{padding-left:var(--pad);padding-right:var(--pad)}}
 
-.idea-top{text-align:center;color:var(--white);padding:0 4px}
-.idea-top .mark{width:56px;height:56px;margin:0 auto 18px;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
-.idea-top .tag{background:none;padding:0;border-radius:0;color:var(--dn-pink);text-transform:none;letter-spacing:0;
-  font:400 22px/1.2 var(--script);text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.idea-top .tag::before,.idea-top .tag::after{content:"\2726";font-family:var(--display);font-size:14px;vertical-align:4px;margin:0 8px;color:var(--white)}
+/* Crimson banner, rounded at the bottom like the top of the listing's main image */
+.idea-top{position:relative;text-align:center;color:var(--dn-cream);background:var(--dn-red);margin:0 -16px;padding:26px 22px 92px;border-radius:0 0 44px 44px}
+@media (min-width:480px){.idea-top{margin:0 calc(var(--pad) * -1)}}
+@media (min-width:600px){.idea-top{margin:0;border-radius:0 0 48px 48px}}
+.idea-top .mark{width:48px;height:48px;margin:0 auto 12px;display:block}
+.idea-top .tag{background:none;padding:0;border-radius:0;color:var(--dn-pink);text-transform:none;letter-spacing:0;font:400 22px/1.2 var(--script)}
+.idea-top .tag::before,.idea-top .tag::after{content:"\2726";font-size:13px;vertical-align:4px;margin:0 8px;color:var(--dn-cream)}
 .idea h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(42px,12vw,60px);line-height:1;letter-spacing:.005em;
-  margin:8px 0 0;color:var(--white);text-shadow:0 2px 24px rgba(0,0,0,.45);text-wrap:balance}
-.lead-w{color:rgba(255,255,255,.92);text-align:center;font-size:18px;line-height:1.5;margin:14px auto 0;max-width:28em;
-  text-shadow:0 1px 12px rgba(0,0,0,.55);text-wrap:pretty}
+  margin:6px 0 0;color:var(--dn-cream);text-wrap:balance}
+.lead-w{color:var(--dn-cream);text-align:center;font:400 20px/1.35 var(--script);margin:12px auto 0;max-width:24em;text-wrap:pretty}
 
-/* Glass panels */
-.idea-card{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
-  border:1px solid rgba(255,255,255,.5);border-radius:28px;padding:26px 20px 24px;margin-top:20px;
-  box-shadow:0 18px 40px -24px rgba(20,12,8,.55)}
-.idea-top+.idea-card{margin-top:28px}
+/* The date photo in a heart, overlapping the banner */
+.photo{position:relative;z-index:1;width:min(92%,420px);margin:-74px auto 0;filter:drop-shadow(0 18px 22px rgba(120,0,32,.35))}
+.photo .heart{aspect-ratio:100/90;background:var(--dn-cream);padding:9px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 89C50 89 4 60 1 31 -1 13 11 1 26 1 37 1 45 7 50 16 55 7 63 1 74 1 89 1 101 13 99 31 96 60 50 89 50 89Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 89C50 89 4 60 1 31 -1 13 11 1 26 1 37 1 45 7 50 16 55 7 63 1 74 1 89 1 101 13 99 31 96 60 50 89 50 89Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.photo .bg{width:100%;height:100%;background-color:var(--dn-blush);background-position:center 40%;background-size:cover;background-repeat:no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 89C50 89 4 60 1 31 -1 13 11 1 26 1 37 1 45 7 50 16 55 7 63 1 74 1 89 1 101 13 99 31 96 60 50 89 50 89Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 89C50 89 4 60 1 31 -1 13 11 1 26 1 37 1 45 7 50 16 55 7 63 1 74 1 89 1 101 13 99 31 96 60 50 89 50 89Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* sparkles around the heart */
+.photo::before,.photo::after{content:"\2726";position:absolute;color:var(--dn-cream);font-size:28px;line-height:1;z-index:2}
+.photo::before{left:-2%;top:44%}
+.photo::after{right:0;top:6%;font-size:20px;color:var(--dn-red)}
+
+/* Cream cards */
+.idea-card{position:relative;background:var(--dn-cream);border-radius:28px;padding:26px 20px 24px;margin-top:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 16px 30px -22px rgba(120,0,32,.55)}
+.photo+.idea-card{margin-top:22px}
 @media (min-width:480px){.idea-card{padding:30px 28px 28px}}
 .idea-card p{margin:0 0 14px}
 .idea-card p:last-child{margin-bottom:0}
@@ -62,7 +73,7 @@ section.idea-card>h2:first-child::before{content:counter(step);flex:none;display
   color:var(--dn-cream);font:500 17px/1 var(--display)}
 
 /* Date facts: time, budget, location, intensity */
-.ind{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;background:var(--paper);border-radius:20px;padding:14px 4px 12px;text-align:center}
+.ind{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;background:#fff;border-radius:20px;padding:14px 4px 12px;text-align:center}
 .ind>div{padding:0 4px}
 .ind>div+div{border-left:1px solid var(--rim)}
 .ind img{width:100%;max-width:38px;height:38px;object-fit:contain;margin:0 auto 6px}
@@ -70,9 +81,9 @@ section.idea-card>h2:first-child::before{content:counter(step);flex:none;display
 .ind strong{display:block;font:500 15px/1.3 var(--display);text-transform:uppercase;letter-spacing:.02em}
 
 /* Footer */
-.idea-foot{text-align:center;font-size:13px;margin-top:40px;color:rgba(255,255,255,.75);line-height:1.8}
-.idea-foot a{color:rgba(255,255,255,.75);text-underline-offset:2px}
-.idea-foot a:hover{color:var(--white)}
+.idea-foot{text-align:center;font-size:13px;margin-top:40px;color:var(--dn-ink);line-height:1.8}
+.idea-foot a{color:var(--dn-ink);text-underline-offset:2px}
+.idea-foot a:hover{color:var(--dn-red)}
 
 /* ---------- Buttons ---------- */
 .idea .btn{position:relative;min-height:50px;font-size:16px;cursor:pointer;font-family:inherit;
@@ -228,6 +239,41 @@ section.idea-card>h2:first-child::before{content:counter(step);flex:none;display
 .tips{margin:0;padding-left:20px}.tips li{margin:0 0 8px}
 .tips li::marker{color:var(--dn-red)}
 .note{background:var(--paper);border-left:4px solid var(--dn-pink);border-radius:6px 16px 16px 6px;padding:14px 16px;margin-top:14px;font-size:15px}
+
+
+/* ---------- Steps: one evening, one step open at a time (built by dn-extra.js) ---------- */
+.steps-intro{text-align:center;margin:30px 0 6px;color:var(--dn-ink)}
+.si-t{font:500 24px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--dn-red);margin:0}
+.si-s{font:400 18px/1.3 var(--script);margin:6px 0 12px}
+.si-bar{display:flex;gap:6px;max-width:280px;margin:0 auto}
+.si-bar i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.65);transition:background-color .25s ease}
+.si-bar i.cur{background:var(--dn-cream);box-shadow:inset 0 0 0 2px var(--dn-red)}
+.si-bar i.on{background:var(--dn-red)}
+.has-steps section.idea-card{padding:0;margin-top:12px;overflow:hidden}
+.has-steps .steps-intro+section.idea-card{margin-top:14px}
+.has-steps section.idea-card>h2:first-child{margin:0;padding:16px 16px 16px 14px;align-items:center;gap:12px}
+.has-steps section.idea-card>h2:first-child::before{margin-top:0}
+.step-tog{all:unset;box-sizing:border-box;flex:1;min-width:0;display:grid;grid-template-columns:1fr 34px;column-gap:8px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.step-tog:focus-visible{outline:none;box-shadow:var(--focus);border-radius:12px}
+.st-when{grid-column:1;font:400 16px/1.2 var(--script);color:var(--dn-soft);text-transform:none;letter-spacing:0}
+.st-title{grid-column:1;display:block;font:500 clamp(21px,5.6vw,25px)/1.1 var(--display);color:var(--dn-red);text-transform:uppercase;letter-spacing:.01em;margin-top:2px}
+.st-hint{grid-column:1;font:400 14px/1.35 var(--font);color:var(--dn-soft);text-transform:none;letter-spacing:0;margin-top:4px}
+.st-chev{grid-column:2;grid-row:1/4;align-self:center;width:34px;height:34px;border-radius:50%;background:var(--dn-blush) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23e6003d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transition:transform .3s ease}
+.is-open .st-chev{transform:rotate(180deg)}
+.is-open .st-hint{display:none}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.is-open .step-body{grid-template-rows:1fr}
+.step-inner{overflow:hidden;min-height:0;padding:0 18px}
+@media (min-width:480px){.step-inner{padding:0 26px}}
+.step-inner>:first-child{margin-top:2px}
+.step-next{padding:20px 0 22px}
+.step-next .btn{width:100%}
+/* finished steps: tick in the heart, softer card */
+.has-steps section.is-done>h2:first-child::before{content:"\2713";font-size:18px}
+.has-steps section.is-done:not(.is-open){background:rgba(251,245,232,.78)}
+.has-steps section.is-done:not(.is-open) .st-title{color:var(--dn-soft)}
+.has-steps section.is-open{box-shadow:0 0 0 2px var(--dn-red),0 22px 36px -24px rgba(120,0,32,.65)}
+@media (prefers-reduced-motion:reduce){.step-body,.st-chev{transition:none}}
 
 @media (prefers-reduced-motion:reduce){
   .qcard,.coin-out,.check input,.t-bar i{transition:none}

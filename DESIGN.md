@@ -98,8 +98,29 @@ The QR pages belong to the Date Night Scratch Cards, so they follow that product
 Amazon listing images in `public/assets/img/p/dnsc-*`), not the kiwi-green site look. The kiwi mark stays at the top.
 
 All 52 pages share `public/assets/dn-extra.css` (layout, panels and every interactive part) and
-`dn-extra.js`. A page's own `<style>` only sets its background photo: `.bg{background-image:url(...)}`
+`dn-extra.js`. A page's own `<style>` only sets its photo: `.bg{background-image:url(/assets/img/dn/photo-<n>-<slug>.webp)}`
 (page 1 also keeps its candle). Don't copy shared rules back into a page.
+
+**Page layout** (top to bottom, like the listing's main image):
+1. Crimson banner with rounded bottom: kiwi mark, the handwritten line "✦ Date night idea #n ✦", the title in
+   cream Oswald capitals, the lead line in Kalam.
+2. The date's photo in a cream-rimmed heart, overlapping the banner.
+3. Cream card: the idea text and the four date facts (time, budget, location, intensity).
+4. "Your date in N steps": the sections, closed at first, numbered hearts, one open at a time (below).
+5. The page background is listing pink with a faint heart pattern (`bg-pattern.webp`), never a photo.
+
+**Steps (built by `dn-extra.js` from each `section.idea-card`)**
+- Each section becomes one step: a button showing "Step 1 · start here" / "Step 2 of 5" / "Step 5 · last step",
+  the section title and a one-line hint (its first sentence). Content stays in the HTML, so pages still work without JS.
+- Step 1 is open on a first visit; tapping a step opens it and closes the others. "Done, open step N" at the bottom
+  ticks the step (the heart turns into ✓) and opens the next one. Progress dots under the heading.
+- Open and done steps are remembered per page in localStorage (same key as the page's other progress).
+- Classes are `is-open` / `is-done` (page 1's own script already uses `.done`).
+
+**Photos** (OpenArt project "Kiwiboxx website", folder "Date pages", model Nano Banana 2, 4:5):
+- One per date, made for its scene: a bright, warm lifestyle photo like the listing, a real-looking couple,
+  a few pink and crimson accents, no text, logos or brands. The prompt pattern is in `tools/dn-photo-prompt.txt`.
+- WebP, 900 px wide, under 200 KB, named `photo-<n>-<slug>.webp`.
 
 **Colours** (sampled from the listing):
 
@@ -122,9 +143,9 @@ All 52 pages share `public/assets/dn-extra.css` (layout, panels and every intera
 - Body text stays on the system rounded stack.
 
 **Shapes and parts**
-- Panels: cream glass (`--glass`) over the photo, radius 28. Inside: `--paper` rows with a `--rim` hairline.
-- Steps: each `section.idea-card` gets its number in a crimson heart (the listing's numbered hearts), because the
-  sections run in the order of the evening. The intro card (a `div`) has none.
+- Cards: solid cream (`--dn-cream`) on the pink background, radius 28. Inside: `--paper` rows with a `--rim` hairline.
+- Step numbers sit in crimson hearts (the listing's numbered hearts), because the sections run in the order of
+  the evening. The intro card (a `div`) has none.
 - Buttons: crimson pill with cream capitals (main), cream pill with crimson outline (second), handwritten text link
   for small actions (Back, Reset, Play again) inside `<p class="hint">`.
 - Checklist (`ul.check`): crimson tick boxes, ticked row turns `--dn-blush`, progress bar ("2 of 4 ready") added by the script.

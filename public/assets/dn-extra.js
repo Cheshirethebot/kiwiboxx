@@ -217,4 +217,62 @@
       setTimeout(function () { out.classList.remove('spin'); out.textContent = Q[Math.floor(Math.random() * Q.length)]; }, 600);
     });
   });
+
+  /* Steps: the sections after the date description become one evening in order.
+     Each step is closed at first and shows its number, title and a one-line preview; one step is open at a time;
+     "Done, next step" ticks it off and opens the next. Which steps are done is kept on this phone. */
+  (function () {
+    var secs = [].slice.call(document.querySelectorAll('main.idea > section.idea-card'));
+    if (!secs.length) return;
+    var sk = 'steps', s = st[sk] || { done: [], open: 0 };
+    var n = secs.length;
+    var intro = document.createElement('div');
+    intro.className = 'steps-intro';
+    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s">Open one at a time, from top to bottom. Tap a step to see it.</p><div class="si-bar" aria-hidden="true"></div>';
+    secs[0].parentNode.insertBefore(intro, secs[0]);
+    var bar = intro.querySelector('.si-bar');
+    secs.forEach(function () { bar.appendChild(document.createElement('i')); });
+    secs.forEach(function (sec, i) {
+      var h = sec.querySelector('h2'); if (!h) return;
+      var prev = sec.querySelector(':scope > p');
+      var hint = prev ? prev.textContent.trim() : '';
+      if (hint.length > 70) hint = hint.slice(0, 68).replace(/\s+\S*$/, '') + '…';
+      var body = document.createElement('div'); body.className = 'step-body'; body.id = 'step-b' + i;
+      var inner = document.createElement('div'); inner.className = 'step-inner';
+      while (h.nextSibling) inner.appendChild(h.nextSibling);
+      body.appendChild(inner); sec.appendChild(body);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'step-tog';
+      btn.setAttribute('aria-controls', body.id);
+      btn.innerHTML = '<span class="st-when">' + (i === 0 ? 'Step 1 · start here' : i === n - 1 ? 'Step ' + n + ' · last step' : 'Step ' + (i + 1) + ' of ' + n) + '</span>' +
+        '<span class="st-title"></span><span class="st-hint"></span><span class="st-chev" aria-hidden="true"></span>';
+      btn.querySelector('.st-title').textContent = h.textContent;
+      btn.querySelector('.st-hint').textContent = hint;
+      h.textContent = ''; h.appendChild(btn);
+      var next = document.createElement('div'); next.className = 'step-next';
+      next.innerHTML = '<button type="button" class="btn btn-ghost">' + (i < n - 1 ? 'Done, open step ' + (i + 2) : 'Done, that was our date ♥') + '</button>';
+      inner.appendChild(next);
+      btn.addEventListener('click', function () { s.open = s.open === i ? -1 : i; save2(); paint(); });
+      next.firstChild.addEventListener('click', function () {
+        s.done[i] = true; s.open = i < n - 1 ? i + 1 : -1; save2(); paint();
+        var target = secs[i < n - 1 ? i + 1 : i];
+        setTimeout(function () { target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 80);
+      });
+    });
+    document.body.classList.add('has-steps');
+    function save2() { st[sk] = s; save(); }
+    function paint() {
+      var all = true;
+      secs.forEach(function (sec, i) {
+        var open = s.open === i;
+        sec.classList.toggle('is-open', open); sec.classList.toggle('is-done', !!s.done[i]);
+        var b = sec.querySelector('.step-tog'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var body = sec.querySelector('.step-body'); if (body) body.inert = !open;
+        bar.children[i].className = s.done[i] ? 'on' : (open ? 'cur' : '');
+        if (!s.done[i]) all = false;
+      });
+      intro.classList.toggle('all', all);
+      intro.querySelector('.si-s').textContent = all ? 'All done. We hope it was a lovely evening ♥' : 'Open one at a time, from top to bottom. Tap a step to see it.';
+    }
+    paint();
+  })();
 })();

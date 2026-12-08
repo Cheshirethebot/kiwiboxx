@@ -10,4 +10,4 @@ Interactive parts use `public/assets/dn-extra.css` and `public/assets/dn-extra.j
 Never link one date page to another.
 
 Page styles live in `public/assets/dn-extra.css` (see DESIGN.md, "Date idea pages"). The generated page's
-`<style>` holds only its background photo: `.bg{background-image:url(/assets/img/dn/bg-<n>-<slug>.webp)}`.
+`<style>` holds only its photo: `.bg{background-image:url(/assets/img/dn/photo-<n>-<slug>.webp)}`. The photo sits in a heart under the banner; the `<section class="idea-card">` blocks become the numbered steps (the script builds them, so write each as a plain section with an `<h2>` title and a short first sentence that says what to do).
