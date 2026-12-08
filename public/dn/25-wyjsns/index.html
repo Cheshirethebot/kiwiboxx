@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-25-cozy-game-night.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn25">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #25</span>
     <h1>Cozy Game Night</h1>
+    <p class="lead-w">Tonight there are winners, losers and a lot of teasing. The real prize is laughing so hard you forget who was winning.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,48 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="h170">
+    <h2 id="h170">Before you start</h2>
+    <p class="muted">Tick things off as you go.</p>
+    <ul class="check" data-id="c169">
+      <li><label><input type="checkbox"><span>Pick 2–3 games: one light, one competitive</span></label></li>
+      <li><label><input type="checkbox"><span>Snacks and favourite drinks on the table</span></label></li>
+      <li><label><input type="checkbox"><span>Soft lamps, comfy cushions on the floor</span></label></li>
+      <li><label><input type="checkbox"><span>Agree on the stakes (see below)</span></label></li>
+    </ul>
+    <p class="ready">Game on.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h172">
+    <h2 id="h172">Scoreboard</h2>
+    <p class="muted">One point for every game won. Write your names, tap after each round.</p>
+    <div class="score-box" data-id="s171">
+      <div class="score-grid">
+        <div class="sc"><input type="text" placeholder="Player 1" aria-label="Player name" maxlength="20"><div class="sc-n">0</div><div class="row"><button class="btn btn-ghost btn-sm minus" type="button" aria-label="Minus one">−1</button><button class="btn btn-primary btn-sm plus" type="button" aria-label="Plus one">+1</button></div></div>
+        <div class="sc"><input type="text" placeholder="Player 2" aria-label="Player name" maxlength="20"><div class="sc-n">0</div><div class="row"><button class="btn btn-ghost btn-sm minus" type="button" aria-label="Minus one">−1</button><button class="btn btn-primary btn-sm plus" type="button" aria-label="Plus one">+1</button></div></div>
+      </div>
+      <p class="hint"><button class="btn btn-ghost btn-sm sc-reset" type="button">Reset score</button></p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h174">
+    <h2 id="h174">Loser&#x27;s forfeit</h2>
+    <p class="muted">After each game the loser draws a card.</p>
+    <div class="draw" data-id="d173" data-empty="Draw a forfeit for the loser" data-items="[&quot;Make the winner a drink of their choice&quot;, &quot;Give a 2-minute shoulder massage&quot;, &quot;Compliment the winner in a silly accent&quot;, &quot;Pick the next game blindfolded&quot;, &quot;Do the dishes tomorrow&quot;, &quot;Sing the chorus of a song the winner chooses&quot;, &quot;Write a mini love poem, right now&quot;, &quot;Plan the next date&quot;]">
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn btn-primary draw-btn" type="button">Draw a card</button></div>
+      <span class="left"></span>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h175">
+    <h2 id="h175">Final whistle</h2>
+    <p>Crown the champion of the night, but the trophy is a kiss for both.</p>
+    <p class="note">Rematch? Write the date of the next game night on the fridge.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

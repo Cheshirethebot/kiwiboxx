@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-50-surprise-evening.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn50">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #50</span>
     <h1>Surprise Evening</h1>
+    <p class="lead-w">Tonight one of you becomes the director and the other the guest. The guest&#x27;s only job: say yes and enjoy.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,58 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="h324">
+    <h2 id="h324">Who&#x27;s the director?</h2>
+    <p class="muted">Let chance decide, as the card says.</p>
+    <div class="coin" data-id="k323" data-items="[&quot;You are the director tonight&quot;, &quot;Your partner is the director tonight&quot;]">
+      <div class="coin-out" aria-live="polite">?</div>
+      <button class="btn btn-primary coin-btn" type="button">Choose at random</button>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h326">
+    <h2 id="h326">Director&#x27;s checklist</h2>
+    <p class="muted">Only for the director. No peeking, guest!</p>
+    <ul class="check" data-id="c325">
+      <li><label><input type="checkbox"><span>Pick a place: home, a park, a restaurant or a surprise spot</span></label></li>
+      <li><label><input type="checkbox"><span>Choose the music</span></label></li>
+      <li><label><input type="checkbox"><span>Plan dinner, dessert or a spontaneous stop</span></label></li>
+      <li><label><input type="checkbox"><span>Send an invitation (below)</span></label></li>
+    </ul>
+    <p class="ready">Director, your evening is planned.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h328">
+    <h2 id="h328">The invitation</h2>
+    <p class="muted">Director, write a mysterious invitation and send it to your guest.</p>
+    <div class="write" data-id="w327">
+      <label for="w326_0">Time and place</label>
+      <textarea id="w326_0" rows="3"></textarea>
+      <label for="w326_1">Dress code</label>
+      <textarea id="w326_1" rows="3"></textarea>
+      <label for="w326_2">One mysterious hint</label>
+      <textarea id="w326_2" rows="3"></textarea>
+      <p class="saved">Saved only on this phone.</p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h329">
+    <h2 id="h329">For the guest</h2>
+    <ul class="tips">
+      <li>No questions, no guessing out loud.</li>
+      <li>Say yes to everything (within reason).</li>
+      <li>Notice the small details your director planned.</li>
+    </ul>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h330">
+    <h2 id="h330">At the end of the night</h2>
+    <p>The guest shares their favourite moment.</p>
+    <p>Next time, swap roles.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

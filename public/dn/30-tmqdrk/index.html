@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-30-secret-mission.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn30">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #30</span>
     <h1>Secret Mission</h1>
+    <p class="lead-w">Today you&#x27;re both secret agents. Each of you gets a mission from the other, and nobody knows what&#x27;s coming.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,53 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="h206">
+    <h2 id="h206">Need inspiration?</h2>
+    <p class="muted">Draw ideas for the mission you&#x27;ll give your partner.</p>
+    <div class="draw" data-id="d205" data-empty="Draw a mission idea" data-items="[&quot;Leave a hidden love note where I&#x27;ll find it tomorrow&quot;, &quot;Make me laugh at a moment I don&#x27;t expect&quot;, &quot;Cook or bring me a surprise snack&quot;, &quot;Send me a voice message with three reasons you love me&quot;, &quot;Recreate our first kiss&quot;, &quot;Plan a 20-minute mini date for this week&quot;, &quot;Give me a compliment in front of someone&quot;, &quot;Do one of my chores without telling me&quot;]">
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn btn-primary draw-btn" type="button">Draw a card</button></div>
+      <span class="left"></span>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h208">
+    <h2 id="h208">Your secret mission</h2>
+    <p class="muted">Write the mission here, then copy it onto a folded note for your partner.</p>
+    <div class="write" data-id="w207">
+      <label for="w206_0">Mission for my partner</label>
+      <textarea id="w206_0" rows="3"></textarea>
+      <label for="w206_1">Deadline</label>
+      <textarea id="w206_1" rows="3"></textarea>
+      <p class="saved">Saved only on this phone.</p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h210">
+    <h2 id="h210">Mission control</h2>
+    <p class="muted">Tick when your mission is complete.</p>
+    <ol class="missions" data-id="m209">
+      <li>
+        <h3>Mission accepted</h3>
+        <p>Exchange your sealed notes. No questions allowed.</p>
+        <button class="btn btn-primary btn-sm" type="button">Mission done ✓</button>
+      </li>
+      <li>
+        <h3>Mission completed</h3>
+        <p>Do your task within the deadline, however you like.</p>
+        <button class="btn btn-primary btn-sm" type="button">Mission done ✓</button>
+      </li>
+      <li>
+        <h3>Debriefing</h3>
+        <p>Tell each other how it felt to receive the surprise.</p>
+        <button class="btn btn-primary btn-sm" type="button">Mission done ✓</button>
+      </li>
+    </ol>
+    <p class="all-done">Missions complete. Agents, well done.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

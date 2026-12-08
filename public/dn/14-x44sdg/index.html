@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-14-cocktail-for-someone-you-love.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn14">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #14</span>
     <h1>Cocktail for Someone You Love</h1>
+    <p class="lead-w">Tonight you&#x27;re bartenders, and your only guest is the person you love. Your task: turn them into a drink.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,63 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="h81">
+    <h2 id="h81">Before you start</h2>
+    <p class="muted">Tick things off as you go.</p>
+    <ul class="check" data-id="c80">
+      <li><label><input type="checkbox"><span>Glasses, ice and a shaker or a jar with a lid</span></label></li>
+      <li><label><input type="checkbox"><span>A few spirits or alcohol-free bases: juice, tonic, soda</span></label></li>
+      <li><label><input type="checkbox"><span>Fresh fruit, herbs, syrups, maybe a spice</span></label></li>
+      <li><label><input type="checkbox"><span>Something to garnish: citrus peel, berries, mint</span></label></li>
+    </ul>
+    <p class="ready">Bar is open. No peeking at each other&#x27;s creation.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h83">
+    <h2 id="h83">What does your partner taste like?</h2>
+    <p class="muted">Answer these silently for yourself before mixing. They&#x27;re your recipe clues.</p>
+    <div class="flip" data-id="f82" data-items="[&quot;Is your partner sweet, fresh, spicy or a little bitter?&quot;, &quot;Which fruit reminds you of them?&quot;, &quot;Which colour is their mood lately?&quot;, &quot;Calm and smooth, or fizzy and full of energy?&quot;, &quot;What should the first sip make them feel?&quot;, &quot;What would you name a drink about them?&quot;]">
+      <div class="qmeta"><span class="qnum"></span></div>
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns">
+        <button class="btn btn-ghost back" type="button">Back</button>
+        <button class="btn btn-primary next" type="button">Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h85">
+    <h2 id="h85">Your recipe card</h2>
+    <p class="muted">Write it down so you can make it again on special days.</p>
+    <div class="write" data-id="w84">
+      <label for="w83_0">Name of the cocktail</label>
+      <textarea id="w83_0" rows="3"></textarea>
+      <label for="w83_1">What&#x27;s in it</label>
+      <textarea id="w83_1" rows="3"></textarea>
+      <label for="w83_2">Why it tastes like you</label>
+      <textarea id="w83_2" rows="3"></textarea>
+      <p class="saved">Saved only on this phone.</p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h87">
+    <h2 id="h87">Tasting</h2>
+    <p class="muted">Serve the drinks, explain your choice, then rate.</p>
+    <div class="rate" data-id="r86">
+      <div class="rt"><span class="rt-l">The cocktail made for me</span><span class="hs"><button class="h" type="button" aria-label="1 of 5">♥</button><button class="h" type="button" aria-label="2 of 5">♥</button><button class="h" type="button" aria-label="3 of 5">♥</button><button class="h" type="button" aria-label="4 of 5">♥</button><button class="h" type="button" aria-label="5 of 5">♥</button></span></div>
+      <div class="rt"><span class="rt-l">How well it describes me</span><span class="hs"><button class="h" type="button" aria-label="1 of 5">♥</button><button class="h" type="button" aria-label="2 of 5">♥</button><button class="h" type="button" aria-label="3 of 5">♥</button><button class="h" type="button" aria-label="4 of 5">♥</button><button class="h" type="button" aria-label="5 of 5">♥</button></span></div>
+      <div class="rt"><span class="rt-l">Presentation and name</span><span class="hs"><button class="h" type="button" aria-label="1 of 5">♥</button><button class="h" type="button" aria-label="2 of 5">♥</button><button class="h" type="button" aria-label="3 of 5">♥</button><button class="h" type="button" aria-label="4 of 5">♥</button><button class="h" type="button" aria-label="5 of 5">♥</button></span></div>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h88">
+    <h2 id="h88">A signature drink</h2>
+    <p>Toast to each other and decide: which of the two becomes your signature cocktail for anniversaries?</p>
+    <p class="note">Drink responsibly. Alcohol-free versions taste just as good and count just as much.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

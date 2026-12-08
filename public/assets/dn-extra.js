@@ -44,7 +44,7 @@
         q(box, '.score-t').textContent = tpl.replace('{s}', same).replace('{n}', Q.length).replace('{d}', Q.length - same);
         return;
       }
-      num.textContent = 'Moment ' + (s.pos + 1) + ' of ' + Q.length;
+      num.textContent = (box.getAttribute('data-label') || 'Moment') + ' ' + (s.pos + 1) + ' of ' + Q.length;
       if (anim) swap(card, Q[s.pos]); else card.textContent = Q[s.pos];
       q(box, '.back').disabled = s.pos === 0;
     }
@@ -88,5 +88,112 @@
       q(li, '.btn').addEventListener('click', function () { done[i] = !done[i]; st[id] = done; save(); upd(); });
     });
     upd();
+  });
+
+  /* Timer: <div class="timer-box" data-id data-secs="180"> with .t-time .t-start .t-reset */
+  [].forEach.call(document.querySelectorAll('.timer-box[data-id]'), function (box) {
+    var total = +box.getAttribute('data-secs') || 60, left = total, iv = null;
+    var t = q(box, '.t-time'), start = q(box, '.t-start'), done = box.getAttribute('data-done') || 'Time is up';
+    function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = ('0' + (s % 60)).slice(-2); return h ? h + ':' + ('0' + m).slice(-2) + ':' + x : m + ':' + x; }
+    function show() { t.textContent = left > 0 ? fmt(left) : done; box.classList.toggle('t-over', left <= 0); }
+    function stop() { clearInterval(iv); iv = null; start.textContent = left < total && left > 0 ? 'Continue' : 'Start'; }
+    start.addEventListener('click', function () {
+      if (iv) { stop(); return; }
+      if (left <= 0) left = total;
+      start.textContent = 'Pause';
+      iv = setInterval(function () { left--; show(); if (left <= 0) { stop(); try { navigator.vibrate && navigator.vibrate(300); } catch (e) {} } }, 1000);
+      show();
+    });
+    q(box, '.t-reset').addEventListener('click', function () { stop(); left = total; show(); start.textContent = 'Start'; });
+    show();
+  });
+
+  /* Draw: random card from a pile, no repeats until the pile is empty */
+  [].forEach.call(document.querySelectorAll('.draw[data-id]'), function (box) {
+    var id = box.getAttribute('data-id'), Q = items(box), s = st[id] || { used: [], cur: -1 };
+    var card = q(box, '.qcard'), left = q(box, '.left'), btn = q(box, '.draw-btn');
+    function render(anim) {
+      var txt = s.cur < 0 ? (box.getAttribute('data-empty') || 'Tap the button to draw a card') : Q[s.cur];
+      if (anim) swap(card, txt); else card.textContent = txt;
+      var n = Q.length - s.used.length;
+      left.textContent = n + (n === 1 ? ' card' : ' cards') + ' left in the pile';
+      btn.textContent = n ? (s.cur < 0 ? 'Draw a card' : 'Draw the next card') : 'Shuffle the pile again';
+    }
+    btn.addEventListener('click', function () {
+      if (s.used.length >= Q.length) { s = { used: [], cur: -1 }; }
+      else {
+        var free = Q.map(function (_, i) { return i; }).filter(function (i) { return s.used.indexOf(i) < 0; });
+        s.cur = free[Math.floor(Math.random() * free.length)]; s.used.push(s.cur);
+      }
+      st[id] = s; save(); render(true);
+    });
+    render(false);
+  });
+
+  /* Score: two players, editable names, +1 / −1 */
+  [].forEach.call(document.querySelectorAll('.score-box[data-id]'), function (box) {
+    var id = box.getAttribute('data-id'), s = st[id] || { n: ['', ''], p: [0, 0] };
+    var cols = box.querySelectorAll('.sc');
+    function render() {
+      [].forEach.call(cols, function (c, i) { q(c, '.sc-n').textContent = s.p[i]; });
+      var lead = s.p[0] === s.p[1] ? -1 : (s.p[0] > s.p[1] ? 0 : 1);
+      [].forEach.call(cols, function (c, i) { c.classList.toggle('lead', i === lead); });
+    }
+    [].forEach.call(cols, function (c, i) {
+      var inp = q(c, 'input'); inp.value = s.n[i] || '';
+      inp.addEventListener('input', function () { s.n[i] = inp.value; st[id] = s; save(); });
+      q(c, '.plus').addEventListener('click', function () { s.p[i]++; st[id] = s; save(); render(); });
+      q(c, '.minus').addEventListener('click', function () { if (s.p[i] > 0) s.p[i]--; st[id] = s; save(); render(); });
+    });
+    q(box, '.sc-reset').addEventListener('click', function () { s.p = [0, 0]; st[id] = s; save(); render(); });
+    render();
+  });
+
+  /* Bingo: 3x3 grid, tap to mark, message on a full line */
+  [].forEach.call(document.querySelectorAll('.bingo[data-id]'), function (box) {
+    var id = box.getAttribute('data-id'), Q = items(box), on = st[id] || [];
+    var grid = q(box, '.bg-grid'), L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    Q.forEach(function (txt, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+      b.addEventListener('click', function () { on[i] = !on[i]; st[id] = on; save(); upd(); });
+      grid.appendChild(b);
+    });
+    function upd() {
+      [].forEach.call(grid.children, function (b, i) { b.classList.toggle('on', !!on[i]); b.setAttribute('aria-pressed', on[i] ? 'true' : 'false'); });
+      var win = L.some(function (l) { return l.every(function (i) { return on[i]; }); });
+      var full = Q.every(function (_, i) { return on[i]; });
+      box.classList.toggle('bingo-line', win && !full); box.classList.toggle('bingo-full', full);
+    }
+    upd();
+  });
+
+  /* Rate: rows with an optional name field and 1–5 hearts */
+  [].forEach.call(document.querySelectorAll('.rate[data-id]'), function (box) {
+    var id = box.getAttribute('data-id'), s = st[id] || { n: [], r: [] };
+    [].forEach.call(box.querySelectorAll('.rt'), function (row, i) {
+      var inp = q(row, 'input'), hs = row.querySelectorAll('.h');
+      if (inp) { inp.value = s.n[i] || ''; inp.addEventListener('input', function () { s.n[i] = inp.value; st[id] = s; save(); }); }
+      function paint() { [].forEach.call(hs, function (h, k) { h.classList.toggle('on', k < (s.r[i] || 0)); h.setAttribute('aria-pressed', k < (s.r[i] || 0) ? 'true' : 'false'); }); }
+      [].forEach.call(hs, function (h, k) { h.addEventListener('click', function () { s.r[i] = s.r[i] === k + 1 ? 0 : k + 1; st[id] = s; save(); paint(); }); });
+      paint();
+    });
+  });
+
+  /* Write: text boxes kept on this phone */
+  [].forEach.call(document.querySelectorAll('.write[data-id]'), function (box) {
+    var id = box.getAttribute('data-id'), s = st[id] || [];
+    [].forEach.call(box.querySelectorAll('textarea'), function (ta, i) {
+      ta.value = s[i] || '';
+      ta.addEventListener('input', function () { s[i] = ta.value; st[id] = s; save(); });
+    });
+  });
+
+  /* Coin: pick one of two outcomes at random */
+  [].forEach.call(document.querySelectorAll('.coin[data-id]'), function (box) {
+    var Q = items(box), out = q(box, '.coin-out'), btn = q(box, '.coin-btn');
+    btn.addEventListener('click', function () {
+      out.classList.add('spin'); out.textContent = '…';
+      setTimeout(function () { out.classList.remove('spin'); out.textContent = Q[Math.floor(Math.random() * Q.length)]; }, 600);
+    });
   });
 })();

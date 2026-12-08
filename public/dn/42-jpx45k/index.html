@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-42-bowling-date.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn42">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #42</span>
     <h1>Bowling Date</h1>
+    <p class="lead-w">Strikes, gutter balls and silly victory dances. Bowling is the perfect excuse to compete, cheer and laugh at each other.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,35 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="h274">
+    <h2 id="h274">Games won</h2>
+    <p class="muted">Keep the official score on the lane screen. Here you count who wins each game.</p>
+    <div class="score-box" data-id="s273">
+      <div class="score-grid">
+        <div class="sc"><input type="text" placeholder="Bowler 1" aria-label="Player name" maxlength="20"><div class="sc-n">0</div><div class="row"><button class="btn btn-ghost btn-sm minus" type="button" aria-label="Minus one">−1</button><button class="btn btn-primary btn-sm plus" type="button" aria-label="Plus one">+1</button></div></div>
+        <div class="sc"><input type="text" placeholder="Bowler 2" aria-label="Player name" maxlength="20"><div class="sc-n">0</div><div class="row"><button class="btn btn-ghost btn-sm minus" type="button" aria-label="Minus one">−1</button><button class="btn btn-primary btn-sm plus" type="button" aria-label="Plus one">+1</button></div></div>
+      </div>
+      <p class="hint"><button class="btn btn-ghost btn-sm sc-reset" type="button">Reset score</button></p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h276">
+    <h2 id="h276">Challenge cards</h2>
+    <p class="muted">Before each frame, draw a card. The challenge applies to that throw.</p>
+    <div class="draw" data-id="d275" data-empty="Draw a challenge" data-items="[&quot;Throw with your other hand&quot;, &quot;Granny style: both hands, between your legs&quot;, &quot;Do a victory dance, strike or not&quot;, &quot;Your partner chooses your ball&quot;, &quot;Throw with your eyes closed (safely!)&quot;, &quot;Spin around once before throwing&quot;, &quot;Narrate your throw like a sports commentator&quot;, &quot;Blow a kiss to the pins first&quot;]">
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn btn-primary draw-btn" type="button">Draw a card</button></div>
+      <span class="left"></span>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h277">
+    <h2 id="h277">Winner&#x27;s privilege</h2>
+    <p>The winner picks dessert, the loser pays for it. Or call it a draw and share.</p>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

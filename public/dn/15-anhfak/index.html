@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#2a1a12">
 <link rel="preload" as="image" href="/assets/img/dn/bg-15-cozy-movie-night-at-home.webp">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dn-extra.css">
 <style>
 .idea{max-width:560px;margin:0 auto;padding:40px var(--pad) 56px}
 .idea-top{text-align:center}
@@ -30,13 +31,14 @@ body{background:#2a1a12}
 .idea-foot,.idea-foot a{color:rgba(255,255,255,.75)}
 </style>
 </head>
-<body>
+<body data-key="kb-dn15">
 <div class="bg" aria-hidden="true"></div>
 <main class="idea">
   <div class="idea-top">
     <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
     <span class="tag">Date night idea #15</span>
     <h1>Cozy Movie Night at Home</h1>
+    <p class="lead-w">The best seats in the house are on your own couch. Tonight you build a tiny cinema for two.</p>
   </div>
 
   <div class="idea-card">
@@ -49,7 +51,53 @@ body{background:#2a1a12}
     </div>
   </div>
 
+  <section class="idea-card" aria-labelledby="h90">
+    <h2 id="h90">Before you start</h2>
+    <p class="muted">Tick things off as you go.</p>
+    <ul class="check" data-id="c89">
+      <li><label><input type="checkbox"><span>Lights off, maybe fairy lights on</span></label></li>
+      <li><label><input type="checkbox"><span>Popcorn or your favourite snacks</span></label></li>
+      <li><label><input type="checkbox"><span>The softest blanket and lots of pillows</span></label></li>
+      <li><label><input type="checkbox"><span>Phones on silent during the film</span></label></li>
+    </ul>
+    <p class="ready">Showtime. Get cozy.</p>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h92">
+    <h2 id="h92">Can&#x27;t choose a film?</h2>
+    <p class="muted">Draw a genre, then pick a film from it together.</p>
+    <div class="draw" data-id="d91" data-empty="Draw a genre for tonight" data-items="[&quot;A romantic comedy&quot;, &quot;A film from your childhood&quot;, &quot;Something one of you has never seen&quot;, &quot;A musical, sing along allowed&quot;, &quot;An animated film&quot;, &quot;A classic from before you were born&quot;, &quot;A film set in a city you want to visit&quot;, &quot;The first film you saw together&quot;]">
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns"><button class="btn btn-primary draw-btn" type="button">Draw a card</button></div>
+      <span class="left"></span>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h94">
+    <h2 id="h94">Movie night bingo</h2>
+    <p class="muted">Tap when it happens, during or after the film.</p>
+    <div class="bingo" data-id="b93" data-items="[&quot;Someone cries&quot;, &quot;Shared the last popcorn&quot;, &quot;Quoted a line out loud&quot;, &quot;Paused to discuss a scene&quot;, &quot;Guessed the ending&quot;, &quot;Fell asleep for a moment&quot;, &quot;Laughed at the same time&quot;, &quot;Moved closer under the blanket&quot;, &quot;Rewatched a scene&quot;]">
+      <div class="bg-grid"></div>
+      <p class="bingo-msg">Bingo! The night isn&#x27;t over yet.</p>
+      <p class="bingo-all">Full board. Peak movie night.</p>
+    </div>
+  </section>
+
+  <section class="idea-card" aria-labelledby="h96">
+    <h2 id="h96">After the credits</h2>
+    <p class="muted">Take turns before you switch the lights on.</p>
+    <div class="flip" data-id="f95" data-items="[&quot;Which character are you, and which am I?&quot;, &quot;What scene will you still remember tomorrow?&quot;, &quot;Which film should be next week&#x27;s pick?&quot;]">
+      <div class="qmeta"><span class="qnum"></span></div>
+      <div class="qcard" aria-live="polite"></div>
+      <div class="qbtns">
+        <button class="btn btn-ghost back" type="button">Back</button>
+        <button class="btn btn-primary next" type="button">Next question</button>
+      </div>
+    </div>
+  </section>
+
   <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
 </main>
+<script src="/assets/dn-extra.js" defer></script>
 </body>
 </html>

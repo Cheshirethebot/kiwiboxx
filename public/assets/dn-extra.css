@@ -42,3 +42,41 @@
 .compare .qbtns .btn{flex:1 1 0;min-width:0;padding-left:12px;padding-right:12px}
 .compare .dots{margin:16px 0 4px}
 .compare .hint{margin-top:16px}
+/* timer */
+.timer-box{text-align:center}
+.t-time{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 12px;line-height:1.1}
+.t-over .t-time{font-size:26px;color:var(--leaf);padding:12px 0}
+/* draw */
+.draw .qcard{min-height:170px}
+.left{display:block;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-top:12px}
+/* score */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{background:var(--white);border-radius:20px;padding:14px 12px;text-align:center;border:2px solid transparent}
+.sc.lead{border-color:var(--leaf)}
+.sc input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:center;font:inherit;font-weight:600;padding:6px 0}
+.sc-n{font-size:46px;font-weight:800;margin:6px 0;font-variant-numeric:tabular-nums}
+.sc .row{display:flex;gap:8px}.sc .row .btn{flex:1;justify-content:center;padding-left:0;padding-right:0}
+/* bingo */
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bg-grid button{aspect-ratio:1/1;border:1px solid rgba(168,70,61,.15);border-radius:16px;background:var(--white);font:inherit;font-size:13px;line-height:1.25;font-weight:600;padding:6px;color:var(--ink);cursor:pointer}
+.bg-grid button.on{background:var(--leaf);color:var(--white);border-color:var(--leaf)}
+.bingo-msg,.bingo-all{display:none;text-align:center;font-weight:700;color:var(--leaf);margin-top:12px}
+.bingo-line .bingo-msg,.bingo-full .bingo-all{display:block}
+/* rate */
+.rt{display:flex;align-items:center;gap:10px;background:var(--white);border-radius:16px;padding:10px 12px;margin:0 0 8px}
+.rt input,.rt .rt-l{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:600}
+.rt input{border-bottom:1px solid var(--line);padding:4px 0}
+.hs{display:flex;flex:none}
+.h{border:0;background:none;font-size:22px;line-height:1;padding:4px 2px;color:rgba(168,70,61,.25);cursor:pointer}
+.h.on{color:#e51c3d}
+/* write */
+.write label{display:block;font-weight:600;margin:0 0 6px}
+.write textarea{width:100%;min-height:96px;border:1px solid rgba(168,70,61,.15);border-radius:16px;padding:12px 14px;font:inherit;background:var(--white);resize:vertical;margin:0 0 14px}
+.saved{font-size:13px;color:var(--soft);text-align:center;margin:0}
+/* coin */
+.coin{text-align:center}
+.coin-out{min-height:72px;display:flex;align-items:center;justify-content:center;background:var(--white);border-radius:20px;font-size:22px;font-weight:800;padding:14px;margin-bottom:12px;transition:transform .6s ease}
+.coin-out.spin{transform:rotateY(720deg)}
+@media (prefers-reduced-motion:reduce){.coin-out{transition:none}}
+.score-box .hint{margin-top:18px}
+.bg-grid button{aspect-ratio:auto;min-height:96px;font-size:12.5px;overflow-wrap:break-word}
