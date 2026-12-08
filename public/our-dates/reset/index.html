@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a new password | Kiwiboxx</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e6003d">
+<link rel="stylesheet" href="/assets/site.css?v=2026120803">
+<link rel="stylesheet" href="/assets/dn-extra.css?v=2026120803">
+</head>
+<body class="od">
+<main class="idea od-main">
+  <div class="idea-top">
+    <a href="/" aria-label="Kiwiboxx home"><svg class="mark" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#6b4a2b"/><circle cx="42" cy="42" r="33" fill="#8cbf3f"/><circle cx="42" cy="42" r="21" fill="#c9e38f"/><circle cx="42" cy="42" r="8" fill="#fbf7ee"/><g fill="#21301f"><circle cx="42" cy="27" r="1.8"/><circle cx="52.6" cy="31.4" r="1.8"/><circle cx="57" cy="42" r="1.8"/><circle cx="52.6" cy="52.6" r="1.8"/><circle cx="42" cy="57" r="1.8"/><circle cx="31.4" cy="52.6" r="1.8"/><circle cx="27" cy="42" r="1.8"/><circle cx="31.4" cy="31.4" r="1.8"/></g></svg></a>
+    <span class="tag">Our dates</span>
+    <h1>New password</h1>
+  </div>
+  <div class="idea-card od-reset">
+    <form class="story-form" novalidate>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
+      <div class="story-row"><button class="btn btn-primary" type="submit">Save and log in</button><span class="story-ok" role="status"></span></div>
+    </form>
+  </div>
+  <p class="idea-foot">Kiwiboxx · thekiwiboxx.com<br><a href="/imprint/">Imprint</a> · <a href="/privacy/">Privacy</a></p>
+</main>
+<script src="/assets/account.js?v=2026120803" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var t = (location.hash.match(/t=([A-Za-z0-9_-]+)/) || [])[1], f = document.querySelector('form'), ok = f.querySelector('.story-ok');
+  history.replaceState(null, '', location.pathname);
+  if (!t) { ok.textContent = 'This link is not complete. Ask for a new one from the log-in screen.'; f.querySelector('button').disabled = true; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = f.elements.password.value;
+    if (pw.length < 8) { ok.textContent = 'At least 8 characters, please.'; return; }
+    ok.textContent = 'Saving…';
+    KB.api('/v1/password/reset', { method: 'POST', body: { token: t, password: pw } })
+      .then(function () { location.href = '/our-dates/'; }, function (err) { ok.textContent = err.message; });
+  });
+});
+</script>
+</body>
+</html>
