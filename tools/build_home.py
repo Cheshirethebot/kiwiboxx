@@ -161,13 +161,14 @@ def page(c):
             f'<div class="k-pcard-btns"><a class="btn btn-sun" href="{amz}" rel="noopener">{e(m["btn"])} {ext}</a><a class="k-pcard-more" href="{href}">{e(m["details"])}</a></div></div></article>'
             for href, img, k, n, d, amz in m["items"])
         single = " single" if len(m["items"]) == 1 else ""
+        hint = "" if single else f'\n      <p class="k-swipe-hint" aria-hidden="true">{"Wischen für mehr →" if c["lang"] == "de" else "Swipe for more →"}</p>'
         more = f"""
   <section class="k-band k-white k-shop" id="products" aria-labelledby="products-h">
     <div class="wrap">
       <div class="k-head k-center" style="text-align:center"><span class="k-eyebrow">{e(m['eyebrow'])}</span><h2 id="products-h">{e(m['h'])}</h2><p>{e(m['p'])}</p></div>
       <div class="k-pcards{single}">
 {cards}
-      </div>
+      </div>{hint}
     </div>
   </section>
 """

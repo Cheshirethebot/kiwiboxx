@@ -235,12 +235,15 @@ h3{font-weight:800}
 .k-pcard-more{text-align:center;font-weight:800;font-size:14px;color:var(--forest)}
 .k-pcard-btns .btn{white-space:nowrap}
 .k-pcards:not(.single) .k-pcard-btns .ext{display:none}
+/* Phones and tablets: one swipeable row instead of a long list */
 @media (max-width:1099px){
-  .k-pcards:not(.single) .k-pcard:first-child{grid-column:1/-1;flex-direction:row}
-  .k-pcards:not(.single) .k-pcard:first-child .k-pcard-img{flex:0 0 44%}
-  .k-pcards:not(.single) .k-pcard:first-child .k-pcard-body{justify-content:center}
-  .k-pcards:not(.single) .k-pcard:first-child .k-pcard-btns{margin-top:10px;flex:0}
-  .k-pcards:not(.single) .k-pcard:first-child h3{font-size:clamp(17px,3vw,24px)}
+  .k-pcards:not(.single){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
+    margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 14px;scroll-padding:0 var(--pad);scrollbar-width:none}
+  .k-pcards:not(.single)::-webkit-scrollbar{display:none}
+  .k-pcards:not(.single) .k-pcard{flex:0 0 min(64vw,260px);scroll-snap-align:start}
+  .k-swipe-hint{display:block;text-align:center;color:var(--soft);font-weight:700;font-size:14px;margin-top:6px}
+}
+@media (min-width:1100px){.k-swipe-hint{display:none}}
 }
 @media (min-width:700px){.k-pcards{grid-template-columns:repeat(4,1fr);gap:20px}}
 @media (min-width:1100px){.k-pcards{grid-template-columns:repeat(5,1fr)}.k-pcard h3{font-size:18px}}
