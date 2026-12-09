@@ -230,7 +230,7 @@ def page(c):
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><img src="/assets/img/brand/logo-160.webp" width="160" height="139" alt="Kiwiboxx"></a>
+    <a class="logo" href="/"><img src="/assets/img/brand/logo-header.webp" width="200" height="175" alt="Kiwiboxx"></a>
     <nav class="nav" aria-label="{e(c['nav_label'])}">
 {nav}
       <a class="btn btn-dark btn-sm" href="{c['amz']}" rel="noopener"><span class="long">{e(c['shop_long'])}</span><span class="short">Amazon</span></a>
@@ -359,7 +359,7 @@ def page(c):
 <footer class="site-footer" id="contact">
   <div class="wrap">
     <div>
-      <a class="logo" href="/"><img src="/assets/img/brand/logo-160.webp" width="160" height="139" alt="Kiwiboxx"></a>
+      <a class="logo" href="/"><img src="/assets/img/brand/logo-header.webp" width="200" height="175" alt="Kiwiboxx"></a>
       <p class="muted" style="margin-top:8px">{e(c['foot_tag'])}</p>
     </div>
     <div class="footer-cols">
