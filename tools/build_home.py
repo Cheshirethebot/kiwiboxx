@@ -70,7 +70,7 @@ DE.update(
     nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#more", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
     t1="Schenk", t2="Herzklopfen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
-    hero_box=False,
+    hero_box=False, unbox=True,
     lead_btn="Bei Amazon.de kaufen", how_btn="So funktioniert's", hero_note="52 Date-Ideen · fertig zum Verschenken · bei Amazon.de",
     box_img="/assets/img/date-night-scratch-cards-box-de.webp", box_alt="Rubbelkarten-Box „Date-Ideen für Paare“, deutsche Ausgabe",
     spot_eyebrow="Unser Liebling", spot_h="Date-Ideen für Paare",
@@ -148,6 +148,17 @@ def page(c):
     </div>
   </section>
 """
+    unbox = """      <div class="k-unbox" aria-hidden="true">
+        <img class="k-unbox-kiwi" src="/assets/img/brand/unbox-kiwi.webp" width="800" height="693" alt="" fetchpriority="high">
+        <img class="k-uc k-uc1" src="/assets/img/brand/unbox-card-kamasutra.webp" width="146" height="158" alt="">
+        <img class="k-uc k-uc2" src="/assets/img/brand/unbox-card-love.webp" width="133" height="159" alt="">
+        <img class="k-sp k-sp1" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
+        <img class="k-sp k-sp2" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
+        <img class="k-sp k-sp3" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
+        <img class="k-sp k-sp4" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
+        <img class="k-sp k-sp5" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
+      </div>
+""" if c.get('unbox') else ''
     hero_box = f'      <img class="k-hero-box" src="{c["box_img"]}" width="800" height="800" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
     sub = f'{e(c["sub_pre"])}<u>{e(c["sub_u"])}</u>{e(c["sub_post"])}'
     return f"""<!doctype html>
@@ -189,7 +200,7 @@ def page(c):
 </header>
 
 <main id="main">
-  <section class="k-hero{'' if c['hero_box'] else ' k-hero-nobox'}">
+  <section class="k-hero{'' if c['hero_box'] else ' k-hero-nobox'}{' k-hero-unbox' if c.get('unbox') else ''}">
     {SUN}
     <img class="k-kiwi k-kiwi-l" src="/assets/img/brand/kiwi.webp" width="700" height="704" alt="" fetchpriority="high">
     <img class="k-kiwi k-kiwi-r" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
@@ -204,7 +215,7 @@ def page(c):
         </div>
         <p class="k-hero-note">{e(c['hero_note'])}</p>
       </div>
-{hero_box}    </div>
+{hero_box}{unbox}    </div>
   </section>
 
   <section class="k-band k-white" id="dnsc" aria-labelledby="dnsc-h">
