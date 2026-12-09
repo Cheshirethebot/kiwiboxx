@@ -252,3 +252,16 @@ h3{font-weight:800}
   .k-pcards.single .k-pcard-body{padding:28px;justify-content:center}.k-pcards.single h3{font-size:26px}.k-pcards.single p{font-size:17px}
   .k-pcards.single .k-pcard-btns{flex:0;flex-direction:row;align-items:center;gap:18px;margin-top:12px}}
 @media (max-width:420px){.k-pcard-body{padding:12px 10px 14px}.k-pcard-btns .btn{padding:8px 6px;font-size:13px}}
+
+/* kiwiboxx.de desktop hero: the owner's "unbox" picture as one image, flush to the bottom right; no other mascot */
+.k-unbox-static{display:none}
+@media (min-width:1100px){
+  .k-hero-unbox .k-unbox,.k-hero-unbox .k-kiwi,.k-hero-unbox .k-sun{display:none}
+  .k-hero-unbox{min-height:680px}
+  .k-hero-unbox .wrap{display:block;min-height:680px;position:static}
+  .k-hero-unbox .k-hero-copy{position:relative;z-index:3;max-width:620px;padding:110px 0 80px}
+  .k-hero-unbox .k-title{font-size:min(5.2vw,80px)}
+  .k-hero-unbox .k-unbox-static{display:block;position:absolute;right:0;bottom:0;z-index:1;height:min(88%,600px);width:auto;
+    filter:drop-shadow(0 20px 30px rgba(0,40,15,.3))}
+  .k-hero-unbox::after{z-index:0}
+}

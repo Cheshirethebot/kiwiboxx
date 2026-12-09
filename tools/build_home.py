@@ -182,6 +182,7 @@ def page(c):
         <img class="k-sp k-sp4" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
         <img class="k-sp k-sp5" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
       </div>
+      <img class="k-unbox-static" src="/assets/img/brand/unbox-desktop.webp" width="730" height="694" alt="Kiwi springt aus einer Geschenkbox, daneben Kamasutra-, BierEins- und LOVE-Karte">
 """ if c.get('unbox') else ''
     hero_box = f'      <img class="k-hero-box k-hero-cutout" src="{c["box_img"]}" width="{c.get("hero_img_w",800)}" height="{c.get("hero_img_h",800)}" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
     show = ""
@@ -219,7 +220,7 @@ def page(c):
 <meta name="theme-color" content="#003c19">
 <link rel="preload" href="/assets/fonts/corben-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/brand.css">
+<link rel="stylesheet" href="/assets/brand.css?v=20261209d">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Organization","name":"Kiwiboxx","legalName":"thekiwiboxx OÜ","url":"{c['canonical']}","logo":"{c['canonical']}assets/img/brand/logo.webp","email":"team@kiwiboxx.de"}}
 </script>
