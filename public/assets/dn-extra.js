@@ -6,6 +6,18 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function items(el) { try { return JSON.parse(el.getAttribute('data-items')); } catch (e) { return []; } }
   function q(el, s) { return el.querySelector(s); }
+  /* German pages (kiwiboxx.de, <html lang="de">) get the interface words in German. */
+  var DE = /^de/.test(document.documentElement.lang || '');
+  var L = { ' of ': ' von ', ' ready': ' erledigt', '{s} of {n}': '{s} von {n}', 'Moment': 'Moment', 'Question': 'Frage',
+    'Done ✓': 'Erledigt ✓', 'Mark as done': 'Als erledigt markieren', 'Time is up': 'Die Zeit ist um', 'Continue': 'Weiter',
+    'Start': 'Start', 'Pause': 'Pause', 'Tap the button to draw a card': 'Tippe auf den Button, um eine Karte zu ziehen',
+    ' card': ' Karte', ' cards': ' Karten', ' left in the pile': ' im Stapel', 'Draw a card': 'Karte ziehen',
+    'Draw the next card': 'Nächste Karte ziehen', 'Shuffle the pile again': 'Stapel neu mischen', 'Your date in ': 'Euer Date in ',
+    ' steps': ' Schritten', 'Steps': 'Schritte', 'Step ': 'Schritt ', 'Step 1 · start here': 'Schritt 1 · hier geht\'s los',
+    ' · last step': ' · letzter Schritt', 'Done, open step ': 'Erledigt, Schritt ', 'Done, that was our date ♥': 'Erledigt, das war unser Date ♥',
+    'All done. We hope it was a lovely evening ♥': 'Alles erledigt. Wir hoffen, es war ein schöner Abend ♥',
+    'Go from top to bottom: the next step opens as you scroll. Tap a bar to jump.': 'Geht von oben nach unten: Der nächste Schritt öffnet sich beim Scrollen. Tippt auf einen Balken, um zu springen.' };
+  function T(x) { return DE && L[x] != null ? L[x] : x; }
   /* Card change: the old card slides away (left for forward, right for back), the new one comes in. */
   function swap(card, text, back) {
     var c = back ? 'out-back' : 'out';
@@ -23,7 +35,7 @@
     function paint() {
       var n = 0;
       [].forEach.call(boxes, function (b, i) { bar.firstChild.children[i].className = b.checked ? 'on' : ''; if (b.checked) n++; });
-      bar.lastChild.textContent = n + ' of ' + boxes.length + ' ready';
+      bar.lastChild.textContent = n + T(' of ') + boxes.length + T(' ready');
     }
     ul.addEventListener('change', paint);
     setTimeout(paint, 0);
@@ -49,7 +61,7 @@
   [].forEach.call(document.querySelectorAll('.compare[data-id]'), function (box) {
     var id = box.getAttribute('data-id'), Q = items(box), s = st[id] || { pos: 0, res: [] };
     var card = q(box, '.qcard'), num = q(box, '.qnum'), dots = q(box, '.dots');
-    var tpl = box.getAttribute('data-score') || '{s} of {n}';
+    var tpl = box.getAttribute('data-score') || T('{s} of {n}');
     Q.forEach(function () { dots.appendChild(document.createElement('i')); });
     function render(anim, back) {
       box.classList.toggle('finished', s.pos >= Q.length);
@@ -62,7 +74,7 @@
         q(box, '.score-t').textContent = tpl.replace('{s}', same).replace('{n}', Q.length).replace('{d}', Q.length - same);
         return;
       }
-      num.textContent = (box.getAttribute('data-label') || 'Moment') + ' ' + (s.pos + 1) + ' of ' + Q.length;
+      num.textContent = (box.getAttribute('data-label') || T('Moment')) + ' ' + (s.pos + 1) + T(' of ') + Q.length;
       if (anim) swap(card, Q[s.pos], back); else card.textContent = Q[s.pos];
       q(box, '.back').disabled = s.pos === 0;
     }
@@ -79,7 +91,7 @@
     var id = box.getAttribute('data-id'), Q = items(box), pos = st[id] || 0;
     var card = q(box, '.qcard'), num = q(box, '.qnum'), back = q(box, '.back'), next = q(box, '.next');
     function render(anim, bk) {
-      num.textContent = 'Question ' + (pos + 1) + ' of ' + Q.length;
+      num.textContent = T('Question') + ' ' + (pos + 1) + T(' of ') + Q.length;
       if (anim) swap(card, Q[pos], bk); else card.textContent = Q[pos];
       back.disabled = pos === 0; next.disabled = pos === Q.length - 1;
     }
@@ -96,7 +108,7 @@
       var all = true;
       [].forEach.call(lis, function (li, i) {
         li.classList.toggle('done', !!done[i]);
-        var b = q(li, '.btn'); b.textContent = done[i] ? 'Done ✓' : 'Mark as done';
+        var b = q(li, '.btn'); b.textContent = done[i] ? T('Done ✓') : T('Mark as done');
         b.setAttribute('aria-pressed', done[i] ? 'true' : 'false');
         if (!done[i]) all = false;
       });
@@ -111,20 +123,20 @@
   /* Timer: <div class="timer-box" data-id data-secs="180"> with .t-time .t-start .t-reset */
   [].forEach.call(document.querySelectorAll('.timer-box[data-id]'), function (box) {
     var total = +box.getAttribute('data-secs') || 60, left = total, iv = null;
-    var t = q(box, '.t-time'), start = q(box, '.t-start'), done = box.getAttribute('data-done') || 'Time is up';
+    var t = q(box, '.t-time'), start = q(box, '.t-start'), done = box.getAttribute('data-done') || T('Time is up');
     var bar = document.createElement('div'); bar.className = 't-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
     t.parentNode.insertBefore(bar, t.nextSibling);
     function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = ('0' + (s % 60)).slice(-2); return h ? h + ':' + ('0' + m).slice(-2) + ':' + x : m + ':' + x; }
     function show() { t.textContent = left > 0 ? fmt(left) : done; box.classList.toggle('t-over', left <= 0); box.style.setProperty('--p', (total - left) / total); }
-    function stop() { clearInterval(iv); iv = null; start.textContent = left < total && left > 0 ? 'Continue' : 'Start'; }
+    function stop() { clearInterval(iv); iv = null; start.textContent = left < total && left > 0 ? T('Continue') : T('Start'); }
     start.addEventListener('click', function () {
       if (iv) { stop(); return; }
       if (left <= 0) left = total;
-      start.textContent = 'Pause';
+      start.textContent = T('Pause');
       iv = setInterval(function () { left--; show(); if (left <= 0) { stop(); try { navigator.vibrate && navigator.vibrate(300); } catch (e) {} } }, 1000);
       show();
     });
-    q(box, '.t-reset').addEventListener('click', function () { stop(); left = total; show(); start.textContent = 'Start'; });
+    q(box, '.t-reset').addEventListener('click', function () { stop(); left = total; show(); start.textContent = T('Start'); });
     show();
   });
 
@@ -133,12 +145,12 @@
     var id = box.getAttribute('data-id'), Q = items(box), s = st[id] || { used: [], cur: -1 };
     var card = q(box, '.qcard'), left = q(box, '.left'), btn = q(box, '.draw-btn');
     function render(anim) {
-      var txt = s.cur < 0 ? (box.getAttribute('data-empty') || 'Tap the button to draw a card') : Q[s.cur];
+      var txt = s.cur < 0 ? (box.getAttribute('data-empty') || T('Tap the button to draw a card')) : Q[s.cur];
       if (anim) swap(card, txt); else card.textContent = txt;
       if (anim) setTimeout(function () { card.classList.toggle('face-down', s.cur < 0); }, 200); else card.classList.toggle('face-down', s.cur < 0);
       var n = Q.length - s.used.length;
-      left.textContent = n + (n === 1 ? ' card' : ' cards') + ' left in the pile';
-      btn.textContent = n ? (s.cur < 0 ? 'Draw a card' : 'Draw the next card') : 'Shuffle the pile again';
+      left.textContent = n + (n === 1 ? T(' card') : T(' cards')) + T(' left in the pile');
+      btn.textContent = n ? (s.cur < 0 ? T('Draw a card') : T('Draw the next card')) : T('Shuffle the pile again');
     }
     btn.addEventListener('click', function () {
       if (s.used.length >= Q.length) { s = { used: [], cur: -1 }; }
@@ -236,7 +248,7 @@
     var EASE = 'cubic-bezier(.2,.85,.25,1)';
     var intro = document.createElement('div');
     intro.className = 'steps-intro';
-    intro.innerHTML = '<p class="si-t">Your date in ' + n + ' steps</p><p class="si-s"></p><div class="si-bar" role="group" aria-label="Steps"><span class="si-glide" aria-hidden="true"></span></div>';
+    intro.innerHTML = '<p class="si-t">' + T('Your date in ') + n + T(' steps') + '</p><p class="si-s"></p><div class="si-bar" role="group" aria-label="' + T('Steps') + '"><span class="si-glide" aria-hidden="true"></span></div>';
     secs[0].parentNode.insertBefore(intro, secs[0]);
     var bar = intro.querySelector('.si-bar'), glide = bar.firstChild, dots = [];
     function isOpen(i) { return s.opened.indexOf(i) >= 0; }
@@ -245,7 +257,7 @@
     secs.forEach(function (sec, i) {
       var h = sec.querySelector('h2');
       var d = document.createElement('button'); d.type = 'button'; d.className = 'si-dot';
-      d.setAttribute('aria-label', 'Step ' + (i + 1) + (h ? ': ' + h.textContent.trim() : ''));
+      d.setAttribute('aria-label', T('Step ') + (i + 1) + (h ? ': ' + h.textContent.trim() : ''));
       d.addEventListener('click', function () { open(i); go(sec, still.matches ? 0 : 120); });
       bar.appendChild(d); dots.push(d);
     });
@@ -261,13 +273,13 @@
       bodies[i] = body; inners[i] = inner;
       var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'step-tog';
       btn.setAttribute('aria-controls', body.id);
-      btn.innerHTML = '<span class="st-when">' + (i === 0 ? 'Step 1 · start here' : i === n - 1 ? 'Step ' + n + ' · last step' : 'Step ' + (i + 1) + ' of ' + n) + '</span>' +
+      btn.innerHTML = '<span class="st-when">' + (i === 0 ? T('Step 1 · start here') : i === n - 1 ? T('Step ') + n + T(' · last step') : T('Step ') + (i + 1) + T(' of ') + n) + '</span>' +
         '<span class="st-title"></span><span class="st-hint"></span><span class="st-chev" aria-hidden="true"></span>';
       btn.querySelector('.st-title').textContent = h.textContent;
       btn.querySelector('.st-hint').textContent = hint;
       h.textContent = ''; h.appendChild(btn);
       var next = document.createElement('div'); next.className = 'step-next';
-      next.innerHTML = '<button type="button" class="btn btn-ghost">' + (i < n - 1 ? 'Done, open step ' + (i + 2) : 'Done, that was our date ♥') + '</button>';
+      next.innerHTML = '<button type="button" class="btn btn-ghost">' + (i < n - 1 ? T('Done, open step ') + (i + 2) + (DE ? ' öffnen' : '') : T('Done, that was our date ♥')) + '</button>';
       inner.appendChild(next);
       btn.addEventListener('click', function () { if (isOpen(i)) close(i); else open(i); });
       next.firstChild.addEventListener('click', function () {
@@ -313,7 +325,7 @@
       });
       intro.classList.toggle('all', all);
       place();
-      intro.querySelector('.si-s').textContent = all ? 'All done. We hope it was a lovely evening ♥' : 'Go from top to bottom: the next step opens as you scroll. Tap a bar to jump.';
+      intro.querySelector('.si-s').textContent = all ? T('All done. We hope it was a lovely evening ♥') : T('Go from top to bottom: the next step opens as you scroll. Tap a bar to jump.');
     }
     /* The crimson outline glides to the current step's bar (and hides when no step is open). */
     function place() {

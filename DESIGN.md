@@ -180,3 +180,10 @@ styles at the end of `dn-extra.css`).
   (theirs, else ours), number badge and title (their own title if they gave one); locked ones are scratch-silver hearts
   with only the number. Account card: email, newsletter tick, log out, delete everything (password).
 - Ticks and progress follow the couple to another phone (saved to the account every few seconds while open).
+
+## German site (kiwiboxx.de)
+
+Same design and files; German text. Interface words in `dn-extra.js`, `account.js` and `our-dates.js` switch to German
+when the page has `<html lang="de">` (dictionaries `L`/`G` at the top of each file; the accounts service's English error
+messages are shown in German by their code). Couples address each other with "ihr"/"du", the partner is "dein Schatz".
+Keep button words short in German too (the timer's reset button says "Reset").

@@ -13,6 +13,12 @@ Things to keep right (Kyrylo's responsibility):
 ## Hosting (fixed, do not change)
 - Pushing to `main` publishes the `public/` folder to https://thekiwiboxx.com within ~2 minutes
   (the server pulls this repo; static files only, nothing here runs on the server).
+- **German site: https://kiwiboxx.de** (owner, 9 Dec 2026). The German pages live in `public/de/` and are served at the root
+  of kiwiboxx.de (`public/de/dn/5-abc123/` = kiwiboxx.de/dn/5-abc123/); shared files (`/assets/`, `/impressum/`,
+  `/datenschutz/`) come from `public/`. Inside `public/de/` link without the `/de` prefix (`/produkte/...`, `/dn/`);
+  link the other language with its full address (`https://thekiwiboxx.com/...`, `https://kiwiboxx.de/...`). German pages
+  carry a one-line script that sends visitors from thekiwiboxx.com/de/... to kiwiboxx.de. kiwiboxx.de is served by
+  Logivault's Linux server (it pulls this repo every 2 minutes too); German 404: `public/de/404.html`.
 - Only `public/` is published. `public/index.html` must exist or the commit is skipped.
   Dot-files are never published. Check what is live at `/_deploy.json`.
 - Static site: HTML, CSS, JS, images. If a framework or build step is added, its build output
@@ -26,11 +32,15 @@ Things to keep right (Kyrylo's responsibility):
 - The server serves `public/404.html` for missing pages.
 
 ## Printed QR codes (most important)
+- German Date Night cards (separate German QR codes, Kyrylo): idea *n* → `https://kiwiboxx.de/dn/<n>-<code>/` → file
+  `public/de/dn/<n>-<code>/index.html` (own codes, different from the English ones), fallback `public/de/dn/index.html`,
+  short links `https://go.kiwiboxx.de/<n>-<code>` from `qr/redirects-de.csv`. Every rule below applies to them too.
+  After adding or renaming a German page, run `python3 tools/make_dates_manifest.py` (accounts) as well.
 - Date Night Ideas book: idea *n* → `https://thekiwiboxx.com/dn/<n>-<code>/` → file `public/dn/<n>-<code>/index.html`,
   `<code>` = 6 random characters (Kyrylo's decision, 5 Dec 2026): every date is a surprise and must open only
   from its own QR code, never by guessing or changing the number. New pages: `python3 tools/new_idea.py <n>`.
 - Never link idea pages to each other, from the fallback or from any other page; keep them `noindex`.
-  Only exception: the logged-in "Our dates" map (`/our-dates/`) links to the dates that couple has scanned itself,
+  Only exception: the logged-in "Our dates" map (`/our-dates/`, German `/unsere-dates/`) links to the dates that couple has scanned itself,
   built in the browser from their account; no static page lists or links date addresses.
 - Any other address under `/dn/` shows `public/dn/index.html` (server rule), never a 404.
   Keep that page friendly and generic (it must not list or hint at other dates).
