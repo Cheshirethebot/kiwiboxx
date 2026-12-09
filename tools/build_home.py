@@ -182,7 +182,7 @@ def page(c):
         <img class="k-sp k-sp4" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
         <img class="k-sp k-sp5" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
       </div>
-      <img class="k-unbox-static" src="/assets/img/brand/unbox-boxes.webp" width="730" height="749" alt="Kiwi in einer Geschenkbox, aus der Date-Ideen-, Kamasutra- und BierEins-Schachteln fliegen">
+      <img class="k-unbox-static" src="/assets/img/brand/unbox-boxes-2.webp" width="730" height="749" alt="Kiwi in einer Geschenkbox, aus der Date-Ideen-, Kamasutra- und BierEins-Schachteln fliegen">
 """ if c.get('unbox') else ''
     hero_box = f'      <img class="k-hero-box k-hero-cutout" src="{c["box_img"]}" width="{c.get("hero_img_w",800)}" height="{c.get("hero_img_h",800)}" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
     show = ""
