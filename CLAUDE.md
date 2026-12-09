@@ -53,6 +53,15 @@ Things to keep right (Kyrylo's responsibility):
 - QR codes: add the row to `qr/redirects.csv`, then `python3 tools/make_qr.py <from> <to> --ecc H --upper`
   (codes go under the scratch-off layer); never use a third-party redirecting QR service.
 
+## Markets (owner's decision, 9 Dec 2026)
+- **thekiwiboxx.com is the US site**: only products sold on Amazon.com (today: Date Night Scratch Cards, US edition),
+  with Amazon.com links only. **kiwiboxx.de is the German site**: only products sold on Amazon.de (today: Date-Ideen
+  für Paare, Kamasutra Rubbelkarten, Bier & Jerky Geschenkbeutel, BierEins, Geburtstags-Geschenkbeutel), Amazon.de links only.
+- No region switch: each site shows its own market. A product joins a site only when it is live on that market's Amazon.
+- Each site may link to the other once (footer or shop section) for visitors in the other country; hreflang pairs only
+  for pages that exist on both sites (home pages, Date Night product page).
+- Old English URLs of Germany-only products (`/products/<slug>/`) are kept as noindex redirect pages to kiwiboxx.de.
+
 ## Pages
 - Mobile first: visitors arrive by scanning with a phone. Fast, light pages; compress images (WebP/AVIF, < 200 KB each).
 - Idea pages start from `templates/idea.html`. Keep `<meta name="robots" content="noindex">` on idea pages
