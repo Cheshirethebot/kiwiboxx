@@ -71,7 +71,7 @@ DE.update(
     skip="Zum Inhalt", nav_label="Hauptmenü",
     nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#products", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
-    t1="Schenk", t2="Herzklopfen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
+    t1="Genieß", t2="den Moment", sub_pre="", sub_u="", sub_post="",
     hero_box=False, unbox=True,
     lead_btn="Bei Amazon.de kaufen", how_btn="", hero_note="", products_btn="Zu den Produkten ↓",
     box_img="/assets/img/date-night-scratch-cards-box-de.webp", box_alt="Rubbelkarten-Box „Date-Ideen für Paare“, deutsche Ausgabe",
@@ -131,7 +131,7 @@ DE.update(
         ("Wofür ist der QR-Code unter dem Rubbelfeld?", "Er öffnet eine Seite nur für dieses Date, mit mehr Ideen und einer kleinen Aufgabe. Sie öffnet sich nur über die eigene Karte, so bleibt jedes Date eine Überraschung."),
         ("Wo kann ich sie kaufen?", "Bei Amazon.de. Versand, Lieferung und Rückgabe laufen über Amazon.")],
     end_h="Euer nächstes Date ist nur ein Rubbeln entfernt", end_p="Date-Ideen für Paare bei Amazon.de.", end_btn="Bei Amazon.de kaufen",
-    foot_tag="Schenk Herzklopfen – für die Liebsten.", contact="Kontakt", legal="Rechtliches",
+    foot_tag="Genieß den Moment.", contact="Kontakt", legal="Rechtliches",
     legal_links=[("/impressum/", "Impressum"), ("/datenschutz/", "Datenschutz")],
     redirect_script='<script>/* kiwiboxx.de is the German site */if(/(^|\\.)thekiwiboxx\\.com$/.test(location.hostname))location.replace("https://kiwiboxx.de"+location.pathname.replace(/^\\/de(?=\\/|$)/,"")+location.search+location.hash)</script>\n',
 )
@@ -247,7 +247,7 @@ def page(c):
       <div class="k-hero-copy">
         <img class="k-logo" src="/assets/img/brand/logo.webp" width="486" height="423" alt="">
         <h1><span class="k-title">{e(c['t1'])}<br>{e(c['t2'])}<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span></span>
-          <span class="k-sub">{sub}</span></h1>
+          {f'<span class="k-sub">{sub}</span>' if c["sub_u"] else ''}</h1>
         <div class="btns">
           {f'<a class="btn btn-sun" href="#products">{e(c["products_btn"])}</a>' if c.get('products_btn') else f'<a class="btn btn-sun" href="{c["amz"]}" rel="noopener">{e(c["lead_btn"])} {ext}</a>'}
           {f'<a class="btn btn-ghost" href="#how">{e(c["how_btn"])}</a>' if c.get('how_btn') else ''}
