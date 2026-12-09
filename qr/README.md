@@ -17,3 +17,11 @@ dn2,https://thekiwiboxx.com/dn/2-def456/
   the table for good.
 - A bad row is skipped (the other rows still work). If Caddy refuses the whole table, the previous one stays live.
 - The `test` row (→ home page) was used to check the setup; delete it whenever you like.
+
+## Germany: go.kiwiboxx.de/<code> (since 9 Dec 2026)
+
+German QR codes use their own table, `redirects-de.csv`, with the same format. A `url` that starts with `/` is a path
+on **kiwiboxx.de** (`/dn/5-abc123/` → https://kiwiboxx.de/dn/5-abc123/). Unknown codes go to https://kiwiboxx.de/dn/,
+`go.kiwiboxx.de/` itself to the German home page. The Logivault Linux server reads the table within ~2 minutes of a
+push to `main` (if Caddy refuses a new table, the old one stays live). Printed German codes stay in the table for good.
+QR images: `python3 tools/make_qr.py <from> <to> --ecc H --upper` with the go.kiwiboxx.de address (see the tool's help).

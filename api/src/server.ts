@@ -8,10 +8,10 @@ import { config } from './config.ts';
 import { q, pool, migrate } from './db.ts';
 import { hashPassword, checkPassword, newToken, sha, limited } from './auth.ts';
 
-type Date1 = { n: number; path: string; title: string; photo: string | null };
+type Date1 = { n: number; path: string; title: string; photo: string | null; lang?: string };
 const manifest = JSON.parse(readFileSync(new URL('../dates.json', import.meta.url), 'utf8')) as { total: number; dates: Date1[] };
 const byPath = new Map(manifest.dates.map(d => [d.path, d]));
-const byN = new Map(manifest.dates.map(d => [d.n, d]));
+const byN = new Map(manifest.dates.filter(d => d.lang !== 'de').map(d => [d.n, d]));
 const COOKIE = 'kb_session';
 const MAX_JSON = 64 * 1024, MAX_PHOTO = 4 * 1024 * 1024, MAX_STATE = 32 * 1024;
 
@@ -86,7 +86,7 @@ async function startSession(res: ServerResponse, userId: string) {
 
 // ---------- dates ----------
 function dateOut(r: any) {
-  const d = byN.get(r.n);
+  const d = byPath.get(r.path) || byN.get(r.n);
   return {
     n: r.n, path: r.path, title: d?.title || `Date ${r.n}`, stock_photo: d?.photo || null,
     unlocked_at: r.unlocked_at, story_title: r.story_title || '', story: r.story || '', story_at: r.story_at,
@@ -170,12 +170,21 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     if (r[0]) {
       const { token, hash } = newToken();
       await q(`INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1, $2, now() + interval '1 hour')`, [hash, r[0].id]);
-      const link = `${config.siteUrl}/our-dates/reset/#t=${token}`;
-      const text = `Hi ${r[0].name},\n\nOpen this link within one hour to choose a new password for Our dates:\n${link}\n\nIf you didn't ask for this, ignore this email.\n\nKiwiboxx`;
-      const html = `<p>Hi ${esc(r[0].name)},</p><p>Open this link within one hour to choose a new password for <b>Our dates</b>:</p><p><a href="${link}">Choose a new password</a></p><p>If you didn't ask for this, ignore this email.</p><p>Kiwiboxx</p>`;
+      // the link goes back to the site the request came from (thekiwiboxx.com or kiwiboxx.de), in its language
+      const o = String(req.headers.origin || '');
+      const site = config.origins.includes(o) ? o.replace('://www.', '://') : config.siteUrl;
+      const de = /(^|\.)kiwiboxx\.de$/.test(new URL(site).hostname);
+      const link = `${site}${de ? '/unsere-dates/reset/' : '/our-dates/reset/'}#t=${token}`;
+      const subject = de ? 'Dein neues Passwort für Unsere Dates' : 'Your new Our dates password';
+      const text = de
+        ? `Hallo ${r[0].name},\n\nÖffne diesen Link innerhalb einer Stunde, um ein neues Passwort für Unsere Dates zu wählen:\n${link}\n\nWenn du das nicht angefordert hast, ignoriere diese E-Mail.\n\nKiwiboxx`
+        : `Hi ${r[0].name},\n\nOpen this link within one hour to choose a new password for Our dates:\n${link}\n\nIf you didn't ask for this, ignore this email.\n\nKiwiboxx`;
+      const html = de
+        ? `<p>Hallo ${esc(r[0].name)},</p><p>öffne diesen Link innerhalb einer Stunde, um ein neues Passwort für <b>Unsere Dates</b> zu wählen:</p><p><a href="${link}">Neues Passwort wählen</a></p><p>Wenn du das nicht angefordert hast, ignoriere diese E-Mail.</p><p>Kiwiboxx</p>`
+        : `<p>Hi ${esc(r[0].name)},</p><p>Open this link within one hour to choose a new password for <b>Our dates</b>:</p><p><a href="${link}">Choose a new password</a></p><p>If you didn't ask for this, ignore this email.</p><p>Kiwiboxx</p>`;
       try {
         await fetch(config.mailWebhookUrl, { method: 'POST', headers: { 'content-type': 'application/json', ...(config.mailWebhookSecret ? { 'x-webhook-secret': config.mailWebhookSecret } : {}) },
-          body: JSON.stringify({ to: r[0].email, name: r[0].name, subject: 'Your new Our dates password', text, html, link }), signal: AbortSignal.timeout(15000) });
+          body: JSON.stringify({ to: r[0].email, name: r[0].name, subject, text, html, link }), signal: AbortSignal.timeout(15000) });
       } catch (e) { console.error('mail webhook failed', (e as Error).message); }
     }
     return send(res, 200, { ok: true }); // same answer whether or not the email has an account
