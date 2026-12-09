@@ -57,9 +57,10 @@ Things to keep right (Kyrylo's responsibility):
 - **thekiwiboxx.com is the US site**: only products sold on Amazon.com (today: Date Night Scratch Cards, US edition),
   with Amazon.com links only. **kiwiboxx.de is the German site**: only products sold on Amazon.de (today: Date-Ideen
   für Paare, Kamasutra Rubbelkarten, Bier & Jerky Geschenkbeutel, BierEins, Geburtstags-Geschenkbeutel), Amazon.de links only.
-- No region switch: each site shows its own market. A product joins a site only when it is live on that market's Amazon.
-- Each site may link to the other once (footer or shop section) for visitors in the other country; hreflang pairs only
-  for pages that exist on both sites (home pages, Date Night product page).
+- No region or language switch (no DE/EN button in the header, no automatic redirect by browser language): each site shows
+  its own market. A product joins a site only when it is live on that market's Amazon.
+- The sites do not link to each other (no visible links). hreflang pairs only for pages that exist on both sites
+  (home pages, Date Night product page).
 - Old English URLs of Germany-only products (`/products/<slug>/`) are kept as noindex redirect pages to kiwiboxx.de.
 
 ## Pages

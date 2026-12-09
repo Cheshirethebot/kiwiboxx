@@ -132,8 +132,6 @@ p{margin:0}
 .prose mark{background:#fff1b8;padding:0 4px;border-radius:4px}
 
 /* Language switch */
-.lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--white)}
-.lang:hover{border-color:var(--ink);color:var(--ink)}
 
 /* Product cards link to product pages (whole card clickable, store buttons stay on top) */
 .card{position:relative}
