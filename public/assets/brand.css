@@ -278,3 +278,7 @@ h3{font-weight:800}
 .k-hearts .k-spot p{color:#3d2a30}
 .k-hearts .k-spot-img{background:none;box-shadow:none;border-radius:0;overflow:visible}
 .k-hearts .k-spot-img img{width:100%;height:auto;filter:drop-shadow(0 22px 28px rgba(130,0,40,.28))}
+
+/* kiwiboxx.de spotlight: card backs (Quick / Standard / Wow) and the four card indicators from the A+ images */
+.k-hearts .k-backs{display:block;width:100%;max-width:560px;height:auto;margin:22px 0 6px;filter:drop-shadow(0 14px 22px rgba(130,0,40,.22))}
+.k-hearts .k-inds{display:block;width:100%;max-width:520px;height:auto;margin:10px 0 26px}

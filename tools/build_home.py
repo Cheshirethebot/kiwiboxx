@@ -78,7 +78,7 @@ DE.update(
     spot_eyebrow="Unser Liebling", spot_h="Date-Ideen für Paare",
     spot_p="52 Date-Ideen zum Freirubbeln – eine für jede Woche des Jahres. Karte ziehen, freirubbeln, und der Abend steht: kein Suchen, kein „Was machen wir heute?“.",
     stats=[("52", "Date-Ideen"), ("3", "Arten von Dates"), ("4", "Hinweise pro Karte")],
-    spot_img="/assets/img/date-night-scratch-cards-box-de-cutout.webp", spot_iw=742, spot_ih=738, spot_img_alt="Rubbelkarten-Box „Date-Ideen für Paare“ mit Glücksmünze, deutsche Ausgabe",
+    spot_img="/assets/img/date-night-scratch-cards-box-de-cutout-2.webp", spot_iw=735, spot_ih=737, spot_img_alt="Rubbelkarten-Box „Date-Ideen für Paare“ mit Glücksmünze, deutsche Ausgabe",
     how_eyebrow="So geht's", how_h="Rubbeln. Entdecken. Losziehen.", how_p="In vier Schritten von der Box zu eurem nächsten Date.",
     steps=[("/assets/img/p/dnsc-aplus-de-1.webp", "Zieht eine Karte", "Die Glücksmünze entscheidet, wer das nächste Date auswählt."),
            ("/assets/img/p/dnsc-aplus-de-2.webp", "Rubbelt sie frei", "Mit der Münze kommt die Idee unter dem goldenen Feld zum Vorschein."),
@@ -199,6 +199,13 @@ def page(c):
         <div class="k-sc-copy"><h2 class="k-sc-h"><span>{e(t['h1'])}</span><small>{e(t['h2'])}</small></h2><p>{e(t['p'])}</p><div class="btns">{btns}</div></div>
       </article>""")
         show = '\n  <section class="k-band k-white k-showcase" aria-label="Kiwiboxx Welt">\n    <div class="wrap">\n' + "\n".join(rows) + '\n    </div>\n  </section>\n'
+    if c['lang']=='de':
+        spot_mid = ('<img class="k-backs" src="/assets/img/dnsc-de-card-backs.webp" width="1100" height="637" loading="lazy" '
+                    'alt="Drei Kartenrückseiten mit LOVE-Motiv: Quick, Standard und Wow, daneben die Glücksmünze">'
+                    '<img class="k-inds" src="/assets/img/dnsc-de-indicators.webp" width="1000" height="338" loading="lazy" '
+                    'alt="Vier Hinweise auf jeder Karte: Dauer, Budget, Ort und Nähe-Level">')
+    else:
+        spot_mid = f'<p class="lead" style="margin-top:14px">{e(c["spot_p"])}</p>\n        <div class="k-stats">{stats}</div>'
     sub = f'{e(c["sub_pre"])}<u>{e(c["sub_u"])}</u>{e(c["sub_post"])}'
     return f"""<!doctype html>
 <html lang="{c['lang']}">
@@ -220,7 +227,7 @@ def page(c):
 <meta name="theme-color" content="#003c19">
 <link rel="preload" href="/assets/fonts/corben-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/brand.css?v=20261209g">
+<link rel="stylesheet" href="/assets/brand.css?v=20261209h">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Organization","name":"Kiwiboxx","legalName":"thekiwiboxx OÜ","url":"{c['canonical']}","logo":"{c['canonical']}assets/img/brand/logo.webp","email":"team@kiwiboxx.de"}}
 </script>
@@ -264,8 +271,7 @@ def page(c):
       <div>
         <span class="k-eyebrow">{e(c['spot_eyebrow'])}</span>
         <h2 id="dnsc-h">{e(c['spot_h'])}</h2>
-        <p class="lead" style="margin-top:14px">{e(c['spot_p'])}</p>
-        <div class="k-stats">{stats}</div>
+        {spot_mid}
         <div class="btns">
           <a class="btn btn-primary" href="{c['amz']}" rel="noopener">{e(c['lead_btn'])} {ext}</a>
           <a class="btn btn-ghost" href="{'/products/date-night-scratch-cards/' if c['lang']=='en' else '/produkte/date-night-scratch-cards/'}">{'Details' if c['lang']=='de' else 'Product details'}</a>
