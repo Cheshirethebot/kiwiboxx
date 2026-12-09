@@ -26,7 +26,7 @@ EN = dict(
     spot_eyebrow="Our favorite", spot_h="Date Night Scratch Cards",
     spot_p="52 scratch-off date ideas, one for every week of the year. Pick a card, scratch it off and the evening is planned: no searching, no “what do you want to do?”.",
     stats=[("52", "date ideas"), ("3", "types of dates"), ("4", "hints per card")],
-    spot_img="/assets/img/p/dnsc-en-2.webp", spot_img_alt="Red magnetic gift box of Date Night Scratch Cards",
+    spot_img="/assets/img/date-night-scratch-cards-box-en.webp", spot_img_alt="Date Night Scratch Cards box, US edition",
     how_eyebrow="How it works", how_h="Scratch. Discover. Go.", how_p="Four easy steps from the box to your next date.",
     steps=[("/assets/img/p/dnsc-aplus-en-2.webp", "Pick a random card", "Flip the decider coin to see who chooses the next date."),
            ("/assets/img/p/dnsc-aplus-en-3.webp", "Scratch it off", "Use the coin to reveal the idea under the golden field."),
@@ -75,7 +75,7 @@ DE.update(
     spot_eyebrow="Unser Liebling", spot_h="Date-Ideen für Paare",
     spot_p="52 Date-Ideen zum Freirubbeln – eine für jede Woche des Jahres. Karte ziehen, freirubbeln, und der Abend steht: kein Suchen, kein „Was machen wir heute?“.",
     stats=[("52", "Date-Ideen"), ("3", "Arten von Dates"), ("4", "Hinweise pro Karte")],
-    spot_img="/assets/img/p/dnsc-de-2.webp", spot_img_alt="Rote Geschenkbox mit Magnetverschluss für die Date-Ideen",
+    spot_img="/assets/img/date-night-scratch-cards-box-de.webp", spot_img_alt="Rubbelkarten-Box „Date-Ideen für Paare“ mit Glücksmünze, deutsche Ausgabe",
     how_eyebrow="So geht's", how_h="Rubbeln. Entdecken. Losziehen.", how_p="In vier Schritten von der Box zu eurem nächsten Date.",
     steps=[("/assets/img/p/dnsc-aplus-de-1.webp", "Zieht eine Karte", "Die Glücksmünze entscheidet, wer das nächste Date auswählt."),
            ("/assets/img/p/dnsc-aplus-de-2.webp", "Rubbelt sie frei", "Mit der Münze kommt die Idee unter dem goldenen Feld zum Vorschein."),
@@ -208,7 +208,7 @@ def page(c):
 
   <section class="k-band k-white" id="dnsc" aria-labelledby="dnsc-h">
     <div class="wrap k-spot">
-      <div class="k-spot-img"><img src="{c['spot_img']}" width="1000" height="1000" alt="{e(c['spot_img_alt'])}" loading="lazy"></div>
+      <div class="k-spot-img"><img src="{c['spot_img']}" width="800" height="800" alt="{e(c['spot_img_alt'])}" loading="lazy"></div>
       <div>
         <span class="k-eyebrow">{e(c['spot_eyebrow'])}</span>
         <h2 id="dnsc-h">{e(c['spot_h'])}</h2>

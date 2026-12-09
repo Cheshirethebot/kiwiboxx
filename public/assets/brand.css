@@ -90,7 +90,7 @@ h3{font-weight:800}
 
 /* Spotlight */
 .k-spot{display:grid;gap:28px;align-items:center}
-.k-spot-img{border-radius:28px;overflow:hidden;background:#fdeef2}
+.k-spot-img{border-radius:28px;overflow:hidden;background:#fff}
 .k-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
 .k-stat{background:var(--sky-pale);border-radius:18px;padding:14px 10px;text-align:center}
 .k-stat b{display:block;font-family:var(--display);font-size:28px;color:var(--forest);line-height:1.1}
