@@ -18,7 +18,7 @@ EN = dict(
     desc="Date Night Scratch Cards from Kiwiboxx: 52 scratch-off date ideas for couples, ready to give. Available on Amazon.com.",
     og_img="https://thekiwiboxx.com/assets/img/date-night-scratch-cards-box-en.webp",
     skip="Skip to content", nav_label="Main",
-    nav=[("/#dnsc", "Date Night Cards"), ("/#how", "How it works"), ("/#faq", "FAQ"), ("#contact", "Contact")],
+    nav=[("/#products", "Shop"), ("/#dnsc", "Date Night Cards"), ("/#how", "How it works"), ("/#faq", "FAQ"), ("#contact", "Contact")],
     shop_long="Shop on Amazon", amz=AMZ_US, amz_short="Amazon.com",
     t1="Fabulous", t2="ideas", sub_pre="for the ", sub_u="dearest", sub_post=" ones",
     lead_btn="Shop on Amazon.com", how_btn="How it works", hero_note="52 date ideas · ready to give · on Amazon.com",
@@ -47,7 +47,9 @@ EN = dict(
     occ_p="For newly in love, engaged or married: a gift that turns into time together.",
     occ=["Anniversary", "Valentine's Day", "Christmas", "Birthday", "Wedding", "Engagement"],
     occ_img="/assets/img/p/dnsc-en-5.webp", occ_img_alt="Couple taking a selfie together on a date",
-    more=None,
+    more=dict(eyebrow="Shop", h="Our products", p="Sold and shipped by Amazon.com.", btn="Buy on Amazon", details="Details", items=[
+        ("/products/date-night-scratch-cards/", "/assets/img/date-night-scratch-cards-box-en.webp", "For couples", "Date Night Scratch Cards",
+         "52 scratch-off date ideas, one for every week of the year.", "https://www.amazon.com/Date-Night-Scratch-Off-Cards/dp/B0HJ2KBNWK")]),
     faq_h="Questions", faq=[
         ("How do the date night scratch off cards work?", "Choose a card, scratch off the hidden activity with the coin and enjoy the date together."),
         ("Can we use the cards at home and outside?", "Yes. The set mixes cozy dates at home with dates outside, from quick ones to “wow” evenings."),
@@ -67,7 +69,7 @@ DE.update(
     desc="Date-Ideen für Paare: 52 Rubbelkarten von Kiwiboxx, fertig zum Verschenken. Dazu Kamasutra-Rubbelkarten, BierEins und Geschenkbeutel. Bei Amazon.de.",
     og_img="https://kiwiboxx.de/assets/img/date-night-scratch-cards-box-de.webp",
     skip="Zum Inhalt", nav_label="Hauptmenü",
-    nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#more", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
+    nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#products", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
     t1="Schenk", t2="Herzklopfen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
     hero_box=False, unbox=True,
@@ -111,11 +113,17 @@ DE.update(
              p="Bier & Jerky Geschenkbeutel oder Geburtstags-Geschenkbeutel: schon verpackt, du musst sie nur noch überreichen.",
              links=[("/produkte/beer-jerky-gift-bag/", "Bier & Jerky"), ("/produkte/birthday-gift-bag/", "Geburtstagsbeutel")]),
     ],
-    more=dict(eyebrow="Alle Produkte", h="Alles von Kiwiboxx", p="Alle Produkte bei Amazon.de.", btn="Amazon.de", items=[
-        ("/produkte/kamasutra-scratch-cards/", "/assets/img/kamasutra-scratch-cards-box.webp", "Für Paare · ab 18", "Kamasutra Rubbelkarten", "https://www.amazon.de/dp/B0HM5445SF"),
-        ("/produkte/beer-jerky-gift-bag/", "/assets/img/beer-jerky-gift-bag.webp", "Geschenkset", "Bier & Jerky Geschenkbeutel", "https://www.amazon.de/dp/B0FSDSF683"),
-        ("/produkte/biereins-card-game/", "/assets/img/biereins-card-game-box.webp", "Partyspiel", "BierEins Kartenspiel", "https://www.amazon.de/dp/B0FV9615XW"),
-        ("/produkte/birthday-gift-bag/", "/assets/img/birthday-gift-bag.webp", "Geburtstag", "Geburtstags-Geschenkbeutel", "https://www.amazon.de/dp/B0HB5RQFNW")]),
+    more=dict(eyebrow="Shop", h="Unsere Produkte", p="Alle Produkte werden über Amazon.de verkauft und versendet.", btn="Bei Amazon kaufen", details="Details", items=[
+        ("/produkte/date-night-scratch-cards/", "/assets/img/date-night-scratch-cards-box-de.webp", "Für Paare", "Date-Ideen für Paare",
+         "52 Date-Ideen zum Freirubbeln – eine für jede Woche des Jahres.", "https://www.amazon.de/dp/B0HJ2KBNWK"),
+        ("/produkte/kamasutra-scratch-cards/", "/assets/img/kamasutra-scratch-cards-box.webp", "Für Paare · ab 18", "Kamasutra Rubbelkarten",
+         "Ein verspieltes Rubbelkarten-Set für erwachsene Paare, die Überraschungen mögen.", "https://www.amazon.de/dp/B0HM5445SF"),
+        ("/produkte/beer-jerky-gift-bag/", "/assets/img/beer-jerky-gift-bag.webp", "Geschenkset", "Bier & Jerky Geschenkbeutel",
+         "Bier-Geschenkset mit Beef Jerky im Jutebeutel – für Geburtstag, Weihnachten oder Vatertag.", "https://www.amazon.de/dp/B0FSDSF683"),
+        ("/produkte/biereins-card-game/", "/assets/img/biereins-card-game-box.webp", "Partyspiel", "BierEins Kartenspiel",
+         "Ein Trinkspiel mit Karten für Spieleabende und Partys mit Freunden.", "https://www.amazon.de/dp/B0FV9615XW"),
+        ("/produkte/birthday-gift-bag/", "/assets/img/birthday-gift-bag.webp", "Geburtstag", "Geburtstags-Geschenkbeutel",
+         "Ein fertig verpackter Geburtstags-Geschenkbeutel für ihn.", "https://www.amazon.de/dp/B0HB5RQFNW")]),
     faq_h="Fragen", faq=[
         ("Wie funktionieren die Date-Rubbelkarten?", "Karte auswählen, die versteckte Idee mit der Münze freirubbeln und das Date gemeinsam erleben."),
         ("Kann man die Karten zu Hause und draußen nutzen?", "Ja. Es gibt gemütliche Dates zu Hause und Dates draußen – von schnellen Ideen bis zu „Wow“-Abenden."),
@@ -148,15 +156,16 @@ def page(c):
     if c["more"]:
         m = c["more"]
         cards = "\n".join(
-            f'        <article class="k-card"><a href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" width="800" height="800" alt="" loading="lazy"></a>'
-            f'<div><span class="kick">{e(k)}</span><h3><a href="{href}">{e(n)}</a></h3>'
-            f'<a class="btn btn-ghost" href="{amz}" rel="noopener">{m["btn"]}</a></div></article>'
-            for href, img, k, n, amz in m["items"])
+            f'        <article class="k-pcard"><a class="k-pcard-img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" width="800" height="800" alt="" loading="lazy"></a>'
+            f'<div class="k-pcard-body"><span class="kick">{e(k)}</span><h3><a href="{href}">{e(n)}</a></h3><p>{e(d)}</p>'
+            f'<div class="k-pcard-btns"><a class="btn btn-sun" href="{amz}" rel="noopener">{e(m["btn"])} {ext}</a><a class="k-pcard-more" href="{href}">{e(m["details"])}</a></div></div></article>'
+            for href, img, k, n, d, amz in m["items"])
+        single = " single" if len(m["items"]) == 1 else ""
         more = f"""
-  <section class="k-band" id="more" aria-labelledby="more-h">
+  <section class="k-band k-white k-shop" id="products" aria-labelledby="products-h">
     <div class="wrap">
-      <div class="k-head"><span class="k-eyebrow">{e(m['eyebrow'])}</span><h2 id="more-h">{e(m['h'])}</h2><p>{e(m['p'])}</p></div>
-      <div class="k-cards">
+      <div class="k-head k-center" style="text-align:center"><span class="k-eyebrow">{e(m['eyebrow'])}</span><h2 id="products-h">{e(m['h'])}</h2><p>{e(m['p'])}</p></div>
+      <div class="k-pcards{single}">
 {cards}
       </div>
     </div>
@@ -246,7 +255,8 @@ def page(c):
 {hero_box}{unbox}    </div>
   </section>
 
-  <section class="k-band k-white" id="dnsc" aria-labelledby="dnsc-h">
+{more}
+  <section class="k-band" id="dnsc" aria-labelledby="dnsc-h">
     <div class="wrap k-spot">
       <div class="k-spot-img"><img src="{c['spot_img']}" width="800" height="800" alt="{e(c['spot_img_alt'])}" loading="lazy"></div>
       <div>
@@ -324,7 +334,7 @@ def page(c):
       </div>
     </div>
   </section>
-{show}{more}
+{show}
   <section class="k-band k-sky" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="k-head k-center" style="text-align:center"><h2 id="faq-h">{e(c['faq_h'])}</h2></div>
