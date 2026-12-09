@@ -78,7 +78,7 @@ DE.update(
     spot_eyebrow="Unser Liebling", spot_h="Date-Ideen für Paare",
     spot_p="52 Date-Ideen zum Freirubbeln – eine für jede Woche des Jahres. Karte ziehen, freirubbeln, und der Abend steht: kein Suchen, kein „Was machen wir heute?“.",
     stats=[("52", "Date-Ideen"), ("3", "Arten von Dates"), ("4", "Hinweise pro Karte")],
-    spot_img="/assets/img/date-night-scratch-cards-box-de.webp", spot_img_alt="Rubbelkarten-Box „Date-Ideen für Paare“ mit Glücksmünze, deutsche Ausgabe",
+    spot_img="/assets/img/date-night-scratch-cards-box-de-cutout.webp", spot_iw=742, spot_ih=738, spot_img_alt="Rubbelkarten-Box „Date-Ideen für Paare“ mit Glücksmünze, deutsche Ausgabe",
     how_eyebrow="So geht's", how_h="Rubbeln. Entdecken. Losziehen.", how_p="In vier Schritten von der Box zu eurem nächsten Date.",
     steps=[("/assets/img/p/dnsc-aplus-de-1.webp", "Zieht eine Karte", "Die Glücksmünze entscheidet, wer das nächste Date auswählt."),
            ("/assets/img/p/dnsc-aplus-de-2.webp", "Rubbelt sie frei", "Mit der Münze kommt die Idee unter dem goldenen Feld zum Vorschein."),
@@ -220,7 +220,7 @@ def page(c):
 <meta name="theme-color" content="#003c19">
 <link rel="preload" href="/assets/fonts/corben-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/brand.css?v=20261209f">
+<link rel="stylesheet" href="/assets/brand.css?v=20261209g">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Organization","name":"Kiwiboxx","legalName":"thekiwiboxx OÜ","url":"{c['canonical']}","logo":"{c['canonical']}assets/img/brand/logo.webp","email":"team@kiwiboxx.de"}}
 </script>
@@ -260,7 +260,7 @@ def page(c):
 {more}
   <section class="k-band{' k-hearts' if c['lang']=='de' else ''}" id="dnsc" aria-labelledby="dnsc-h">
     <div class="wrap k-spot">
-      <div class="k-spot-img"><img src="{c['spot_img']}" width="800" height="800" alt="{e(c['spot_img_alt'])}" loading="lazy"></div>
+      <div class="k-spot-img"><img src="{c['spot_img']}" width="{c.get("spot_iw",800)}" height="{c.get("spot_ih",800)}" alt="{e(c['spot_img_alt'])}" loading="lazy"></div>
       <div>
         <span class="k-eyebrow">{e(c['spot_eyebrow'])}</span>
         <h2 id="dnsc-h">{e(c['spot_h'])}</h2>

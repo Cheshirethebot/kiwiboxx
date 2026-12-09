@@ -276,3 +276,5 @@ h3{font-weight:800}
 .k-hearts .k-stat{background:rgba(255,255,255,.78)}
 .k-hearts .k-eyebrow{color:#c8103c}
 .k-hearts .k-spot p{color:#3d2a30}
+.k-hearts .k-spot-img{background:none;box-shadow:none;border-radius:0;overflow:visible}
+.k-hearts .k-spot-img img{width:100%;height:auto;filter:drop-shadow(0 22px 28px rgba(130,0,40,.28))}
