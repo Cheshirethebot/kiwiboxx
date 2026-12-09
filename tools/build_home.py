@@ -22,7 +22,7 @@ EN = dict(
     shop_long="Shop on Amazon", amz=AMZ_US, amz_short="Amazon.com",
     t1="Fabulous", t2="ideas", sub_pre="for the ", sub_u="dearest", sub_post=" ones",
     lead_btn="Shop on Amazon.com", how_btn="How it works", hero_note="52 date ideas · ready to give · on Amazon.com",
-    box_img="/assets/img/date-night-scratch-cards-box-en.webp", box_alt="Date Night Ideas scratch card box, US edition",
+    box_img="/assets/img/brand/dnsc-us-hero.webp", box_alt="Date Night Ideas scratch-off cards box with a scratch card and the decider coin", hero_img_w=637, hero_img_h=630,
     spot_eyebrow="Our favorite", spot_h="Date Night Scratch Cards",
     spot_p="52 scratch-off date ideas, one for every week of the year. Pick a card, scratch it off and the evening is planned: no searching, no “what do you want to do?”.",
     stats=[("52", "date ideas"), ("3", "types of dates"), ("4", "hints per card")],
@@ -173,7 +173,7 @@ def page(c):
         <img class="k-sp k-sp5" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
       </div>
 """ if c.get('unbox') else ''
-    hero_box = f'      <img class="k-hero-box" src="{c["box_img"]}" width="800" height="800" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
+    hero_box = f'      <img class="k-hero-box k-hero-cutout" src="{c["box_img"]}" width="{c.get("hero_img_w",800)}" height="{c.get("hero_img_h",800)}" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
     show = ""
     if c.get("showcase"):
         rows = []

@@ -214,3 +214,6 @@ h3{font-weight:800}
 .k-sc-copy .btns{margin-top:20px}
 @media (max-width:799px){.k-sc-copy{text-align:center}.k-sc-h{align-items:center}.k-sc-copy p{margin-left:auto;margin-right:auto}.k-sc-copy .btns{justify-content:center}}
 @media (min-width:800px){.k-showcase .wrap{gap:88px}.k-sc{grid-template-columns:1fr 1fr;gap:56px}.k-sc.rev .k-sc-vis{order:2}}
+/* US hero: transparent Date Night box + card + coin (owner's PSD) */
+.k-hero-cutout{border-radius:0;transform:rotate(-3deg);filter:drop-shadow(0 22px 26px rgba(0,40,15,.45))}
+@media (min-width:1100px){.k-hero .k-hero-cutout{width:330px}}
