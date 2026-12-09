@@ -69,7 +69,7 @@ DE.update(
     skip="Zum Inhalt", nav_label="Hauptmenü",
     nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#more", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
-    t1="Fabelhafte", t2="Ideen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
+    t1="Schenk", t2="Herzklopfen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
     hero_box=False,
     lead_btn="Bei Amazon.de kaufen", how_btn="So funktioniert's", hero_note="52 Date-Ideen · fertig zum Verschenken · bei Amazon.de",
     box_img="/assets/img/date-night-scratch-cards-box-de.webp", box_alt="Rubbelkarten-Box „Date-Ideen für Paare“, deutsche Ausgabe",
@@ -109,7 +109,7 @@ DE.update(
         ("Wofür ist der QR-Code unter dem Rubbelfeld?", "Er öffnet eine Seite nur für dieses Date, mit mehr Ideen und einer kleinen Aufgabe. Sie öffnet sich nur über die eigene Karte, so bleibt jedes Date eine Überraschung."),
         ("Wo kann ich sie kaufen?", "Bei Amazon.de. Versand, Lieferung und Rückgabe laufen über Amazon.")],
     end_h="Euer nächstes Date ist nur ein Rubbeln entfernt", end_p="Date-Ideen für Paare bei Amazon.de.", end_btn="Bei Amazon.de kaufen",
-    foot_tag="Fabelhafte Ideen für die Liebsten.", contact="Kontakt", legal="Rechtliches",
+    foot_tag="Schenk Herzklopfen – für die Liebsten.", contact="Kontakt", legal="Rechtliches",
     legal_links=[("/impressum/", "Impressum"), ("/datenschutz/", "Datenschutz")],
     redirect_script='<script>/* kiwiboxx.de is the German site */if(/(^|\\.)thekiwiboxx\\.com$/.test(location.hostname))location.replace("https://kiwiboxx.de"+location.pathname.replace(/^\\/de(?=\\/|$)/,"")+location.search+location.hash)</script>\n',
 )
