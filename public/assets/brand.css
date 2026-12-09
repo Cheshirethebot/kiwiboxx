@@ -197,3 +197,20 @@ h3{font-weight:800}
   .k-hero-unbox .k-title{font-size:min(6.4vw,96px)}
   .k-hero-unbox .k-unbox{width:100%;margin:40px 0 -40px}
 }
+
+/* Showcase blocks (kiwiboxx.de): big visual + green retro headline, like the owner's PSD boards */
+.k-showcase .wrap{display:grid;gap:56px}
+.k-sc{display:grid;gap:18px;align-items:center}
+.k-sc-vis{position:relative;text-align:center}
+.k-sc-vis>img{width:min(100%,520px);margin:0 auto}
+.k-sc-vis>img.shadow{filter:drop-shadow(0 18px 22px rgba(0,40,15,.18))}
+.k-sc-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto}
+.k-sc-pair img{border-radius:24px;background:#fff;box-shadow:0 10px 24px rgba(0,40,15,.12)}
+.k-sc-h{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.k-sc-h span{padding-bottom:.14em;font-family:var(--display);font-size:clamp(38px,10vw,84px);line-height:1;color:#6aa82b;
+  -webkit-text-stroke:2px var(--forest);paint-order:stroke fill;text-shadow:0 5px 0 var(--forest)}
+.k-sc-h small{font-family:var(--font);font-weight:800;font-size:clamp(20px,4.4vw,28px);color:var(--forest);letter-spacing:0}
+.k-sc-copy p{color:var(--soft);font-size:18px;margin-top:14px;max-width:30em}
+.k-sc-copy .btns{margin-top:20px}
+@media (max-width:799px){.k-sc-copy{text-align:center}.k-sc-h{align-items:center}.k-sc-copy p{margin-left:auto;margin-right:auto}.k-sc-copy .btns{justify-content:center}}
+@media (min-width:800px){.k-showcase .wrap{gap:88px}.k-sc{grid-template-columns:1fr 1fr;gap:56px}.k-sc.rev .k-sc-vis{order:2}}

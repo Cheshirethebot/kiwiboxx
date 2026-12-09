@@ -97,7 +97,21 @@ DE.update(
     occ_p="Für frisch Verliebte, Verlobte und Ehepaare: ein Geschenk, aus dem gemeinsame Zeit wird.",
     occ=["Jahrestag", "Valentinstag", "Weihnachten", "Geburtstag", "Hochzeit", "Verlobung"],
     occ_img="/assets/img/p/dnsc-de-5.webp", occ_img_alt="Paar bei einer Überraschung auf einem Date",
-    more=dict(eyebrow="Mehr von Kiwiboxx", h="Noch mehr Geschenke", p="Alle Produkte bei Amazon.de.", btn="Amazon.de", items=[
+    showcase=[
+        dict(img="/assets/img/brand/card-games.webp", cls="shadow", w=701, h=672, alt="Kartenspiele von Kiwiboxx: Kamasutra-, BierEins- und Date-Karte",
+             h1="Kartenspiele", h2="die besondere Momente schaffen",
+             p="Für Date Nights, heiße Stunden zu zweit oder lustige Abende mit Freunden: unsere Kartenspiele bringen Menschen zusammen.",
+             links=[("/produkte/date-night-scratch-cards/", "Date-Ideen"), ("/produkte/kamasutra-scratch-cards/", "Kamasutra"), ("/produkte/biereins-card-game/", "BierEins")]),
+        dict(img="/assets/img/brand/biereins-beers.webp", w=730, h=698, alt="BierEins Kartenspiel zwischen zwei Biergläsern",
+             h1="Bierspiel", h2="für Abende mit Freunden",
+             p="BierEins ist das lustige Trinkspiel für 2–4 Spieler – und ein Bier-Geschenk, das sofort auf den Tisch kommt.",
+             links=[("/produkte/biereins-card-game/", "Zu BierEins"), ("https://www.amazon.de/dp/B0FV9615XW", "Bei Amazon.de")]),
+        dict(imgs=[("/assets/img/beer-jerky-gift-bag.webp", "Bier & Jerky Geschenkbeutel"), ("/assets/img/birthday-gift-bag.webp", "Geburtstags-Geschenkbeutel")],
+             h1="Geschenke", h2="fertig zum Überreichen",
+             p="Bier & Jerky Geschenkbeutel oder Geburtstags-Geschenkbeutel: schon verpackt, du musst sie nur noch überreichen.",
+             links=[("/produkte/beer-jerky-gift-bag/", "Bier & Jerky"), ("/produkte/birthday-gift-bag/", "Geburtstagsbeutel")]),
+    ],
+    more=dict(eyebrow="Alle Produkte", h="Alles von Kiwiboxx", p="Alle Produkte bei Amazon.de.", btn="Amazon.de", items=[
         ("/produkte/kamasutra-scratch-cards/", "/assets/img/kamasutra-scratch-cards-box.webp", "Für Paare · ab 18", "Kamasutra Rubbelkarten", "https://www.amazon.de/dp/B0HM5445SF"),
         ("/produkte/beer-jerky-gift-bag/", "/assets/img/beer-jerky-gift-bag.webp", "Geschenkset", "Bier & Jerky Geschenkbeutel", "https://www.amazon.de/dp/B0FSDSF683"),
         ("/produkte/biereins-card-game/", "/assets/img/biereins-card-game-box.webp", "Partyspiel", "BierEins Kartenspiel", "https://www.amazon.de/dp/B0FV9615XW"),
@@ -139,7 +153,7 @@ def page(c):
             f'<a class="btn btn-ghost" href="{amz}" rel="noopener">{m["btn"]}</a></div></article>'
             for href, img, k, n, amz in m["items"])
         more = f"""
-  <section class="k-band k-white" id="more" aria-labelledby="more-h">
+  <section class="k-band" id="more" aria-labelledby="more-h">
     <div class="wrap">
       <div class="k-head"><span class="k-eyebrow">{e(m['eyebrow'])}</span><h2 id="more-h">{e(m['h'])}</h2><p>{e(m['p'])}</p></div>
       <div class="k-cards">
@@ -160,6 +174,20 @@ def page(c):
       </div>
 """ if c.get('unbox') else ''
     hero_box = f'      <img class="k-hero-box" src="{c["box_img"]}" width="800" height="800" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
+    show = ""
+    if c.get("showcase"):
+        rows = []
+        for i, t in enumerate(c["showcase"]):
+            if "imgs" in t:
+                vis = '<div class="k-sc-pair">' + "".join(f'<img src="{src}" width="800" height="800" alt="{e(alt)}" loading="lazy">' for src, alt in t["imgs"]) + "</div>"
+            else:
+                vis = f'<img class="{t.get("cls","")}" src="{t["img"]}" width="{t["w"]}" height="{t["h"]}" alt="{e(t["alt"])}" loading="lazy">'
+            btns = "".join(f'<a class="btn {"btn-primary" if j == 0 else "btn-ghost"}" href="{href}"{" rel=\"noopener\"" if href.startswith("http") else ""}>{e(txt)}</a>' for j, (href, txt) in enumerate(t["links"]))
+            rows.append(f"""      <article class="k-sc{' rev' if i % 2 else ''}">
+        <div class="k-sc-vis">{vis}</div>
+        <div class="k-sc-copy"><h2 class="k-sc-h"><span>{e(t['h1'])}</span><small>{e(t['h2'])}</small></h2><p>{e(t['p'])}</p><div class="btns">{btns}</div></div>
+      </article>""")
+        show = '\n  <section class="k-band k-white k-showcase" aria-label="Kiwiboxx Welt">\n    <div class="wrap">\n' + "\n".join(rows) + '\n    </div>\n  </section>\n'
     sub = f'{e(c["sub_pre"])}<u>{e(c["sub_u"])}</u>{e(c["sub_post"])}'
     return f"""<!doctype html>
 <html lang="{c['lang']}">
@@ -296,7 +324,7 @@ def page(c):
       </div>
     </div>
   </section>
-{more}
+{show}{more}
   <section class="k-band k-sky" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="k-head k-center" style="text-align:center"><h2 id="faq-h">{e(c['faq_h'])}</h2></div>
