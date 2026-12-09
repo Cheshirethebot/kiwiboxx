@@ -58,7 +58,7 @@ h3{font-weight:800}
   -webkit-text-stroke:2px var(--forest);paint-order:stroke fill;text-shadow:0 5px 0 var(--forest);letter-spacing:-.01em;position:relative;display:inline-block}
 .k-title .spark{position:absolute;color:var(--sun);font-size:.32em;-webkit-text-stroke:0;text-shadow:none}
 .k-title .s1{left:-.55em;bottom:.15em}.k-title .s2{right:-.5em;bottom:.6em}.k-title .s3{right:-.95em;bottom:.12em;font-size:.2em}
-.k-sub{font-size:clamp(20px,4.6vw,28px);font-weight:800;color:#fff;margin-top:10px;text-shadow:0 2px 10px rgba(0,40,15,.45)}
+.k-sub{display:block;font-size:clamp(20px,4.6vw,28px);font-weight:800;color:#fff;margin-top:10px;text-shadow:0 2px 10px rgba(0,40,15,.45)}
 .k-sub u{text-decoration:none;background:linear-gradient(transparent 78%,var(--sun) 78% 92%,transparent 92%)}
 .k-hero .btns{justify-content:center;margin-top:22px}
 .k-hero-note{margin-top:12px;font-weight:700;font-size:15px;text-shadow:0 1px 6px rgba(0,40,15,.6)}
@@ -164,3 +164,5 @@ h3{font-weight:800}
 .k-end .btns{justify-content:center;margin-top:24px}
 .k-end .k-kiwi{width:180px;bottom:-30px;left:50%;transform:translateX(-50%)}
 @media (min-width:800px){.k-end .k-kiwi{width:240px;left:4%;transform:none;bottom:-40px}}
+/* Hero without the product photo (kiwiboxx.de) */
+@media (min-width:1100px){.k-hero-nobox .wrap{display:block}.k-hero-nobox .k-title{font-size:min(7vw,104px)}}

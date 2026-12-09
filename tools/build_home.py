@@ -57,7 +57,7 @@ EN = dict(
     end_h="Your next date is one scratch away", end_p="Date Night Scratch Cards on Amazon.com.", end_btn="Shop on Amazon.com",
     foot_tag="Fabulous ideas for the dearest ones.", contact="Contact", legal="Legal",
     legal_links=[("/imprint/", "Imprint"), ("/privacy/", "Privacy")],
-    hero_kiwi_alt="", redirect_script="",
+    hero_kiwi_alt="", redirect_script="", hero_box=True,
 )
 
 DE = dict(EN)
@@ -70,6 +70,7 @@ DE.update(
     nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#more", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
     t1="Fabelhafte", t2="Ideen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
+    hero_box=False,
     lead_btn="Bei Amazon.de kaufen", how_btn="So funktioniert's", hero_note="52 Date-Ideen · fertig zum Verschenken · bei Amazon.de",
     box_img="/assets/img/date-night-scratch-cards-box-de.webp", box_alt="Rubbelkarten-Box „Date-Ideen für Paare“, deutsche Ausgabe",
     spot_eyebrow="Unser Liebling", spot_h="Date-Ideen für Paare",
@@ -147,6 +148,7 @@ def page(c):
     </div>
   </section>
 """
+    hero_box = f'      <img class="k-hero-box" src="{c["box_img"]}" width="800" height="800" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
     sub = f'{e(c["sub_pre"])}<u>{e(c["sub_u"])}</u>{e(c["sub_post"])}'
     return f"""<!doctype html>
 <html lang="{c['lang']}">
@@ -187,7 +189,7 @@ def page(c):
 </header>
 
 <main id="main">
-  <section class="k-hero">
+  <section class="k-hero{'' if c['hero_box'] else ' k-hero-nobox'}">
     {SUN}
     <img class="k-kiwi k-kiwi-l" src="/assets/img/brand/kiwi.webp" width="700" height="704" alt="" fetchpriority="high">
     <img class="k-kiwi k-kiwi-r" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
@@ -202,8 +204,7 @@ def page(c):
         </div>
         <p class="k-hero-note">{e(c['hero_note'])}</p>
       </div>
-      <img class="k-hero-box" src="{c['box_img']}" width="800" height="800" alt="{e(c['box_alt'])}">
-    </div>
+{hero_box}    </div>
   </section>
 
   <section class="k-band k-white" id="dnsc" aria-labelledby="dnsc-h">
