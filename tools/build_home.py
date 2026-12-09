@@ -245,7 +245,7 @@ def page(c):
     <img class="k-kiwi k-kiwi-r" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
     <div class="wrap">
       <div class="k-hero-copy">
-        <img class="k-logo" src="/assets/img/brand/logo.webp" width="486" height="423" alt="">
+        <img class="k-logo" src="/assets/img/brand/logo-outline.webp" width="496" height="433" alt="">
         <h1><span class="k-title">{e(c['t1'])}<br>{e(c['t2'])}<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span></span>
           {f'<span class="k-sub">{sub}</span>' if c["sub_u"] else ''}</h1>
         <div class="btns">
