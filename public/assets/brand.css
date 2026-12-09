@@ -1,0 +1,166 @@
+/* Kiwiboxx brand layer (Dec 2026): hills, kiwi mascot, yellow headlines. Loaded after site.css on the
+   main pages (home, products, legal). QR date pages under /dn/ keep site.css only. See DESIGN.md. */
+@font-face{font-family:"Corben";src:url(/assets/fonts/corben-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/nunito-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/assets/fonts/nunito-800.woff2) format("woff2");font-weight:800 900;font-display:swap}
+
+:root{
+  --ink:#0f2b17;--soft:#4b5d4f;--leaf:#1f7a3a;--leaf-dark:#003c19;--kiwi:#ffd400;--kiwi-pale:#e7f4dc;
+  --forest:#003c19;--grass:#31894b;--sky:#8fc3f0;--sky-pale:#e9f4fd;--sun:#ffd400;--sun-soft:#fff3b0;
+  --cream:#fff9ea;--blush:#f2808c;--love:#e0134f;--line:#e3e8dc;
+  --font:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --display:"Corben",Georgia,"Times New Roman",serif;
+}
+body{font-family:var(--font);background:var(--cream)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h3{font-weight:800}
+
+/* Buttons */
+.btn{font-weight:800}
+.btn-primary,.btn-buy{background:var(--forest);color:#fff}
+.btn-primary:hover,.btn-buy:hover{background:#00521f;color:#fff}
+.btn-sun{background:var(--sun);color:var(--forest);box-shadow:0 3px 0 var(--forest)}
+.btn-sun:hover{background:#ffe14d;color:var(--forest)}
+.btn-ghost{border-color:var(--forest);color:var(--forest);background:#fff}
+.btn-ghost:hover{background:var(--sky-pale)}
+.tag{background:var(--sun-soft);color:var(--forest)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid rgba(0,60,25,.08)}
+.site-header .wrap{padding-top:8px;padding-bottom:8px}
+.logo{gap:0}
+.logo img{width:56px;height:auto}
+.logo svg{display:none}
+.logo .logo-word{position:absolute;left:-999px}
+.nav a.nav-link{color:var(--forest);font-weight:700}
+.nav .btn-dark{background:var(--forest)}
+
+/* Footer */
+.site-footer{background:var(--forest);color:#e6f0e2;border-top:0}
+.site-footer a{color:#fff}
+.site-footer .muted,.site-footer .legal{color:#b9cdb5}
+.site-footer .logo{color:#fff}
+.site-footer .logo img{width:72px}
+
+/* ---------- Home ---------- */
+.k-hero{position:relative;overflow:hidden;background:#9ccbf3 url(/assets/img/brand/hills-800.webp) center bottom/cover no-repeat;color:#fff;
+  padding:0 0 40px;min-height:620px}
+@media (min-width:800px){.k-hero{background-image:url(/assets/img/brand/hills.webp);min-height:640px;padding-bottom:56px}}
+.k-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,40,15,.35),transparent);pointer-events:none}
+.k-hero .wrap{position:relative;z-index:2}
+.k-sun{position:absolute;z-index:1;width:92px;height:92px;left:50%;top:18px;transform:translateX(-50%);color:var(--sun)}
+.k-kiwi{position:absolute;z-index:1;pointer-events:none}
+.k-kiwi-l{width:170px;left:-46px;top:70px}
+.k-kiwi-r{width:170px;right:-46px;top:70px}
+.k-hero-copy{text-align:center;padding-top:132px}
+.k-logo{width:118px;margin:0 auto 6px}
+.k-title{font-family:var(--display);font-size:clamp(42px,11vw,92px);line-height:.95;color:var(--sun);
+  -webkit-text-stroke:2px var(--forest);paint-order:stroke fill;text-shadow:0 5px 0 var(--forest);letter-spacing:-.01em;position:relative;display:inline-block}
+.k-title .spark{position:absolute;color:var(--sun);font-size:.32em;-webkit-text-stroke:0;text-shadow:none}
+.k-title .s1{left:-.55em;bottom:.15em}.k-title .s2{right:-.5em;bottom:.6em}.k-title .s3{right:-.95em;bottom:.12em;font-size:.2em}
+.k-sub{font-size:clamp(20px,4.6vw,28px);font-weight:800;color:#fff;margin-top:10px;text-shadow:0 2px 10px rgba(0,40,15,.45)}
+.k-sub u{text-decoration:none;background:linear-gradient(transparent 78%,var(--sun) 78% 92%,transparent 92%)}
+.k-hero .btns{justify-content:center;margin-top:22px}
+.k-hero-note{margin-top:12px;font-weight:700;font-size:15px;text-shadow:0 1px 6px rgba(0,40,15,.6)}
+.k-hero-box{border-radius:22px;width:min(62vw,300px);margin:26px auto 0;filter:drop-shadow(0 18px 24px rgba(0,40,15,.45));transform:rotate(-4deg)}
+@media (min-width:800px){
+  .k-sun{left:auto;right:9%;top:36px;transform:none;width:110px;height:110px}
+  .k-kiwi-r{display:none}
+  .k-kiwi-l{width:min(34vw,470px);left:-70px;top:96px}
+  .k-hero .wrap{min-height:640px}
+  .k-hero-copy{text-align:left;padding:96px 0 0 26vw}
+  .k-logo{margin:0 0 8px;width:132px}
+  .k-hero .btns{justify-content:flex-start}
+  .k-hero-box{display:none}
+}
+@media (min-width:1100px){
+  .k-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:center;gap:32px}
+  .k-hero-copy{padding-left:min(19vw,250px)}
+  .k-title{font-size:min(6.1vw,88px)}
+  .k-hero-box{display:block;width:270px;margin:80px 0 0}
+}
+
+.k-band{padding:64px 0}
+@media (min-width:800px){.k-band{padding:96px 0}}
+.k-white{background:#fff}.k-sky{background:var(--sky-pale)}.k-sunny{background:var(--sun-soft)}
+.k-eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grass);margin-bottom:10px}
+.k-head{max-width:40em;margin-bottom:32px}
+.k-head p{color:var(--soft);margin-top:12px;font-size:18px}
+.k-center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* Spotlight */
+.k-spot{display:grid;gap:28px;align-items:center}
+.k-spot-img{border-radius:28px;overflow:hidden;background:#fdeef2}
+.k-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.k-stat{background:var(--sky-pale);border-radius:18px;padding:14px 10px;text-align:center}
+.k-stat b{display:block;font-family:var(--display);font-size:28px;color:var(--forest);line-height:1.1}
+.k-stat span{font-size:14px;color:var(--soft);font-weight:700}
+@media (min-width:800px){.k-spot{grid-template-columns:1fr 1fr;gap:56px}}
+
+/* Steps */
+.k-steps{display:grid;gap:18px;counter-reset:s}
+.k-step{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 2px 0 rgba(0,60,25,.08)}
+.k-step img{aspect-ratio:97/60;object-fit:cover;width:100%}
+.k-step div{padding:18px 20px 22px}
+.k-step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;
+  border-radius:50%;background:var(--sun);color:var(--forest);font-family:var(--display);font-size:18px;vertical-align:middle}
+.k-step p{color:var(--soft);margin-top:8px}
+@media (min-width:640px){.k-steps{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.k-steps{grid-template-columns:repeat(4,1fr)}}
+
+/* Indicators + types */
+.k-split{display:grid;gap:28px;align-items:center}
+@media (min-width:800px){.k-split{grid-template-columns:1fr 1fr;gap:56px}.k-split.rev>:first-child{order:2}}
+.k-split img{border-radius:28px}
+.k-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.k-chip{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.k-chip b{display:block;color:var(--forest);font-size:17px}
+.k-chip span{color:var(--soft);font-size:15px}
+.k-types{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.k-types span{background:var(--love);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px}
+
+/* QR teaser */
+.k-qr{background:var(--forest);color:#fff;border-radius:32px;padding:32px 24px;display:grid;gap:20px;position:relative;overflow:hidden}
+.k-qr h2{color:var(--sun)}
+.k-qr p{color:#dbe9d6}
+.k-qr .k-kiwi-mini{position:absolute;width:150px;right:-30px;bottom:-40px;opacity:.95}
+@media (min-width:800px){.k-qr{padding:48px 56px;grid-template-columns:1.4fr .6fr;align-items:center}.k-qr .k-kiwi-mini{width:230px;right:10px;bottom:-60px}}
+
+/* Box list */
+.k-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.k-list li{display:flex;gap:12px;align-items:flex-start;font-weight:700}
+.k-list li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;margin-top:1px;
+  background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23003c19' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* Occasions */
+.k-occ{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.k-occ span{background:#fff;border:2px solid var(--forest);color:var(--forest);font-weight:800;border-radius:999px;padding:8px 16px}
+
+/* More products (DE) */
+.k-cards{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.k-card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.k-card img{aspect-ratio:1;object-fit:cover;width:100%}
+.k-card div{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.k-card h3{font-size:17px}
+.k-card h3 a{color:var(--forest);text-decoration:none}
+.k-card .kick{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--grass)}
+.k-card .btn{margin-top:auto;min-height:40px;padding:8px 14px;font-size:14px}
+@media (min-width:900px){.k-cards{grid-template-columns:repeat(4,1fr);gap:20px}.k-card h3{font-size:19px}}
+
+/* FAQ */
+.k-faq{max-width:760px;margin:0 auto}
+.k-faq details{background:#fff;border-radius:18px;padding:4px 20px;margin-bottom:10px}
+.k-faq summary{cursor:pointer;font-weight:800;padding:14px 0;color:var(--forest);list-style:none}
+.k-faq summary::-webkit-details-marker{display:none}
+.k-faq summary::after{content:"+";float:right;font-family:var(--display);font-size:22px;line-height:1}
+.k-faq details[open] summary::after{content:"–"}
+.k-faq details p{color:var(--soft);padding-bottom:16px}
+
+/* Closing */
+.k-end{position:relative;overflow:hidden;background:#9ccbf3 url(/assets/img/brand/hills-800.webp) center 70%/cover no-repeat;text-align:center;padding:72px 0 210px}
+@media (min-width:800px){.k-end{background-image:url(/assets/img/brand/hills.webp);padding:96px 0 120px}}
+.k-end h2{color:var(--sun);-webkit-text-stroke:1.5px var(--forest);paint-order:stroke fill;text-shadow:0 4px 0 var(--forest);font-size:clamp(36px,8vw,64px)}
+.k-end p{color:#fff;font-weight:800;margin-top:12px;text-shadow:0 2px 8px rgba(0,40,15,.5)}
+.k-end .btns{justify-content:center;margin-top:24px}
+.k-end .k-kiwi{width:180px;bottom:-30px;left:50%;transform:translateX(-50%)}
+@media (min-width:800px){.k-end .k-kiwi{width:240px;left:4%;transform:none;bottom:-40px}}
