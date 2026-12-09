@@ -220,7 +220,7 @@ def page(c):
 <meta name="theme-color" content="#003c19">
 <link rel="preload" href="/assets/fonts/corben-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/brand.css?v=20261209e">
+<link rel="stylesheet" href="/assets/brand.css?v=20261209f">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Organization","name":"Kiwiboxx","legalName":"thekiwiboxx OÜ","url":"{c['canonical']}","logo":"{c['canonical']}assets/img/brand/logo.webp","email":"team@kiwiboxx.de"}}
 </script>
@@ -258,7 +258,7 @@ def page(c):
   </section>
 
 {more}
-  <section class="k-band" id="dnsc" aria-labelledby="dnsc-h">
+  <section class="k-band{' k-hearts' if c['lang']=='de' else ''}" id="dnsc" aria-labelledby="dnsc-h">
     <div class="wrap k-spot">
       <div class="k-spot-img"><img src="{c['spot_img']}" width="800" height="800" alt="{e(c['spot_img_alt'])}" loading="lazy"></div>
       <div>

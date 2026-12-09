@@ -268,3 +268,11 @@ h3{font-weight:800}
     filter:drop-shadow(0 20px 30px rgba(0,40,15,.3))}
   .k-hero-unbox::after{z-index:0}
 }
+
+/* kiwiboxx.de "Date-Ideen" spotlight: pink heart background in the style of the listing and A+ images (OpenArt) */
+.k-hearts{background:linear-gradient(180deg,rgba(247,196,210,0) 0,rgba(247,196,210,0) 300px,#f7c4d2 470px),#f7c4d2 url(/assets/img/brand/dnsc-hearts-bg-900.webp) left top/auto 470px no-repeat}
+@media (min-width:800px){.k-hearts{background:linear-gradient(90deg,rgba(247,196,210,0) 0,rgba(247,196,210,0) 46%,rgba(247,196,210,.9) 56%,rgba(247,196,210,.9) 100%),#f7c4d2 url(/assets/img/brand/dnsc-hearts-bg.webp) left center/cover no-repeat}}
+.k-hearts .k-spot-img{box-shadow:0 18px 40px rgba(160,10,50,.18)}
+.k-hearts .k-stat{background:rgba(255,255,255,.78)}
+.k-hearts .k-eyebrow{color:#c8103c}
+.k-hearts .k-spot p{color:#3d2a30}
