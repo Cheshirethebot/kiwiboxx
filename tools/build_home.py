@@ -200,8 +200,12 @@ def page(c):
       </article>""")
         show = '\n  <section class="k-band k-white k-showcase" aria-label="Kiwiboxx Welt">\n    <div class="wrap">\n' + "\n".join(rows) + '\n    </div>\n  </section>\n'
     if c['lang']=='de':
-        spot_mid = ('<img class="k-backs" src="/assets/img/dnsc-de-card-backs.webp" width="1100" height="637" loading="lazy" '
+        heart = ('<svg class="k-types-heart" viewBox="0 0 200 170" aria-hidden="true"><path d="M100 160C55 128 8 98 8 52 8 26 28 8 54 8c20 0 36 11 46 28C110 19 126 8 146 8c26 0 46 18 46 44 0 46-47 76-92 108z" '
+                 'fill="#fff" stroke="#e4003a" stroke-width="5" stroke-linejoin="round"/></svg>')
+        spot_mid = ('<div class="k-backs-wrap"><img class="k-backs" src="/assets/img/dnsc-de-card-backs.webp" width="1100" height="637" loading="lazy" '
                     'alt="Drei Kartenrückseiten mit LOVE-Motiv: Quick, Standard und Wow, daneben die Glücksmünze">'
+                    f'<div class="k-types">{heart}<span><b>3 Arten</b>von Dates</span></div></div>'
+                    '<p class="k-inds-h"><b>4 Indikatoren</b> für die perfekte Auswahl</p>'
                     '<img class="k-inds" src="/assets/img/dnsc-de-indicators.webp" width="1000" height="338" loading="lazy" '
                     'alt="Vier Hinweise auf jeder Karte: Dauer, Budget, Ort und Nähe-Level">')
     else:
@@ -227,7 +231,7 @@ def page(c):
 <meta name="theme-color" content="#003c19">
 <link rel="preload" href="/assets/fonts/corben-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/brand.css?v=20261209h">
+<link rel="stylesheet" href="/assets/brand.css?v=20261209i">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Organization","name":"Kiwiboxx","legalName":"thekiwiboxx OÜ","url":"{c['canonical']}","logo":"{c['canonical']}assets/img/brand/logo.webp","email":"team@kiwiboxx.de"}}
 </script>

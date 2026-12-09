@@ -282,3 +282,13 @@ h3{font-weight:800}
 /* kiwiboxx.de spotlight: card backs (Quick / Standard / Wow) and the four card indicators from the A+ images */
 .k-hearts .k-backs{display:block;width:100%;max-width:560px;height:auto;margin:22px 0 6px;filter:drop-shadow(0 14px 22px rgba(130,0,40,.22))}
 .k-hearts .k-inds{display:block;width:100%;max-width:520px;height:auto;margin:10px 0 26px}
+.k-hearts .k-backs-wrap{position:relative;max-width:560px;margin:22px 0 6px}
+.k-hearts .k-backs-wrap .k-backs{margin:0}
+.k-backs-wrap .k-types{position:absolute;right:-6%;bottom:-9%;width:clamp(118px,30%,170px);transform:rotate(-6deg);filter:drop-shadow(0 8px 14px rgba(130,0,40,.25))}
+.k-backs-wrap .k-types svg{display:block;width:100%;height:auto}
+.k-backs-wrap .k-types span{background:none;padding:0;border-radius:0;box-shadow:none;position:absolute;inset:16% 10% 30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#e4003a;
+  font:700 clamp(12px,1.25vw,16px)/1.05 Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.k-backs-wrap .k-types b{font-size:1.4em;font-weight:800;white-space:nowrap;background:none;padding:0;color:inherit}
+.k-hearts .k-spot .k-inds-h{margin:30px 0 4px;color:#e4003a;font:700 15px/1.25 Nunito,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.k-hearts .k-spot .k-inds-h b{display:block;font-size:24px;font-weight:800;letter-spacing:.01em}
+@media (max-width:799px){.k-backs-wrap .k-types{right:-2%;bottom:-6%}.k-hearts .k-spot .k-inds-h b{font-size:21px}}
