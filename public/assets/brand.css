@@ -100,7 +100,7 @@ h3{font-weight:800}
 /* Steps */
 .k-steps{display:grid;gap:18px;counter-reset:s}
 .k-step{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 2px 0 rgba(0,60,25,.08)}
-.k-step img{aspect-ratio:97/60;object-fit:cover;width:100%}
+.k-step img{aspect-ratio:97/60;object-fit:contain;background:#fff;width:100%}
 .k-step div{padding:18px 20px 22px}
 .k-step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;
   border-radius:50%;background:var(--sun);color:var(--forest);font-family:var(--display);font-size:18px;vertical-align:middle}
