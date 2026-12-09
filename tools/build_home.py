@@ -73,7 +73,7 @@ DE.update(
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
     t1="Schenk", t2="Herzklopfen", sub_pre="für die ", sub_u="Liebsten", sub_post="",
     hero_box=False, unbox=True,
-    lead_btn="Bei Amazon.de kaufen", how_btn="", hero_note="52 Date-Ideen · fertig zum Verschenken · bei Amazon.de",
+    lead_btn="Bei Amazon.de kaufen", how_btn="", hero_note="", products_btn="Zu den Produkten ↓",
     box_img="/assets/img/date-night-scratch-cards-box-de.webp", box_alt="Rubbelkarten-Box „Date-Ideen für Paare“, deutsche Ausgabe",
     spot_eyebrow="Unser Liebling", spot_h="Date-Ideen für Paare",
     spot_p="52 Date-Ideen zum Freirubbeln – eine für jede Woche des Jahres. Karte ziehen, freirubbeln, und der Abend steht: kein Suchen, kein „Was machen wir heute?“.",
@@ -249,10 +249,10 @@ def page(c):
         <h1><span class="k-title">{e(c['t1'])}<br>{e(c['t2'])}<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span></span>
           <span class="k-sub">{sub}</span></h1>
         <div class="btns">
-          <a class="btn btn-sun" href="{c['amz']}" rel="noopener">{e(c['lead_btn'])} {ext}</a>
+          {f'<a class="btn btn-sun" href="#products">{e(c["products_btn"])}</a>' if c.get('products_btn') else f'<a class="btn btn-sun" href="{c["amz"]}" rel="noopener">{e(c["lead_btn"])} {ext}</a>'}
           {f'<a class="btn btn-ghost" href="#how">{e(c["how_btn"])}</a>' if c.get('how_btn') else ''}
         </div>
-        <p class="k-hero-note">{e(c['hero_note'])}</p>
+        {f'<p class="k-hero-note">{e(c["hero_note"])}</p>' if c.get('hero_note') else ''}
       </div>
 {hero_box}{unbox}    </div>
   </section>
