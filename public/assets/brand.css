@@ -305,21 +305,24 @@ h3{font-weight:800}
 .k-backs-wrap .k-flip{--s:2.4}
 .k-flip-in{position:absolute;left:0;top:0;width:calc(100% * var(--s));height:calc(100% * var(--s));display:block;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.75,.25,1);
   transform:translateX(calc((1 - var(--s)) / (2 * var(--s)) * 100%)) scale(calc(1 / var(--s))) rotateY(0deg)}
-.k-flip-in img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 10px 16px rgba(130,0,40,.22))}
-.k-flip-back{transform:rotateY(180deg);border-radius:20px;object-fit:cover}
+.k-flip-in>img,.k-flip-backface{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 10px 16px rgba(130,0,40,.22))}
+.k-flip-backface{transform:rotateY(180deg)}
+.k-flip-back{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:20px;object-fit:cover}
+.k-scratch{position:absolute;display:block;pointer-events:none}
+.k-scratch-coin{position:absolute;left:0;top:0;width:27%;height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(60,0,20,.35))}
 .k-flip-coin{position:absolute;z-index:3;left:0;top:17.268%;width:23.636%;height:auto;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(130,0,40,.25))}
 .k-backs-wrap .k-types{z-index:4;pointer-events:none}
 .k-backs-wrap .k-flip.is-open{z-index:10}
 .k-flip.is-open .k-flip-in{transform:translateX(calc((.5 - var(--s) / 2 + var(--tx)) / var(--s) * 100%)) scale(1) rotateY(180deg)}
-.k-flip.is-open .k-flip-back{filter:drop-shadow(0 18px 30px rgba(90,0,30,.35))}
+.k-flip.is-open .k-flip-backface{filter:drop-shadow(0 18px 30px rgba(90,0,30,.35))}
 @media (hover:hover) and (pointer:fine){
   .k-backs-wrap .k-flip:hover{z-index:10}
   .k-flip:hover .k-flip-in{transform:translateX(calc((.5 - var(--s) / 2 + var(--tx)) / var(--s) * 100%)) scale(1) rotateY(180deg)}
-  .k-flip:hover .k-flip-back{filter:drop-shadow(0 18px 30px rgba(90,0,30,.35))}
+  .k-flip:hover .k-flip-backface{filter:drop-shadow(0 18px 30px rgba(90,0,30,.35))}
 }
 .k-flip:focus-visible{outline:3px solid #e4003a;outline-offset:4px;border-radius:10px}
 .k-hearts .k-spot .k-flip-hint{margin:22px 0 0;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:#8a2440}
-@media (max-width:599px){.k-backs-wrap .k-flip{--s:3.45}}
+@media (max-width:599px){.k-backs-wrap .k-flip{--s:2.9}}
 @media (prefers-reduced-motion:reduce){.k-flip-in{transition:none}}
 .k-hint-mouse{display:none}
 @media (hover:hover) and (pointer:fine){.k-hint-touch{display:none}.k-hint-mouse{display:inline}}
