@@ -365,8 +365,8 @@ h3{font-weight:800}
 .k-hearts .k-spot .k-hint-heart{position:relative;z-index:6;width:220px;aspect-ratio:200/170;margin:6px auto 4px;pointer-events:none;transform-origin:50% 60%;animation:k-beat 1.6s ease-in-out infinite}
 .k-hint-heart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(170,0,45,.35))}
 .k-hint-heart path{fill:#e4003a;stroke:#fff;stroke-width:5;stroke-linejoin:round}
-.k-hint-txt{position:absolute;left:16%;right:16%;top:21%;color:#fff;font:800 13px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-wrap:balance}
+.k-hint-txt{position:absolute;left:15%;right:15%;top:22%;height:48%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 13px/1.25 Nunito,system-ui,sans-serif;text-align:center;text-wrap:balance}
 @keyframes k-beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.09)}20%{transform:scale(1)}30%{transform:scale(1.13)}}
 .k-tried .k-hint-heart{animation:none}
-@media (max-width:599px){.k-hearts .k-spot .k-hint-heart{width:190px}.k-hint-txt{font-size:12px;top:20%}}
+@media (max-width:599px){.k-hearts .k-spot .k-hint-heart{width:190px}.k-hint-txt{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.k-hint-heart{animation:none}}
