@@ -323,3 +323,37 @@ h3{font-weight:800}
 @media (prefers-reduced-motion:reduce){.k-flip-in{transition:none}}
 .k-hint-mouse{display:none}
 @media (hover:hover) and (pointer:fine){.k-hint-touch{display:none}.k-hint-mouse{display:inline}}
+
+/* kiwiboxx.de spotlight explainers (Kyrylo, 15 Dec 2026): card-type note above the open card, coin toss + tip, indicator wiggle + tip; texts from the DE instruction card */
+.k-flip-note{position:absolute;z-index:1;left:calc((.5 - var(--s) / 2 + var(--tx)) * 100%);width:calc(var(--s) * 100%);bottom:calc(100% + 12px);box-sizing:border-box;padding:12px 16px;border-radius:16px;background:#fff;border:2px solid #e4003a;box-shadow:0 12px 28px rgba(130,0,40,.2);color:#8a1030;font:600 14px/1.4 Nunito,system-ui,sans-serif;text-align:left;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+.k-flip-note b,.k-tip b{display:block;margin-bottom:2px;color:#e4003a;font-weight:800;font-size:15px}
+.k-flip.is-open .k-flip-note{opacity:1;transform:none;transition-delay:.35s}
+@media (hover:hover) and (pointer:fine){.k-flip:hover .k-flip-note{opacity:1;transform:none;transition-delay:.35s}}
+
+.k-coin{position:absolute;z-index:3;left:0;top:17.268%;width:23.636%;padding:0;margin:0;border:0;background:none;cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.k-coin .k-flip-coin{position:static;display:block;width:100%;height:auto;pointer-events:none}
+.k-coin-hit{position:absolute;left:2%;top:4%;width:76%;height:84%;border-radius:50%;pointer-events:auto}
+.k-backs-wrap .k-coin:hover,.k-backs-wrap .k-coin.is-open{z-index:11}
+@keyframes k-toss{0%{transform:none}35%{transform:translateY(-38%) rotateY(540deg) scale(1.08)}70%{transform:translateY(0) rotateY(900deg)}85%{transform:translateY(-6%) rotateY(1010deg)}100%{transform:rotateY(1080deg)}}
+.k-coin.is-open .k-flip-coin{animation:k-toss 1s cubic-bezier(.3,.6,.4,1)}
+@media (hover:hover) and (pointer:fine){.k-coin:hover .k-flip-coin{animation:k-toss 1s cubic-bezier(.3,.6,.4,1)}}
+
+.k-tip{position:absolute;z-index:5;box-sizing:border-box;width:250px;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #e4003a;box-shadow:0 12px 26px rgba(130,0,40,.2);color:#8a1030;font:600 14px/1.4 Nunito,system-ui,sans-serif;text-align:left;text-transform:none;letter-spacing:0;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
+.k-coin-tip{left:4%;top:92%}
+.k-coin.is-open .k-tip,.k-ind.is-open .k-tip{opacity:1;transform:none;transition-delay:.15s}
+
+.k-hearts .k-inds{display:flex;align-items:flex-end}
+.k-ind{position:relative;flex:0 0 auto;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.k-ind img{display:block;width:100%;height:auto;transform-origin:50% 85%}
+.k-ind .k-tip{bottom:calc(100% + 6px);left:50%;margin-left:-125px}
+.k-ind-dauer .k-tip{left:0;margin-left:0}
+.k-ind-naehe .k-tip{left:auto;right:0;margin-left:0}
+@keyframes k-wiggle{0%{transform:none}25%{transform:rotate(-7deg) scale(1.1)}50%{transform:rotate(6deg) scale(1.12)}75%{transform:rotate(-3deg) scale(1.1)}100%{transform:scale(1.08)}}
+.k-ind.is-open img{animation:k-wiggle .6s ease-out forwards}
+.k-ind:focus-visible,.k-coin:focus-visible{outline:3px solid #e4003a;outline-offset:4px;border-radius:12px}
+@media (hover:hover) and (pointer:fine){
+  .k-ind:hover img{animation:k-wiggle .6s ease-out forwards}
+  .k-ind:hover .k-tip,.k-coin:hover .k-tip{opacity:1;transform:none;transition-delay:.15s}
+}
+@media (max-width:599px){.k-tip,.k-flip-note{font-size:13px}.k-tip{width:220px}.k-ind .k-tip{margin-left:-110px}.k-ind-dauer .k-tip,.k-ind-naehe .k-tip{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.k-ind img,.k-coin .k-flip-coin{animation:none!important}}
