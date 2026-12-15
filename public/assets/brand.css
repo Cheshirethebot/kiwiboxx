@@ -298,25 +298,28 @@ h3{font-weight:800}
 
 /* kiwiboxx.de spotlight: the three LOVE cards flip on hover (tap on phones) and show one example date each (Kyrylo, 15 Dec 2026) */
 .k-backs-wrap .k-flip{position:absolute;z-index:2;width:27.909%;height:77.708%;padding:0;margin:0;border:0;background:none;cursor:pointer;perspective:1400px;-webkit-tap-highlight-color:transparent}
-.k-backs-wrap .k-flip-quick{left:9.273%;top:10.832%;--tx:96%}
-.k-backs-wrap .k-flip-standard{left:40%;top:21.821%;--tx:-14%}
-.k-backs-wrap .k-flip-wow{left:70.636%;top:11.146%;--tx:-124%}
-.k-flip-in{position:absolute;inset:0;display:block;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.75,.25,1);--s:2.4}
+.k-backs-wrap .k-flip-quick{left:9.273%;top:10.832%;--tx:.96}
+.k-backs-wrap .k-flip-standard{left:40%;top:21.821%;--tx:-.14}
+.k-backs-wrap .k-flip-wow{left:70.636%;top:11.146%;--tx:-1.24}
+/* the card is laid out at its open (large) size and shrunk when closed, so the open back side is drawn sharp */
+.k-backs-wrap .k-flip{--s:2.4}
+.k-flip-in{position:absolute;left:0;top:0;width:calc(100% * var(--s));height:calc(100% * var(--s));display:block;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.75,.25,1);
+  transform:translateX(calc((1 - var(--s)) / (2 * var(--s)) * 100%)) scale(calc(1 / var(--s))) rotateY(0deg)}
 .k-flip-in img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 10px 16px rgba(130,0,40,.22))}
-.k-flip-back{transform:rotateY(180deg);border-radius:9px;object-fit:cover}
+.k-flip-back{transform:rotateY(180deg);border-radius:20px;object-fit:cover}
 .k-flip-coin{position:absolute;z-index:3;left:0;top:17.268%;width:23.636%;height:auto;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(130,0,40,.25))}
 .k-backs-wrap .k-types{z-index:4;pointer-events:none}
 .k-backs-wrap .k-flip.is-open{z-index:10}
-.k-flip.is-open .k-flip-in{transform:translateX(var(--tx)) scale(var(--s)) rotateY(180deg)}
+.k-flip.is-open .k-flip-in{transform:translateX(calc((.5 - var(--s) / 2 + var(--tx)) / var(--s) * 100%)) scale(1) rotateY(180deg)}
 .k-flip.is-open .k-flip-back{filter:drop-shadow(0 18px 30px rgba(90,0,30,.35))}
 @media (hover:hover) and (pointer:fine){
   .k-backs-wrap .k-flip:hover{z-index:10}
-  .k-flip:hover .k-flip-in{transform:translateX(var(--tx)) scale(var(--s)) rotateY(180deg)}
+  .k-flip:hover .k-flip-in{transform:translateX(calc((.5 - var(--s) / 2 + var(--tx)) / var(--s) * 100%)) scale(1) rotateY(180deg)}
   .k-flip:hover .k-flip-back{filter:drop-shadow(0 18px 30px rgba(90,0,30,.35))}
 }
 .k-flip:focus-visible{outline:3px solid #e4003a;outline-offset:4px;border-radius:10px}
 .k-hearts .k-spot .k-flip-hint{margin:22px 0 0;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:#8a2440}
-@media (max-width:599px){.k-flip-in{--s:3.1}}
+@media (max-width:599px){.k-backs-wrap .k-flip{--s:3.45}}
 @media (prefers-reduced-motion:reduce){.k-flip-in{transition:none}}
 .k-hint-mouse{display:none}
 @media (hover:hover) and (pointer:fine){.k-hint-touch{display:none}.k-hint-mouse{display:inline}}
