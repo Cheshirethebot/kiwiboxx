@@ -370,3 +370,9 @@ h3{font-weight:800}
 .k-tried .k-hint-heart{animation:none}
 @media (max-width:599px){.k-hearts .k-spot .k-hint-heart{width:190px}.k-hint-txt{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.k-hint-heart{animation:none}}
+
+/* kiwiboxx.de spotlight: product visual is a clean cut-out and links to the product page (Kyrylo, 16 Dec 2026) */
+.k-spot-link{display:block;cursor:pointer;transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+.k-spot-link:hover{transform:translateY(-6px) rotate(-1deg)}
+.k-spot-link:focus-visible{outline:3px solid #e4003a;outline-offset:6px;border-radius:16px}
+.k-spot-link img{display:block}
