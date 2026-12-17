@@ -183,7 +183,7 @@ def page(c):
         <img class="k-sp k-sp5" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
       </div>
       <div class="k-unbox-static">
-        <img src="/assets/img/brand/unbox-boxes-3.webp" width="730" height="749" alt="Kiwi in einer Geschenkbox, aus der Date-Ideen-, Kamasutra- und BierEins-Schachteln und der Bier-&amp;-Jerky-Geschenkbeutel fliegen">
+        <img src="/assets/img/brand/unbox-boxes-4.webp" width="730" height="749" alt="Kiwi in einer Geschenkbox, aus der Date-Ideen-, Kamasutra- und BierEins-Schachteln und der Bier-&amp;-Jerky-Geschenkbeutel fliegen">
         <a class="k-hot" href="/produkte/date-night-scratch-cards/" style="left:8.1%;top:6.1%;width:27.8%;height:35.8%" aria-label="Date-Ideen für Paare ansehen"></a>
         <a class="k-hot" href="/produkte/kamasutra-scratch-cards/" style="left:67.8%;top:11.7%;width:27.5%;height:32.6%" aria-label="Kamasutra Rubbelkarten ansehen"></a>
         <a class="k-hot" href="/produkte/biereins-card-game/" style="left:18.1%;top:39.4%;width:22.9%;height:26.7%" aria-label="BierEins Kartenspiel ansehen"></a>
