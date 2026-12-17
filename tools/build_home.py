@@ -172,24 +172,25 @@ def page(c):
     </div>
   </section>
 """
-    unbox = """      <div class="k-unbox" aria-hidden="true">
-        <img class="k-unbox-kiwi" src="/assets/img/brand/unbox-kiwi.webp" width="800" height="693" alt="" fetchpriority="high">
-        <img class="k-uc k-uc1" src="/assets/img/brand/unbox-card-kamasutra.webp" width="146" height="158" alt="">
-        <img class="k-uc k-uc2" src="/assets/img/brand/unbox-card-love.webp" width="133" height="159" alt="">
-        <img class="k-sp k-sp1" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
-        <img class="k-sp k-sp2" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
-        <img class="k-sp k-sp3" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
-        <img class="k-sp k-sp4" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
-        <img class="k-sp k-sp5" src="/assets/img/brand/sparkle.webp" width="60" height="90" alt="">
-      </div>
-      <div class="k-unbox-static">
-        <img src="/assets/img/brand/unbox-boxes-4.webp" width="730" height="749" alt="Kiwi in einer Geschenkbox, aus der Date-Ideen-, Kamasutra- und BierEins-Schachteln und der Bier-&amp;-Jerky-Geschenkbeutel fliegen">
+    unbox = """      <div class="k-unbox-static">
+        <img src="/assets/img/brand/unbox-boxes-5.webp" width="730" height="749" fetchpriority="high" alt="Kiwi in einer Geschenkbox, aus der Date-Ideen-, Kamasutra- und BierEins-Schachteln und der Bier-&amp;-Jerky-Geschenkbeutel fliegen">
         <a class="k-hot" href="/produkte/date-night-scratch-cards/" style="left:8.1%;top:6.1%;width:27.8%;height:35.8%" aria-label="Date-Ideen für Paare ansehen"></a>
         <a class="k-hot" href="/produkte/kamasutra-scratch-cards/" style="left:67.8%;top:11.7%;width:27.5%;height:32.6%" aria-label="Kamasutra Rubbelkarten ansehen"></a>
         <a class="k-hot" href="/produkte/biereins-card-game/" style="left:18.1%;top:39.4%;width:22.9%;height:26.7%" aria-label="BierEins Kartenspiel ansehen"></a>
         <a class="k-hot" href="/produkte/beer-jerky-gift-bag/" style="left:71.9%;top:45.4%;width:22.6%;height:27.4%" aria-label="Bier &amp; Jerky Geschenkbeutel ansehen"></a>
       </div>
 """ if c.get('unbox') else ''
+    # kiwiboxx.de: hills with a road and a kiwi courier instead of the two mascots (Kyrylo, 17 Dec 2026)
+    mascots = """    <div class="k-road" aria-hidden="true">
+      <div class="k-road-hills"></div>
+      <div class="k-courier"><div class="k-courier-bob">
+        <span class="k-parcel k-p1"></span><span class="k-parcel k-p2"></span><span class="k-parcel k-p3"></span><span class="k-parcel k-p4"></span>
+        <img class="k-courier-kiwi" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
+      </div></div>
+    </div>
+""" if c.get('unbox') else """    <img class="k-kiwi k-kiwi-l" src="/assets/img/brand/kiwi.webp" width="700" height="704" alt="" fetchpriority="high">
+    <img class="k-kiwi k-kiwi-r" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
+"""
     hero_box = f'      <img class="k-hero-box k-hero-cutout" src="{c["box_img"]}" width="{c.get("hero_img_w",800)}" height="{c.get("hero_img_h",800)}" alt="{e(c["box_alt"])}">\n' if c['hero_box'] else ''
     show = ""
     if c.get("showcase"):
@@ -261,9 +262,7 @@ def page(c):
 <main id="main">
   <section class="k-hero{'' if c['hero_box'] else ' k-hero-nobox'}{' k-hero-unbox' if c.get('unbox') else ''}">
     {SUN}
-    <img class="k-kiwi k-kiwi-l" src="/assets/img/brand/kiwi.webp" width="700" height="704" alt="" fetchpriority="high">
-    <img class="k-kiwi k-kiwi-r" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
-    <div class="wrap">
+{mascots}    <div class="wrap">
       <div class="k-hero-copy">
         <img class="k-logo" src="/assets/img/brand/logo-outline.webp" width="496" height="433" alt="">
         <h1><span class="k-title">{e(c['t1'])}<br>{e(c['t2'])}<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span></span>
