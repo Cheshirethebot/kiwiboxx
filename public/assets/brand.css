@@ -270,6 +270,21 @@ h3{font-weight:800}
 }
 /* wide desktops (MacBook 14"/16", monitors): "Genieß / den Moment" stays on two lines; at 1512 px+ it used to break into three and the sparkles drifted into the hills (17 Dec 2026) */
 @media (min-width:1100px){.k-hero-unbox .k-hero-copy{max-width:680px}.k-hero-unbox .k-title{white-space:nowrap}}
+/* kiwiboxx.de hero: a festive sky with light and confetti bursting out of the open box, instead of the hills (Kyrylo, 17 Dec 2026) */
+.k-hero.k-hero-unbox{--bx:calc(50% + 20px);--by:calc(100% - 172px);--cw:640px;
+  background:radial-gradient(circle at var(--bx) var(--by),rgba(255,246,196,.95) 0,rgba(255,232,140,.55) 90px,rgba(255,232,140,0) 340px),
+    linear-gradient(180deg,#5aa8ec 0%,#8cc6f3 55%,#c9e7fb 100%)}
+.k-hero.k-hero-unbox::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at var(--bx) var(--by),rgba(255,255,255,.2) 0deg 5deg,rgba(255,255,255,0) 6.5deg 13.5deg,rgba(255,255,255,.2) 15deg);
+  -webkit-mask:radial-gradient(circle at var(--bx) var(--by),#000 0,#000 25%,transparent 72%);mask:radial-gradient(circle at var(--bx) var(--by),#000 0,#000 25%,transparent 72%)}
+.k-hero.k-hero-unbox::after{inset:auto;left:calc(var(--bx) - var(--cw)/2);top:calc(var(--by) - var(--cw)*.4125);width:var(--cw);height:calc(var(--cw)*.75);z-index:0;
+  background:url(/assets/img/brand/hero-confetti.svg) center/100% 100% no-repeat}
+.k-hero-unbox .k-sun{display:none}
+.k-hero-unbox .k-hero-copy{padding-top:34px}
+.k-hero-unbox .k-sub{font-family:var(--font);font-weight:800;font-size:clamp(19px,5vw,26px);line-height:1.25;color:var(--forest);text-shadow:none;margin-top:14px}
+@media (min-width:800px){.k-hero.k-hero-unbox{--bx:calc(50% + 22px);--by:calc(100% - 176px);--cw:820px}.k-hero-unbox .k-hero-copy{padding-top:56px}}
+@media (min-width:1100px){.k-hero.k-hero-unbox{--bx:calc(100% - 273px);--by:calc(100% - 231px);--cw:1000px}.k-hero-unbox .k-hero-copy{padding-top:110px}
+  .k-hero.k-hero-unbox::after{background-image:url(/assets/img/brand/hero-confetti-right.svg)}}
 
 /* kiwiboxx.de "Date-Ideen" spotlight: pink heart background in the style of the listing and A+ images (OpenArt) */
 .k-hearts{background:linear-gradient(180deg,rgba(247,196,210,0) 0,rgba(247,196,210,0) 300px,#f7c4d2 470px),#f7c4d2 url(/assets/img/brand/dnsc-hearts-bg-900.webp) left top/auto 470px no-repeat}

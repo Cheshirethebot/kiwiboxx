@@ -71,7 +71,7 @@ DE.update(
     skip="Zum Inhalt", nav_label="Hauptmenü",
     nav=[("/#dnsc", "Date-Ideen"), ("/#how", "So geht's"), ("/#products", "Produkte"), ("/#faq", "FAQ"), ("#contact", "Kontakt")],
     shop_long="Bei Amazon kaufen", amz=AMZ_DE, amz_short="Amazon.de",
-    t1="Genieß", t2="den Moment", sub_pre="", sub_u="", sub_post="",
+    t1="Mach die", t2="Box auf.", sub_pre="Geschenke, die ", sub_u="Gefühle", sub_post=" auspacken.",
     hero_box=False, unbox=True,
     lead_btn="Bei Amazon.de kaufen", how_btn="", hero_note="", products_btn="Zu den Produkten ↓",
     box_img="/assets/img/date-night-scratch-cards-box-de.webp", box_alt="Rubbelkarten-Box „Date-Ideen für Paare“, deutsche Ausgabe",
