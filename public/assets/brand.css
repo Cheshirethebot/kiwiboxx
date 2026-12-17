@@ -268,6 +268,8 @@ h3{font-weight:800}
     filter:drop-shadow(0 20px 30px rgba(0,40,15,.3))}
   .k-hero-unbox::after{z-index:0}
 }
+/* wide desktops (MacBook 14"/16", monitors): "Genieß / den Moment" stays on two lines; at 1512 px+ it used to break into three and the sparkles drifted into the hills (17 Dec 2026) */
+@media (min-width:1100px){.k-hero-unbox .k-hero-copy{max-width:680px}.k-hero-unbox .k-title{white-space:nowrap}}
 
 /* kiwiboxx.de "Date-Ideen" spotlight: pink heart background in the style of the listing and A+ images (OpenArt) */
 .k-hearts{background:linear-gradient(180deg,rgba(247,196,210,0) 0,rgba(247,196,210,0) 300px,#f7c4d2 470px),#f7c4d2 url(/assets/img/brand/dnsc-hearts-bg-900.webp) left top/auto 470px no-repeat}
