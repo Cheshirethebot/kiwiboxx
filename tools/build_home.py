@@ -221,6 +221,9 @@ def page(c):
 <html lang="{c['lang']}">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 {c['redirect_script']}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(c['title'])}</title>
 <meta name="description" content="{e(c['desc'])}">
