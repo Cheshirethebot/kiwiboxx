@@ -180,12 +180,14 @@ def page(c):
         <a class="k-hot" href="/produkte/beer-jerky-gift-bag/" style="left:71.9%;top:45.4%;width:22.6%;height:27.4%" aria-label="Bier &amp; Jerky Geschenkbeutel ansehen"></a>
       </div>
 """ if c.get('unbox') else ''
-    # kiwiboxx.de: hills with a road and a kiwi courier instead of the two mascots (Kyrylo, 17 Dec 2026)
+    # kiwiboxx.de: hills with a road and a kiwi courier instead of the two mascots (Kyrylo, 17 Dec 2026);
+    # the courier runs on its legs: body + leg rig, see .k-rig in brand.css (Kyrylo, 18 Dec 2026)
     mascots = """    <div class="k-road" aria-hidden="true">
       <div class="k-road-hills"></div>
       <div class="k-courier"><div class="k-courier-bob">
         <span class="k-parcel k-p1"></span><span class="k-parcel k-p2"></span><span class="k-parcel k-p3"></span><span class="k-parcel k-p4"></span>
-        <img class="k-courier-kiwi" src="/assets/img/brand/kiwi-flip.webp" width="700" height="704" alt="">
+        <div class="k-rig"><i class="k-leg k-leg-b"><i class="k-shin"><i class="k-foot"></i><i class="k-shank"></i></i><i class="k-thigh"></i></i><i class="k-leg"><i class="k-shin"><i class="k-foot"></i><i class="k-shank"></i></i><i class="k-thigh"></i></i>
+          <img class="k-courier-kiwi" src="/assets/img/brand/courier-kiwi-run.webp" width="700" height="704" alt=""></div>
       </div></div>
     </div>
 """ if c.get('unbox') else """    <img class="k-kiwi k-kiwi-l" src="/assets/img/brand/kiwi.webp" width="700" height="704" alt="" fetchpriority="high">

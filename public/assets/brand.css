@@ -396,8 +396,12 @@ h3{font-weight:800}
 
 /* kiwiboxx.de hero: our green hills with a winding road; a kiwi courier runs off with one of our products in its beak,
    a new product on every run (Kyrylo, 17 Dec 2026). The scene is drawn at 2514x338 px and scaled with --rk;
-   the courier moves along the road in the same coordinates (constant ground speed, smaller in the distance). */
-.k-hero.k-hero-unbox{--rk:.32;--kz:1.35}
+   the courier moves along the road in the same coordinates (constant ground speed, smaller in the distance).
+   The kiwi runs on its legs (Kyrylo, 18 Dec 2026): body + leg pieces (thigh > shin > foot) in the 700x704 px
+   space of the kiwi picture (.k-rig), leg angles from a run cycle (inverse kinematics) whose stride matches the
+   ground speed, so the feet do not slide; the far leg is half a step behind. Phones draw the kiwi bigger (--kz),
+   so their step time (--kt, half step --kh) is longer by the same factor. */
+.k-hero.k-hero-unbox{--rk:.32;--kz:1.35;--kt:0.432s;--kh:0.216s;--kd:-0.216s}
 @media (max-width:1099px){.k-hero.k-hero-unbox{padding-bottom:0}.k-hero-unbox .k-unbox-static{margin-bottom:calc(338px*var(--rk) - 30px)}}
 .k-road{position:absolute;right:calc(-800px*var(--rk));bottom:0;z-index:3;width:2514px;height:338px;transform:scale(var(--rk));transform-origin:100% 100%;pointer-events:none}
 .k-road-hills,.k-road-hills::before,.k-road-hills::after{position:absolute;top:0;bottom:0;background:url(/assets/img/brand/hero-hills-road.webp) 0 0/2514px 338px no-repeat}
@@ -405,30 +409,51 @@ h3{font-weight:800}
 .k-road-hills::before,.k-road-hills::after{content:"";width:660px}
 .k-road-hills::before{right:100%;transform:scaleX(-1)}
 .k-road-hills::after{right:calc(100% + 660px)}
-.k-courier{position:absolute;left:-68px;top:-150px;width:149px;height:150px;transform-origin:68px 150px;opacity:0;will-change:transform,opacity;animation:k-run 7s linear infinite}
+.k-courier{position:absolute;left:-68px;top:-150px;width:149px;height:150px;transform-origin:68px 150px;opacity:0;will-change:transform,opacity;animation:k-run 8s linear infinite}
 .k-courier::before{content:"";position:absolute;left:22px;bottom:-9px;width:92px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,10,.32),rgba(40,30,10,0));transform:scale(var(--kz,1));transform-origin:46px 9px}
-.k-courier-bob{position:absolute;inset:0;transform-origin:68px 150px;animation:k-bob .3s ease-in-out infinite alternate}
-.k-courier-kiwi{position:absolute;left:0;top:0;width:100%;height:100%}
-.k-parcel{position:absolute;left:-35px;top:6px;width:70px;height:80px;opacity:0;transform-origin:37.5px 6.5px;
-  background:url(/assets/img/brand/courier-parcels.webp) 0 0/400% 100% no-repeat;animation:k-swing .6s ease-in-out infinite alternate,k-pick 28s step-end infinite}
-.k-p2{background-position:33.333% 0;animation-delay:0s,-21s}
-.k-p3{background-position:66.667% 0;animation-delay:0s,-14s}
-.k-p4{background-position:100% 0;animation-delay:0s,-7s}
-@keyframes k-bob{from{transform:scale(var(--kz,1)) translateY(0) rotate(-3deg)}to{transform:scale(var(--kz,1)) translateY(-9px) rotate(3deg)}}
+.k-courier-bob{position:absolute;inset:0;transform-origin:68px 150px;animation:k-hop 0.16s linear infinite;animation-duration:var(--kh,0.16s)}
+.k-rig{position:absolute;left:0;top:0;width:700px;height:704px;transform-origin:0 0;transform:translate(70.67px,108.56px) rotate(-7deg) translate(-70.67px,-108.56px) scale(.212857)}
+.k-courier-kiwi{position:absolute;left:0;top:0;width:700px;height:704px}
+.k-leg,.k-shin{position:absolute;left:0;top:0}
+.k-leg{transform-origin:332px 510px;animation:k-hip 0.32s linear infinite}
+.k-shin{transform-origin:372px 594px;animation:k-knee 0.32s linear infinite}
+.k-leg-b{left:16px;top:-5px}
+.k-foot,.k-shank,.k-thigh{position:absolute;background:url(/assets/img/brand/courier-kiwi-legs.webp) 0 0/296px 234px no-repeat}
+.k-thigh{left:294px;top:498px;width:116px;height:116px;background-position:0 0}
+.k-shank{left:352px;top:578px;width:40px;height:92px;background-position:-120px 0}
+.k-foot{left:262px;top:636px;width:132px;height:68px;background-position:-164px 0;transform-origin:109px 16px;animation:k-ankle 0.32s linear infinite}
+.k-leg-b .k-thigh{background-position:0 -118px}
+.k-leg-b .k-shank{background-position:-120px -118px}
+.k-leg-b .k-foot{background-position:-164px -118px}
+.k-leg,.k-shin,.k-foot{animation-duration:var(--kt,0.32s)}
+.k-leg-b,.k-leg-b .k-shin,.k-leg-b .k-foot{animation-delay:var(--kd,-0.16s)}
+@keyframes k-hop{0%{transform:scale(var(--kz,1)) translateY(2.66px)}8.33%{transform:scale(var(--kz,1)) translateY(4.13px)}16.67%{transform:scale(var(--kz,1)) translateY(5.64px)}25%{transform:scale(var(--kz,1)) translateY(6.77px)}33.33%{transform:scale(var(--kz,1)) translateY(7.23px)}41.67%{transform:scale(var(--kz,1)) translateY(6.90px)}50%{transform:scale(var(--kz,1)) translateY(5.85px)}58.33%{transform:scale(var(--kz,1)) translateY(4.38px)}66.67%{transform:scale(var(--kz,1)) translateY(2.88px)}75%{transform:scale(var(--kz,1)) translateY(1.74px)}83.33%{transform:scale(var(--kz,1)) translateY(1.28px)}91.67%{transform:scale(var(--kz,1)) translateY(1.62px)}100%{transform:scale(var(--kz,1)) translateY(2.66px)}}
+.k-courier::before{animation:k-shade 0.16s linear infinite;animation-duration:var(--kh,0.16s)}
+@keyframes k-shade{0%{transform:scale(calc(var(--kz,1)*0.892));opacity:0.77}8.33%{transform:scale(calc(var(--kz,1)*0.927));opacity:0.84}16.67%{transform:scale(calc(var(--kz,1)*0.962));opacity:0.92}25%{transform:scale(calc(var(--kz,1)*0.989));opacity:0.98}33.33%{transform:scale(calc(var(--kz,1)*1.000));opacity:1.00}41.67%{transform:scale(calc(var(--kz,1)*0.992));opacity:0.98}50%{transform:scale(calc(var(--kz,1)*0.968));opacity:0.93}58.33%{transform:scale(calc(var(--kz,1)*0.933));opacity:0.86}66.67%{transform:scale(calc(var(--kz,1)*0.898));opacity:0.78}75%{transform:scale(calc(var(--kz,1)*0.871));opacity:0.72}83.33%{transform:scale(calc(var(--kz,1)*0.860));opacity:0.70}91.67%{transform:scale(calc(var(--kz,1)*0.868));opacity:0.72}100%{transform:scale(calc(var(--kz,1)*0.892));opacity:0.77}}
+@keyframes k-hip{0%{transform:rotate(39.4deg)}4.17%{transform:rotate(23.9deg)}8.33%{transform:rotate(10.6deg)}12.5%{transform:rotate(-1.4deg)}16.67%{transform:rotate(-11.4deg)}20.83%{transform:rotate(-18.4deg)}25%{transform:rotate(-25.2deg)}29.17%{transform:rotate(-28.4deg)}33.33%{transform:rotate(-29.3deg)}37.5%{transform:rotate(-33.6deg)}41.67%{transform:rotate(-38.1deg)}45.83%{transform:rotate(-41.4deg)}50%{transform:rotate(-42.5deg)}54.17%{transform:rotate(-40.5deg)}58.33%{transform:rotate(-34.3deg)}62.5%{transform:rotate(-23.6deg)}66.67%{transform:rotate(-10.5deg)}70.83%{transform:rotate(2.1deg)}75%{transform:rotate(12.5deg)}79.17%{transform:rotate(20.9deg)}83.33%{transform:rotate(27.7deg)}87.5%{transform:rotate(33.4deg)}91.67%{transform:rotate(37.7deg)}95.83%{transform:rotate(40.3deg)}100%{transform:rotate(39.4deg)}}
+@keyframes k-knee{0%{transform:rotate(14.2deg)}4.17%{transform:rotate(37.9deg)}8.33%{transform:rotate(52.9deg)}12.5%{transform:rotate(60.4deg)}16.67%{transform:rotate(59.7deg)}20.83%{transform:rotate(54.1deg)}25%{transform:rotate(59.7deg)}29.17%{transform:rotate(64.9deg)}33.33%{transform:rotate(58.2deg)}37.5%{transform:rotate(56.3deg)}41.67%{transform:rotate(61.7deg)}45.83%{transform:rotate(69.8deg)}50%{transform:rotate(79.6deg)}54.17%{transform:rotate(89.7deg)}58.33%{transform:rotate(98.7deg)}62.5%{transform:rotate(104.7deg)}66.67%{transform:rotate(105.9deg)}70.83%{transform:rotate(101.4deg)}75%{transform:rotate(92.1deg)}79.17%{transform:rotate(79.7deg)}83.33%{transform:rotate(65.5deg)}87.5%{transform:rotate(50.3deg)}91.67%{transform:rotate(35.2deg)}95.83%{transform:rotate(21.7deg)}100%{transform:rotate(14.2deg)}}
+@keyframes k-ankle{0%{transform:rotate(-46.6deg)}4.17%{transform:rotate(-54.8deg)}8.33%{transform:rotate(-56.5deg)}12.5%{transform:rotate(-52.0deg)}16.67%{transform:rotate(-41.3deg)}20.83%{transform:rotate(-30.7deg)}25%{transform:rotate(-41.5deg)}29.17%{transform:rotate(-58.5deg)}33.33%{transform:rotate(-59.8deg)}37.5%{transform:rotate(-54.8deg)}41.67%{transform:rotate(-58.9deg)}45.83%{transform:rotate(-68.3deg)}50%{transform:rotate(-81.3deg)}54.17%{transform:rotate(-96.4deg)}58.33%{transform:rotate(-112.1deg)}62.5%{transform:rotate(-124.6deg)}66.67%{transform:rotate(-130.6deg)}70.83%{transform:rotate(-127.8deg)}75%{transform:rotate(-117.1deg)}79.17%{transform:rotate(-101.7deg)}83.33%{transform:rotate(-85.0deg)}87.5%{transform:rotate(-69.8deg)}91.67%{transform:rotate(-58.5deg)}95.83%{transform:rotate(-52.0deg)}100%{transform:rotate(-46.6deg)}}
+.k-parcel{position:absolute;left:-46.2px;top:15.0px;width:70px;height:80px;opacity:0;transform-origin:37.5px 6.5px;
+  background:url(/assets/img/brand/courier-parcels.webp) 0 0/400% 100% no-repeat;animation:k-swing .32s ease-in-out infinite alternate,k-pick 32s step-end infinite}
+.k-p2{background-position:33.333% 0;animation-delay:0s,-24s}
+.k-p3{background-position:66.667% 0;animation-delay:0s,-16s}
+.k-p4{background-position:100% 0;animation-delay:0s,-8s}
 @keyframes k-swing{from{transform:rotate(-8deg)}to{transform:rotate(6deg)}}
 @keyframes k-pick{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
 @keyframes k-run{0%{transform:translate(1847.5px,347.7px) scale(1.067);opacity:0}2.22%{transform:translate(1788.7px,339.4px) scale(1.040)}4.44%{transform:translate(1731.4px,331.3px) scale(1.015)}6.67%{transform:translate(1675.4px,323.6px) scale(0.990)}8.89%{transform:translate(1620.5px,317.6px) scale(0.971)}11.11%{transform:translate(1566.5px,312.6px) scale(0.955)}13.33%{transform:translate(1515.0px,300.9px) scale(0.918)}15.56%{transform:translate(1466.5px,287.2px) scale(0.875)}17.78%{transform:translate(1419.1px,277.6px) scale(0.844)}20%{transform:translate(1373.6px,267.2px) scale(0.811)}22.22%{transform:translate(1329.4px,259.1px) scale(0.786)}24.44%{transform:translate(1288.1px,246.5px) scale(0.746)}26.67%{transform:translate(1250.2px,231.7px) scale(0.699)}28.89%{transform:translate(1217.5px,213.0px) scale(0.640)}31.11%{transform:translate(1187.5px,196.1px) scale(0.586)}33.33%{transform:translate(1156.9px,186.7px) scale(0.556)}35.56%{transform:translate(1126.5px,181.6px) scale(0.540)}37.78%{transform:translate(1096.6px,178.1px) scale(0.529)}40%{transform:translate(1067.2px,175.0px) scale(0.519)}42.22%{transform:translate(1038.0px,174.6px) scale(0.518)}44.44%{transform:translate(1008.9px,174.2px) scale(0.517)}46.67%{transform:translate(981.3px,168.8px) scale(0.500)}48.89%{transform:translate(953.6px,165.6px) scale(0.489)}51.11%{transform:translate(926.7px,161.6px) scale(0.477)}53.33%{transform:translate(900.8px,156.5px) scale(0.461)}55.56%{transform:translate(875.6px,151.9px) scale(0.446)}57.78%{transform:translate(851.6px,146.3px) scale(0.428)}60%{transform:translate(834.7px,131.4px) scale(0.381)}62.22%{transform:translate(824.0px,114.6px) scale(0.328)}64.44%{transform:translate(810.5px,104.3px) scale(0.295)}66.67%{transform:translate(794.8px,100.2px) scale(0.282)}68.89%{transform:translate(779.5px,97.1px) scale(0.272)}71.11%{transform:translate(764.7px,94.2px) scale(0.263)}73.33%{transform:translate(750.4px,91.4px) scale(0.254)}75.56%{transform:translate(737.1px,87.3px) scale(0.241)}77.78%{transform:translate(738.3px,76.8px) scale(0.208)}80%{transform:translate(740.1px,67.4px) scale(0.178);opacity:0}100%{transform:translate(740.1px,67.4px) scale(0.178);opacity:0}3%{opacity:1}73%{opacity:1}}
-@media (min-width:600px){.k-hero.k-hero-unbox{--rk:.45;--kz:1.15}}
+@media (min-width:600px){.k-hero.k-hero-unbox{--rk:.45;--kz:1.15;--kt:0.368s;--kh:0.184s;--kd:-0.184s}}
 @media (min-width:800px) and (max-width:1099px){.k-hero-unbox .k-unbox-static{margin-bottom:calc(338px*var(--rk) - 40px)}}
 @media (min-width:1100px){
-  .k-hero.k-hero-unbox{--rk:.621;--kz:1}
+  .k-hero.k-hero-unbox{--rk:.621;--kz:1;--kt:0.32s;--kh:0.16s;--kd:-0.16s}
   .k-road{z-index:1;right:calc(480px - 800px*var(--rk))}
 }
 @media (min-width:2300px){.k-hero.k-hero-unbox{--rk:.7}.k-hero-unbox,.k-hero-unbox .wrap{min-height:720px}}
 @media (min-width:3000px){.k-hero.k-hero-unbox{--rk:1}.k-hero-unbox,.k-hero-unbox .wrap{min-height:820px}}
 @media (prefers-reduced-motion:reduce){
   .k-courier{animation:none;opacity:1;transform:translate(1175px,192px) scale(.57)}
-  .k-courier-bob,.k-parcel{animation:none}
+  .k-courier-bob,.k-courier::before,.k-parcel,.k-leg,.k-shin,.k-foot{animation:none}
+  .k-rig{transform:scale(.212857)}
+  .k-parcel{left:-35px;top:6px}
   .k-courier-bob{transform:scale(var(--kz,1))}
   .k-p1{opacity:1}
 }
