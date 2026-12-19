@@ -1,0 +1,58 @@
+/* kiwiboxx.de home, "Unser Liebling – Date-Ideen für Paare" spotlight (Kyrylo, 19 Dec 2026):
+   the whole section fits one screen under the fixed header, and the pink heart background is a new 4K OpenArt picture.
+   Everything is sized in --u, a pixel that shrinks with the viewport's height and width, so the layout scales like a picture.
+   The text column's wrapper uses display:contents, so the image, heading, hint heart, cards, indicators and buttons
+   are all items of one grid and can be arranged per breakpoint. */
+#dnsc{--u:1px;--bar:60px;box-sizing:border-box;min-height:calc(100svh - var(--bar));display:flex;align-items:center;padding:calc(20 * var(--u)) 0;scroll-margin-top:var(--bar);
+  background:#f7c4d2 url(/assets/img/brand/dnsc-hearts-m-900.webp) center top/cover no-repeat}
+@media (min-width:600px){#dnsc{background-image:url(/assets/img/brand/dnsc-hearts-m-1600.webp)}}
+#dnsc .k-spot{width:100%;box-sizing:border-box;margin:0 auto;padding:0;max-width:none;display:grid;align-items:center;gap:0}
+#dnsc .k-spot-txt{display:contents}
+#dnsc .k-spot>*,#dnsc .k-spot-txt>*{min-width:0}
+
+/* phones and small tablets: heading on top, product image beside the hint heart, then the cards, indicators and buttons */
+@media (max-width:859px){
+  #dnsc{--u:max(.8px,min(1.6px,calc(100vw / 390),calc((100svh - var(--bar)) / 720)))}
+  #dnsc .k-spot{width:calc(350 * var(--u));grid-template-columns:calc(176 * var(--u)) 1fr;column-gap:calc(10 * var(--u));
+    grid-template-areas:"eye eye" "h2 h2" "img heart" "cards cards" "indh indh" "inds inds" "btns btns"}
+}
+/* desktop: product image left, everything else right */
+@media (min-width:860px){
+  #dnsc{--bar:68px;--u:min(1px,calc((100svh - var(--bar)) / 800),calc((100vw - 64px) / 1240));padding:calc(28 * var(--u)) 0;
+    background-image:url(/assets/img/brand/dnsc-hearts-1920.webp)}
+  #dnsc .k-spot{width:calc(1240 * var(--u));grid-template-columns:calc(545 * var(--u)) calc(520 * var(--u)) 1fr;
+    grid-template-areas:"img eye heart" "img h2 heart" "img cards cards" "img indh indh" "img inds inds" "img btns btns"}
+}
+@media (min-width:860px) and (min-resolution:1.5dppx),(min-width:1921px){#dnsc{background-image:url(/assets/img/brand/dnsc-hearts-2880.webp)}}
+
+#dnsc .k-spot-img{grid-area:img;align-self:center;justify-self:center;width:100%}
+#dnsc .k-spot-img img{display:block;width:100%;height:auto}
+#dnsc .k-eyebrow{grid-area:eye;align-self:end;margin:0 0 calc(6 * var(--u));font-size:calc(13 * var(--u))}
+#dnsc h2{grid-area:h2;align-self:start;margin:0;font-size:calc(40 * var(--u));line-height:1.05;white-space:nowrap}
+#dnsc .k-spot .k-hint-heart{grid-area:heart;align-self:center;justify-self:center;width:calc(150 * var(--u));margin:0}
+#dnsc .k-hint-txt{font-size:max(10.5px,calc(11.5 * var(--u)))}
+#dnsc .k-hearts .k-backs-wrap,#dnsc .k-backs-wrap{grid-area:cards;width:calc(500 * var(--u));max-width:none;margin:calc(16 * var(--u)) 0 0}
+#dnsc .k-backs-wrap .k-types{width:calc(140 * var(--u))}
+#dnsc .k-backs-wrap .k-types span{font-size:calc(13 * var(--u))}
+#dnsc .k-spot .k-inds-h{grid-area:indh;margin:calc(30 * var(--u)) 0 0;font-size:calc(13 * var(--u))}
+#dnsc .k-spot .k-inds-h b{font-size:calc(21 * var(--u))}
+#dnsc .k-inds{grid-area:inds;width:calc(400 * var(--u));max-width:none;margin:calc(8 * var(--u)) 0 calc(18 * var(--u))}
+#dnsc .btns{grid-area:btns;margin:0;gap:calc(12 * var(--u))}
+#dnsc .btns .btn{font-size:calc(16 * var(--u));padding:calc(13 * var(--u)) calc(22 * var(--u));min-height:0}
+
+@media (max-width:859px){
+  #dnsc .k-eyebrow{font-size:calc(12 * var(--u))}
+  #dnsc h2{font-size:calc(27 * var(--u));margin-bottom:calc(8 * var(--u))}
+  #dnsc .k-spot .k-hint-heart{width:calc(164 * var(--u))}
+  #dnsc .k-backs-wrap{width:100%;margin-top:calc(4 * var(--u))}
+  #dnsc .k-backs-wrap .k-types{width:calc(104 * var(--u))}
+  #dnsc .k-backs-wrap .k-types span{font-size:calc(10 * var(--u))}
+  #dnsc .k-spot .k-inds-h{margin-top:calc(20 * var(--u));font-size:calc(11 * var(--u))}
+  #dnsc .k-spot .k-inds-h b{font-size:calc(18 * var(--u))}
+  #dnsc .k-inds{width:calc(290 * var(--u));margin:calc(6 * var(--u)) 0 calc(14 * var(--u))}
+  #dnsc .btns .btn{font-size:calc(15 * var(--u));padding:calc(12 * var(--u)) calc(18 * var(--u))}
+}
+@media (min-width:860px){
+  #dnsc .k-spot-img{justify-self:start;width:calc(515 * var(--u))}
+  #dnsc .k-spot .k-hint-heart{align-self:start;justify-self:end;width:calc(176 * var(--u));margin:calc(-14 * var(--u)) calc(-24 * var(--u)) calc(-80 * var(--u)) 0}
+}
