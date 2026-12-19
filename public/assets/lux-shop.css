@@ -1,0 +1,67 @@
+/* kiwiboxx.de home: product carousel in the style of hermes.com (Kyrylo, 19 Dec 2026).
+   Tall full-bleed photo slides, neighbours peek in, white label button, thin progress line,
+   smooth swipe + gentle autoplay. Markup: .lux-shop > .lux-rail > .lux-slide */
+.lux-shop{background:#fbf8f1;padding:72px 0 64px;overflow:hidden}
+.lux-shop-head{text-align:center;padding:0 24px;margin:0 auto 40px;max-width:760px}
+.lux-shop-eyebrow{display:block;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#4a6b3c;margin-bottom:18px}
+.lux-shop-head h2{font:italic 400 clamp(40px,9vw,64px)/1.08 "Cormorant Garamond",Georgia,serif;color:#1f1a17;letter-spacing:-.01em;margin:0}
+.lux-shop-head p{margin:16px auto 0;color:#6b625a;font-size:15px;line-height:1.5;max-width:30em}
+
+/* the rail: native scroll + snap, so swipes feel like the phone itself */
+.lux-rail{--sw:min(74vw,520px);--gap:6px;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;
+  padding:0 calc((100% - var(--sw))/2);margin:0;list-style:none}
+.lux-rail::-webkit-scrollbar{display:none}
+.lux-slide{flex:0 0 var(--sw);scroll-snap-align:center;scroll-snap-stop:always}
+.lux-media{position:relative}
+.lux-frame{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#e9e2d6}
+.lux-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);
+  transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter .8s;filter:saturate(.92) brightness(.94)}
+.lux-slide.is-on .lux-frame img{transform:scale(1);filter:none}
+
+/* white label button over the photo */
+.lux-label{position:absolute;left:50%;bottom:28px;transform:translate(-50%,14px);min-width:62%;max-width:86%;
+  padding:17px 22px;background:#fff;color:#1f1a17;text-align:center;text-decoration:none;
+  font:500 13px/1.25 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transition:opacity .6s .15s,transform .8s .15s cubic-bezier(.2,.7,.2,1),background .2s,color .2s}
+.lux-slide.is-on .lux-label{opacity:1;transform:translate(-50%,0)}
+.lux-label:hover{background:#1f1a17;color:#fff}
+
+/* caption under the photo: shown for the slide in the middle */
+.lux-cap{text-align:center;padding:18px 6px 0;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s;visibility:hidden}
+.lux-slide.is-on .lux-cap{opacity:1;transform:none;visibility:visible}
+.lux-cap p{margin:0 auto;color:#6b625a;font-size:15px;line-height:1.45;max-width:26em}
+.lux-cap-links{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:14px;flex-wrap:wrap}
+.lux-buy{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid #1f1a17;color:#1f1a17;text-decoration:none;
+  font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
+.lux-buy:hover{background:#1f1a17;color:#fff}
+.lux-buy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lux-more{color:#1f1a17;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;text-underline-offset:5px}
+
+/* thin progress line */
+.lux-progress{position:relative;width:min(280px,62vw);height:2px;margin:34px auto 0;background:#ddd5c8;overflow:hidden}
+.lux-progress i{position:absolute;top:0;left:0;height:100%;width:var(--seg,20%);background:#1f1a17;transform:translateX(var(--x,0%));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lux-dots{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.lux-dots button{width:44px;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.lux-dots button::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#c9bfb0;transition:background .3s}
+.lux-dots button[aria-current="true"]::after{background:#1f1a17}
+.lux-shop :focus-visible{outline:2px solid #1f1a17;outline-offset:3px}
+
+/* arrows on devices with a mouse */
+.lux-arrows{display:none}
+@media (hover:hover) and (pointer:fine){
+  .lux-arrows{display:flex;justify-content:center;gap:12px;margin-top:22px}
+  .lux-arrows button{width:44px;height:44px;border:1px solid #1f1a17;background:none;color:#1f1a17;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+  .lux-arrows button:hover{background:#1f1a17;color:#fff}
+  .lux-arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+}
+@media (max-width:899px){.lux-label{font-size:12px;letter-spacing:.08em;padding:15px 14px;min-width:70%}}
+@media (min-width:900px){
+  .lux-shop{padding:96px 0 84px}
+  .lux-rail{--sw:min(30vw,calc((100vh - 240px)*.75),460px);--gap:10px}
+  .lux-label{bottom:34px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lux-rail{scroll-behavior:auto}
+  .lux-frame img,.lux-label,.lux-cap,.lux-progress i{transition:none}
+}
