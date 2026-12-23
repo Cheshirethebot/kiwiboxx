@@ -36,6 +36,10 @@ Things to keep right (Kyrylo's responsibility):
   `public/de/dn/<n>-<code>/index.html` (own codes, different from the English ones), fallback `public/de/dn/index.html`,
   short links `https://go.kiwiboxx.de/<n>-<code>` from `qr/redirects-de.csv`. Every rule below applies to them too.
   After adding or renaming a German page, run `python3 tools/make_dates_manifest.py` (accounts) as well.
+- Kamasutra cards (German market, Kyrylo, 23 Dec 2026): card *n* → `https://kiwiboxx.de/ks/<n>-<code>/` → file
+  `public/de/ks/<n>-<code>/index.html` (video page, `video.mp4` + `poster.webp` beside it), fallback `public/de/ks/index.html`,
+  short links `https://go.kiwiboxx.de/ks<n>-<code>` in `qr/redirects-de.csv` (the `ks` keeps them apart from the German Date
+  Night codes). No scratch layer on these cards: the QR is printed openly. Every rule below applies to them too.
 - Date Night Ideas book: idea *n* → `https://thekiwiboxx.com/dn/<n>-<code>/` → file `public/dn/<n>-<code>/index.html`,
   `<code>` = 6 random characters (Kyrylo's decision, 5 Dec 2026): every date is a surprise and must open only
   from its own QR code, never by guessing or changing the number. New pages: `python3 tools/new_idea.py <n>`.

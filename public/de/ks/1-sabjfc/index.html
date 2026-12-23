@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<script>/* kiwiboxx.de is the German site */if(/(^|\.)thekiwiboxx\.com$/.test(location.hostname))location.replace("https://kiwiboxx.de"+location.pathname.replace(/^\/de(?=\/|$)/,"")+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die umgekehrte Reiterstellung | Kiwiboxx Kamasutra</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:Nunito;src:url(/assets/fonts/nunito-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(/assets/fonts/nunito-800.woff2) format("woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;background:#140f0d}
+body{color:#fff;font:16px/1.55 Nunito,system-ui,-apple-system,sans-serif;text-align:center;min-height:100vh}
+.stage{position:relative;width:100%;max-width:480px;margin:0 auto;aspect-ratio:9/16;max-height:82vh;background:#000;overflow:hidden}
+.stage video{width:100%;height:100%;object-fit:cover;display:block}
+.logo{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:84px;z-index:2;pointer-events:none}
+.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));border:0;color:#fff;font:inherit;cursor:pointer}
+.play .btn{width:82px;height:82px;border-radius:50%;background:#f7941d;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.play .btn::before{content:"";margin-left:6px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #231f20}
+.play b{font-size:26px;line-height:1.15;padding:0 24px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.play span{font-size:14px;opacity:.9}
+.playing .play{display:none}
+.info{max-width:480px;margin:0 auto;padding:16px 22px 0;color:#d6ccc6;font-size:15px}
+.tag{display:inline-block;margin-top:2px;padding:4px 12px;border-radius:999px;background:#f7941d;color:#231f20;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+footer{margin:18px 0 26px;font-size:12px;color:#8a807b}
+footer a{color:#8a807b}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <video id="v" src="video.mp4" poster="poster.webp" playsinline preload="metadata"></video>
+  <img class="logo" src="/assets/img/brand/logo-outline.webp" alt="Kiwiboxx">
+  <button class="play" id="p" type="button" aria-label="Video abspielen">
+    <i class="btn"></i><b>Die umgekehrte Reiterstellung</b><span>Karte 1 · Video mit Ton</span>
+  </button>
+</div>
+<div class="info">
+  <span class="tag">Kamasutra · Karte 1</span>
+  <p>Unsere Gastgeberin erzählt dir in 20 Sekunden, wie diese Stellung geht und woher sie kommt.</p>
+</div>
+<footer>Nur für Erwachsene · Video KI-generiert<br>Kiwiboxx · <a href="/">kiwiboxx.de</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></footer>
+<script>
+var v=document.getElementById("v"),s=document.getElementById("stage");
+document.getElementById("p").addEventListener("click",function(){s.classList.add("playing");v.controls=true;v.play()});
+v.addEventListener("play",function(){s.classList.add("playing");v.controls=true});
+</script>
+</body>
+</html>
